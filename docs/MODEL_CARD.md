@@ -4,101 +4,119 @@
 
 | Campo | Valor |
 |---|---|
-| Propósito | Estimación **informativa** de la probabilidad de subida/bajada del S&P 500 y del retorno esperado a 1, 5, 20 y 60 sesiones |
+| Propósito | Estimación **informativa**, a 1, 5, 20 y 60 sesiones, de la probabilidad de subida/bajada del S&P 500, su retorno esperado y su **riesgo** (volatilidad, rango probable y caída fuerte) |
 | Usuarios | Persona no técnica que consulta una app web; no ejecuta operaciones ni recibe recomendaciones |
 | Fuera de alcance | Órdenes, gestión de carteras, recomendaciones personalizadas, garantías de rentabilidad |
-| Versión de producción | Ver `models/production.json` (p. ej. `v20261201-d6661f1c`, datos hasta 2026-11-30) |
-| Objetivo | R(t,h) = P(t+h)/P(t) − 1 con P = cierre de ^GSPC; clase "sube" si R > 0; R = 0 cuenta como "no sube" |
-| Selección | Solo con la ventana de validación 2010-2020; test 2021-2026 sin intervenir en decisiones |
+| Versión de producción | Ver `models/production.json` (`v20261201-126ad7dc`, datos hasta el 1-dic-2026) |
+| Objetivo de dirección | R(t,h) = P(t+h)/P(t) − 1 con P = cierre de ^GSPC; "sube" si R > 0; R = 0 cuenta como "no sube" |
+| Objetivos de riesgo | Volatilidad realizada en t+1..t+h; rango de cuantiles 10-90 % de R(t,h); caída fuerte = R(t,h) < −2 / −3 / −5 / −10 % |
+| Selección | Solo con la validación 2010-2020; el test 2021-2026 no interviene en las decisiones |
 
-## 2. Modelos en producción (seleccionados con la validación)
+## 2. Modelos en producción
 
-| Horizonte | Probabilidad de subida | Calibración | Retorno esperado | Por qué |
+Regla (`configs/config.yaml → evaluation.selection_max_dm_pvalue`): se usa el mejor baseline salvo que otro
+modelo lo mejore en validación con significación (Diebold-Mariano, p < 0,10).
+
+### 2.1 Dirección y retorno esperado
+
+| h | Probabilidad de subida | Retorno esperado | Confianza |
+|---:|---|---|---|
+| 1 | Logística L2 (C = 1e-4, 50 variables `core`) | Ridge (alpha = 1e5, `core`) | Baja |
+| 5 | Frecuencia histórica expansiva | Ridge (alpha = 1e5, `core`) | Baja |
+| 20 | Logística L2 (C = 1e-4, 79 variables `extended_macro`) | Ridge (alpha = 1e5, `core_macro_positioning`, 66 variables) | Baja |
+| 60 | Frecuencia histórica expansiva | Ridge (alpha = 1e5, `core_macro`, 61 variables) | Baja |
+
+Para cada horizonte también se entrena un **challenger** (el mejor GBM en validación). La app lo muestra como
+"modelo experimental no seleccionado" y su predicción se registra para compararla en vivo.
+
+### 2.2 Riesgo (bloque A)
+
+| h | Volatilidad futura | Caída fuerte | Rango del 80 % | Confianza (vol / caída / rango) |
 |---:|---|---|---|---|
-| 1 sesión | Regresión logística L2 (C = 1e-4, 50 variables `core`) | ninguna | Ridge (alpha = 1e5, `core`) | Mejor baseline en validación; ningún GBM lo mejora con p DM < 0,10 |
-| 5 sesiones | Frecuencia histórica expansiva | ninguna | Ridge (alpha = 1e5, `core`) | Ídem |
-| 20 sesiones | Frecuencia histórica expansiva | ninguna | Media histórica expansiva | Ídem |
-| 60 sesiones | Frecuencia histórica expansiva | ninguna | Media histórica expansiva | Ídem |
-
-Regla de selección (`configs/config.yaml → evaluation.selection_max_dm_pvalue`): se usa el mejor baseline salvo
-que un modelo avanzado lo mejore en validación con significación (Diebold-Mariano, p < 0,10).
-Para cada horizonte también se entrena un **challenger** (mejor GBM en validación), que la app muestra como
-"modelo experimental no seleccionado" y cuya predicción se registra para futuras comparaciones en vivo.
+| 1 | XGBoost (profundidad 2, 300 árboles) | XGBoost (< −2 %) | Escalado por la volatilidad HAR | Alta / Alta / Alta |
+| 5 | XGBoost (profundidad 2, 300 árboles) | Logística de volatilidad (< −3 %, C = 0,01) | Escalado por la volatilidad HAR | Alta / Alta / Alta |
+| 20 | HAR (Ridge alpha = 100 sobre log rv 5/20/60 y log VIX) | Frecuencia histórica (< −5 %) | Escalado por la volatilidad HAR | Alta / Baja / Alta |
+| 60 | Media histórica | Frecuencia histórica (< −10 %) | Cuantiles incondicionales | Baja / Baja / Moderada |
 
 ## 3. Resultados reales fuera de muestra
 
-Validación: 2010-01-04 → 2020-12-31 (2.769 sesiones). Test: 2021-01-04 → última fecha con el horizonte vencido
-(1.424-1.483 sesiones). Los IC y p-valores tienen en cuenta el solapamiento (bloques / HAC).
+### 3.1 Dirección
+Validación: 2010-2020 (2.769 sesiones). Test: 2021 → última fecha con el horizonte vencido (1.424-1.483 sesiones).
 
-| h | Ventana | Tasa real de subidas | Modelo seleccionado: acierto / Brier / log loss / ECE | Mejor avanzado (validación): log loss, Δ vs ref, p DM |
-|---:|---|---:|---|---|
-| 1 | validación | 55,0 % | logistic: 55,0 % / 0,2478 / 0,6887 / 0,013 | lightgbm: 0,6885, −0,0002, p = 0,63 |
-| 1 | test | 53,3 % | logistic: 53,3 % / 0,2487 / 0,6904 / 0,007 | lightgbm: 0,6899, −0,0005, p = 0,35 |
-| 5 | validación | 60,9 % | hist_mean: 60,9 % / 0,2398 / 0,6726 / 0,042 | xgboost: 0,6738, +0,0012, p = 0,29 |
-| 5 | test | 58,2 % | hist_mean: 58,2 % / 0,2434 / 0,6798 / 0,004 | xgboost: 0,6792, −0,0007, p = 0,61 |
-| 20 | validación | 67,9 % | hist_mean: 67,9 % / 0,2215 / 0,6353 / 0,058 | lightgbm: 0,6378, +0,0025, p = 0,42 |
-| 20 | test | 65,3 % | hist_mean: 65,3 % / 0,2273 / 0,6471 / 0,017 | lightgbm: 0,6460, −0,0011, p = 0,80 |
-| 60 | validación | 75,4 % | hist_mean: 75,4 % / 0,1918 / 0,5730 / 0,076 | xgboost: 0,5820, +0,0090, p = 0,18 |
-| 60 | test | 74,5 % | hist_mean: 74,5 % / 0,1931 / 0,5752 / 0,138 | xgboost: 0,5816, +0,0064, p = 0,52 |
+| h | Ventana | Tasa de subidas | Seleccionado: log loss / Brier / ECE | Frecuencia histórica: log loss | Mejor avanzado: log loss (Δ, p DM) |
+|---:|---|---:|---|---:|---|
+| 1 | validación | 55,0 % | 0,6887 / 0,2478 / 0,013 | 0,6887 | LightGBM 0,6885 (−0,0002, p = 0,63) |
+| 1 | test | 53,4 % | 0,6904 / 0,2486 / 0,007 | 0,6910 | LightGBM 0,6899 (−0,0005, p = 0,34) |
+| 5 | validación | 60,9 % | 0,6726 / 0,2398 / 0,042 | 0,6726 | Parsimonioso 0,6728 (+0,0001, p = 0,49) |
+| 5 | test | 58,2 % | 0,6797 / 0,2433 / 0,004 | 0,6797 | Parsimonioso 0,6794 (−0,0004, p = 0,54) |
+| 20 | validación | 67,9 % | 0,6348 / 0,2208 / 0,049 | 0,6353 | Combinación 0,6317 (−0,0031, p = 0,63) |
+| 20 | test | 65,3 % | 0,6446 / 0,2261 / 0,021 | 0,6473 | Combinación 0,6470 (+0,0024, p = 0,66) |
+| 60 | validación | 75,4 % | 0,5730 / 0,1918 / 0,076 | 0,5730 | Combinación 0,5744 (+0,0015, p = 0,79) |
+| 60 | test | 74,5 % | 0,5757 / 0,1933 / 0,138 | 0,5757 | Combinación 0,5775 (+0,0018, p = 0,86) |
 
-Regresión (R² fuera de muestra frente a la media histórica, test): el mejor avanzado llega a +0,009 (h=1,
-p DM = 0,07), +0,006 (h=5, p = 0,94), +0,030 (h=20, p = 0,09) y +0,012 (h=60, p = 0,66): **ninguno
-significativo al 5 %** y en validación las mejoras son ≤ 0,01 (p ≥ 0,55).
+Retorno esperado: R² fuera de muestra frente a la media histórica del modelo seleccionado. En validación:
++0,001 (h=1), +0,000 (h=5), +0,005 (h=20) y +0,035 (h=60). En test: +0,003, +0,006, +0,015 y +0,032.
 
-**Conclusión honesta**: con datos gratuitos diarios y validación walk-forward estricta, **ningún modelo avanzado
-supera de forma consistente y estadísticamente convincente a las referencias simples** en ningún horizonte.
-El mejor avanzado bate al baseline en 14/27 años (h=1), 12/27 (h=5), 11/27 (h=20) y 8/27 (h=60). Las
-probabilidades mostradas son, en la práctica, la frecuencia histórica de subidas a cada plazo (h ≥ 5) o una
-logística casi constante (h = 1). El acierto direccional coincide con la tasa de subidas: el sistema "acierta"
-porque el mercado sube más a menudo de lo que baja, no por capacidad predictiva.
+**Conclusión honesta sobre la dirección**: ningún modelo avanzado (GBM, combinación, contracción, parsimonioso,
+historia desde 1953, panel internacional) supera de forma significativa y consistente a las referencias simples.
+La macro point-in-time mejora ligeramente a los modelos lineales a 20-60 sesiones. El acierto direccional
+coincide con la tasa de subidas: el sistema "acierta" porque el mercado sube más a menudo de lo que baja.
+El AUC de la frecuencia histórica no mide capacidad de ordenación (es casi constante y deriva en el tiempo).
 
-Nota sobre el AUC: el AUC de la frecuencia histórica (0,34-0,50) no mide capacidad de ordenación (es casi
-constante y deriva lentamente en el tiempo); no debe interpretarse como "peor que el azar".
+### 3.2 Riesgo (test 2021-2026; detalle en `RISK_REPORT.md`)
+
+| h | Volatilidad: R² frente a la referencia | Caída fuerte: AUC [IC95 %] | Rango del 80 %: cobertura (Δ pinball) |
+|---:|---|---|---|
+| 1 | +0,106 frente a persistencia (p < 0,001) | 0,767 [0,68-0,83] | 81,3 % (−8,7 %, p < 0,001) |
+| 5 | +0,365 (p < 0,001) | 0,726 [0,64-0,80] | 79,5 % (−8,3 %, p < 0,001) |
+| 20 | +0,406 (p < 0,001) | (no seleccionado) | 78,8 % (−7,0 %, p = 0,01) |
+| 60 | (no seleccionado; HAR +0,27, no significativo en validación) | (no seleccionado) | 79,1 % (incondicional) |
 
 ## 4. Calibración
 
-- Métodos estudiados: sigmoide (Platt) e isotónica, entrenados **walk-forward** solo con predicciones OOS de
-  años anteriores con el horizonte vencido.
-- Resultado: **en validación la calibración empeora el log loss de todos los modelos** (p. ej. h=20, xgboost:
-  0,6383 → 0,6433 isotónica). Causa: los calibradores aprendidos en 2000-2009 (dos mercados bajistas) se
-  aplican a la década alcista 2010-2020: la relación probabilidad-frecuencia no es estable (no estacionariedad).
-  Por eso ningún modelo seleccionado usa calibración.
-- Calibración de lo que se muestra (ECE en test): buena a 1, 5 y 20 sesiones (0,004-0,017) y **baja a 60
-  sesiones (0,138)**; la app lo indica ("Calibración histórica: baja").
-- Fiabilidad: `reports/figures/reliability_h*.png`.
+- Estudiadas sigmoide (Platt) e isotónica, entrenadas walk-forward solo con predicciones OOS de años anteriores.
+- En validación **empeoran** el log loss de los modelos de dirección (no estacionariedad: calibradores de
+  2000-2009 aplicados a 2010-2020). Ningún modelo seleccionado usa calibración.
+- ECE de lo que se muestra en test: 0,004-0,021 a 1-20 sesiones (buena) y 0,138 a 60 sesiones (baja).
+- Probabilidad de caída fuerte: ECE en test 0,002-0,005 para los modelos seleccionados.
 
-## 5. Etiqueta de confianza mostrada en la app
+## 5. Etiquetas de confianza
 
-| Nivel | Criterio (calculado en `src/evaluation/reports.py`) |
-|---|---|
-| Alta | ECE test < 0,03 y ventaja significativa (Δ log loss < 0, p DM < 0,05) en validación y test |
-| Moderada | ECE test < 0,06, IC95 % del AUC en test por encima de 0,5 y sin pérdida de ventaja en test |
-| Baja | En cualquier otro caso — incluye usar un baseline o una ventaja no concluyente |
+| Componente | Alta | Moderada | Baja |
+|---|---|---|---|
+| Dirección | ECE < 0,03 y ventaja significativa (p < 0,05) en validación y test | ECE < 0,06 e IC95 % del AUC en test por encima de 0,5 | Resto (incluye baselines) |
+| Volatilidad | Mejora significativa (p < 0,05) en validación y test con R² > 0 | Mejora en test no significativa | Baseline |
+| Caída fuerte | Ventaja significativa en validación y test, Δ log loss < 0 y ECE < 0,03 | IC95 % del AUC en test > 0,5, ECE < 0,06 y Δ < 0 | Resto |
+| Rango | Condicionado, cobertura en test a ±5 puntos del 80 % y mejora de pinball significativa en validación y test | Cobertura a ±5 puntos | Resto |
 
-Estado actual: **Baja** en los cuatro horizontes. Se distinguen explícitamente: probabilidad de subida,
-calibración, acierto histórico y retorno esperado (con rango empírico del 80 % de los residuos del test).
+Estado actual: dirección **Baja** en los cuatro horizontes; riesgo **Alta** en 8 de 12 salidas.
 
 ## 6. Datos de entrenamiento
 
-Ventana expansiva desde 1991-01-01 (1990 = calentamiento). Variables: conjunto `core` (50 variables: precio,
-tendencia, osciladores, volatilidad, volumen, VIX/SKEW, tipos, dólar, índices relativos, calendario). Ver
-`FEATURES_DOCUMENTATION.md` y `DATA_SOURCE_SELECTION.md`.
+Ventana expansiva desde 1991 (1953 para los candidatos de historia larga). Fuentes:
+- Yahoo Finance;
+- Cboe;
+- FRED/ALFRED (primera publicación);
+- CFTC COT;
+- FINRA;
+- EPU;
+- Federal Reserve.
+
+Ver `DATA_SOURCE_SELECTION.md` y `FEATURES_DOCUMENTATION.md`.
 
 ## 7. Explicabilidad
 
-- Logística/Ridge: contribución = coeficiente estandarizado × valor estandarizado.
-- GBM (challenger): SHAP TreeExplainer. Importancia global = media de |contribución| en las últimas 1.500
-  sesiones de entrenamiento (guardada en `models/<versión>/metadata.json`).
-- La frecuencia histórica no usa variables: la app lo explica en lugar de mostrar factores.
+- Logística/Ridge: contribución = coeficiente × valor estandarizado.
+- GBM: SHAP TreeExplainer.
+- Importancia global en `reports/figures/importance_h*.png` y en la app.
+- La frecuencia histórica no usa variables, y la app lo explica.
 - Las contribuciones describen el modelo, **no relaciones causales**.
 
 ## 8. Riesgos y uso responsable
-
-Ver `LIMITATIONS.md`. Aviso permanente en la app: herramienta informativa y experimental; no es asesoramiento
-financiero, recomendación personalizada ni garantía de resultados.
+Ver `LIMITATIONS.md`. Aviso permanente: herramienta informativa y experimental; no es asesoramiento financiero,
+recomendación personalizada ni garantía de resultados. Las estimaciones de riesgo no indican la dirección.
 
 ## 9. Mantenimiento
-
-- Reentrenamiento: anual (o tras añadir fuentes): `python -m scripts.run_experiments --stage all` +
-  `python -m scripts.train_production`. Cada versión queda en `models/registry.json`.
-- El registro de predicciones conserva la versión de modelo y de datos de cada predicción.
+- Reentrenamiento anual: `python -m scripts.run_experiments --stage all` y `python -m scripts.train_production`.
+- Cada versión queda en `models/registry.json`.
+- El registro de predicciones conserva la versión de modelo y de datos de cada predicción, y evalúa al vencimiento la dirección, la cobertura del rango, la volatilidad realizada y si hubo caída fuerte.

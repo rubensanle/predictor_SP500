@@ -93,13 +93,18 @@ def write_quality_report(q: dict, catalog: dict) -> None:
     lines += ["", "### Comprobación de unidades de los rendimientos del Tesoro (se esperan % entre -1 y 20)", ""]
     for sid, u in q.get("yield_units_check", {}).items():
         lines.append(f"- {sid}: mín {u['min']}, máx {u['max']}, filas fuera de rango {u['out_of_range_rows']}")
-    lines += ["", "## 6. Macro (FRED/ALFRED), EPU y FOMC", ""]
+    lines += ["", "## 6. Macro (FRED/ALFRED), EPU, FOMC, posicionamiento e índices internacionales", ""]
     for sid, m in q.get("macro", {}).items():
         lines.append(f"- {sid}: {_fmt_dict(m)}")
     if q.get("epu"):
         lines.append(f"- EPU: {_fmt_dict(q['epu'])}")
     if q.get("fomc"):
         lines.append(f"- FOMC: {_fmt_dict(q['fomc'])}")
+    for sid, m in (q.get("positioning") or {}).items():
+        lines.append(f"- {sid}: {_fmt_dict(m)}")
+    if q.get("intl"):
+        lines.append("- Índices internacionales (solo experimento de panel; calendario propio, sin alinear): " +
+                     ", ".join(f"{k} {v.get('rows')} filas desde {v.get('first')}" for k, v in q["intl"].items()))
     changes = read_jsonl(path("data_raw") / "source_changes.jsonl")
     lines += ["", "## 7. Control de cambios en las fuentes", "",
               f"Eventos registrados en `data/raw/source_changes.jsonl`: **{len(changes)}**."]

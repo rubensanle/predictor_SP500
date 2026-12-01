@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import asdict
 
-from src.ingestion import cboe, epu, fomc, fred, yahoo
+from src.ingestion import cboe, cftc, epu, finra, fomc, fred, yahoo
 from src.ingestion.base import FetchResult, RawStore
 from src.utils.config import path
 from src.utils.io import utc_now_str, write_json
@@ -11,7 +11,7 @@ from src.utils.logging_setup import get_logger
 
 log = get_logger(__name__)
 
-PROVIDERS = ("yahoo", "cboe", "fred", "epu", "fomc")
+PROVIDERS = ("yahoo", "cboe", "fred", "epu", "fomc", "cftc", "finra")
 
 
 def run_ingestion(mode: str = "incremental", providers: tuple[str, ...] = PROVIDERS) -> dict:
@@ -29,6 +29,10 @@ def run_ingestion(mode: str = "incremental", providers: tuple[str, ...] = PROVID
         results.append(epu.fetch(store))
     if "fomc" in providers:
         results.append(fomc.fetch(store))
+    if "cftc" in providers:
+        results.append(cftc.fetch(store))
+    if "finra" in providers:
+        results.append(finra.fetch(store))
     summary = {
         "started_at_utc": started,
         "finished_at_utc": utc_now_str(),

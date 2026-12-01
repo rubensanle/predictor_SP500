@@ -86,7 +86,8 @@ def _fetch_chunk(series_id: str, mode: str, key: str, obs_start: str | None, obs
         offset += int(payload.get("limit", 100000))
         if offset >= count:
             break
-    return pd.concat(frames), payloads
+    frames = [f for f in frames if not f.empty]
+    return (pd.concat(frames) if frames else parse_observations({"observations": []}, mode)), payloads
 
 
 def fetch_series(series_id: str, store: RawStore) -> FetchResult:
@@ -108,7 +109,8 @@ def fetch_series(series_id: str, store: RawStore) -> FetchResult:
                                   what=f"fred {series_id} {obs_start or ''}")
             frames.append(df)
             payloads.extend(pl)
-        df = pd.concat(frames)
+        frames = [f for f in frames if not f.empty]
+        df = pd.concat(frames) if frames else pd.DataFrame(columns=["value"])
         df = df[~df.index.duplicated(keep="first")].sort_index()
         if df.empty or df["value"].notna().sum() == 0:
             raise IngestionError(f"FRED {series_id}: sin observaciones válidas")

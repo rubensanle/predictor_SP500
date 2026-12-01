@@ -1,13 +1,13 @@
 {
-  "generated_at_utc": "2026-12-01T20:50:29Z",
-  "last_completed_session": "2026-11-30",
+  "generated_at_utc": "2026-12-01T22:36:12Z",
+  "last_completed_session": "2026-12-01",
   "series": {
     "GSPC": {
       "provider": "yahoo",
       "series_id": "GSPC",
-      "raw_rows_last_snapshot": 10560,
+      "raw_rows_last_snapshot": 19351,
       "raw_duplicated_dates": 0,
-      "interim_rows": 10560,
+      "interim_rows": 19351,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -34,7 +34,7 @@
         "missing_examples": [],
         "non_session_examples": []
       },
-      "extreme_moves_flagged": 21,
+      "extreme_moves_flagged": 26,
       "extreme_moves_examples": [
         "2020-03-24: 8.97%",
         "2020-03-26: 6.05%",
@@ -44,16 +44,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 10559,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 10559,
-      "first_date": "1985-01-02",
-      "last_date": "2026-11-30"
+      "valid_rows": 19351,
+      "removed": {},
+      "transformations": [],
+      "rows": 19351,
+      "first_date": "1950-01-03",
+      "last_date": "2026-12-01"
     },
     "SPY": {
       "provider": "yahoo",
@@ -97,16 +93,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 8517,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 8517,
+      "valid_rows": 8518,
+      "removed": {},
+      "transformations": [],
+      "rows": 8518,
       "first_date": "1993-01-29",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "NDX": {
       "provider": "yahoo",
@@ -150,16 +142,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 9296,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 9296,
+      "valid_rows": 9297,
+      "removed": {},
+      "transformations": [],
+      "rows": 9297,
       "first_date": "1990-01-02",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "RUT": {
       "provider": "yahoo",
@@ -203,16 +191,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 9296,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 9296,
+      "valid_rows": 9297,
+      "removed": {},
+      "transformations": [],
+      "rows": 9297,
       "first_date": "1990-01-02",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "IRX": {
       "provider": "yahoo",
@@ -255,16 +239,12 @@
       "extreme_moves_examples": [],
       "stale_runs_5plus": 27,
       "unit_breaks_years": [],
-      "valid_rows": 9265,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 9265,
+      "valid_rows": 9266,
+      "removed": {},
+      "transformations": [],
+      "rows": 9266,
       "first_date": "1990-01-02",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "FVX": {
       "provider": "yahoo",
@@ -307,16 +287,12 @@
       "extreme_moves_examples": [],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 9265,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 9265,
+      "valid_rows": 9266,
+      "removed": {},
+      "transformations": [],
+      "rows": 9266,
       "first_date": "1990-01-02",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "TNX": {
       "provider": "yahoo",
@@ -359,16 +335,12 @@
       "extreme_moves_examples": [],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 9265,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 9265,
+      "valid_rows": 9266,
+      "removed": {},
+      "transformations": [],
+      "rows": 9266,
       "first_date": "1990-01-02",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "TYX": {
       "provider": "yahoo",
@@ -411,16 +383,12 @@
       "extreme_moves_examples": [],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 9265,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 9265,
+      "valid_rows": 9266,
+      "removed": {},
+      "transformations": [],
+      "rows": 9266,
       "first_date": "1990-01-02",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "DXY": {
       "provider": "yahoo",
@@ -455,16 +423,12 @@
       "extreme_moves_examples": [],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 9405,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 9405,
+      "valid_rows": 9406,
+      "removed": {},
+      "transformations": [],
+      "rows": 9406,
       "first_date": "1990-01-01",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "GOLD": {
       "provider": "yahoo",
@@ -505,17 +469,14 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 6588,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
+      "valid_rows": 6589,
+      "removed": {},
       "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura",
         "441 filas con OHLC inconsistente: high/low puestos a NaN"
       ],
-      "rows": 6588,
+      "rows": 6589,
       "first_date": "2000-08-30",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "OIL": {
       "provider": "yahoo",
@@ -556,20 +517,18 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 6595,
+      "valid_rows": 6596,
       "removed": {
-        "incomplete_or_future_session": 1,
         "missing_close": 1
       },
       "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura",
         "2 filas con precio <= 0 puestas a NaN (no se puede usar logaritmo)",
         "7 filas con OHLC inconsistente: high/low puestos a NaN",
         "Eliminadas 1 filas sin precio de cierre"
       ],
-      "rows": 6595,
+      "rows": 6596,
       "first_date": "2000-08-23",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "COPPER": {
       "provider": "yahoo",
@@ -607,17 +566,14 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 6592,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
+      "valid_rows": 6593,
+      "removed": {},
       "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura",
         "300 filas con OHLC inconsistente: high/low puestos a NaN"
       ],
-      "rows": 6592,
+      "rows": 6593,
       "first_date": "2000-08-30",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "HYG": {
       "provider": "yahoo",
@@ -661,16 +617,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 4942,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 4942,
+      "valid_rows": 4943,
+      "removed": {},
+      "transformations": [],
+      "rows": 4943,
       "first_date": "2007-04-11",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "LQD": {
       "provider": "yahoo",
@@ -714,16 +666,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 6124,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 6124,
+      "valid_rows": 6125,
+      "removed": {},
+      "transformations": [],
+      "rows": 6125,
       "first_date": "2002-07-30",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "IEF": {
       "provider": "yahoo",
@@ -761,16 +709,12 @@
       "extreme_moves_examples": [],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 6124,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 6124,
+      "valid_rows": 6125,
+      "removed": {},
+      "transformations": [],
+      "rows": 6125,
       "first_date": "2002-07-30",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "TIP": {
       "provider": "yahoo",
@@ -813,16 +757,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 5782,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 5782,
+      "valid_rows": 5783,
+      "removed": {},
+      "transformations": [],
+      "rows": 5783,
       "first_date": "2003-12-05",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "RSP": {
       "provider": "yahoo",
@@ -866,16 +806,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 5934,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 5934,
+      "valid_rows": 5935,
+      "removed": {},
+      "transformations": [],
+      "rows": 5935,
       "first_date": "2003-05-01",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "XLK": {
       "provider": "yahoo",
@@ -919,16 +855,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7027,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 7027,
+      "valid_rows": 7028,
+      "removed": {},
+      "transformations": [],
+      "rows": 7028,
       "first_date": "1998-12-22",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "XLF": {
       "provider": "yahoo",
@@ -972,16 +904,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7027,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 7027,
+      "valid_rows": 7028,
+      "removed": {},
+      "transformations": [],
+      "rows": 7028,
       "first_date": "1998-12-22",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "XLE": {
       "provider": "yahoo",
@@ -1025,16 +953,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7027,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 7027,
+      "valid_rows": 7028,
+      "removed": {},
+      "transformations": [],
+      "rows": 7028,
       "first_date": "1998-12-22",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "XLV": {
       "provider": "yahoo",
@@ -1078,16 +1002,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7027,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 7027,
+      "valid_rows": 7028,
+      "removed": {},
+      "transformations": [],
+      "rows": 7028,
       "first_date": "1998-12-22",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "XLY": {
       "provider": "yahoo",
@@ -1131,16 +1051,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7027,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 7027,
+      "valid_rows": 7028,
+      "removed": {},
+      "transformations": [],
+      "rows": 7028,
       "first_date": "1998-12-22",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "XLP": {
       "provider": "yahoo",
@@ -1184,16 +1100,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7027,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 7027,
+      "valid_rows": 7028,
+      "removed": {},
+      "transformations": [],
+      "rows": 7028,
       "first_date": "1998-12-22",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "XLI": {
       "provider": "yahoo",
@@ -1237,16 +1149,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7027,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 7027,
+      "valid_rows": 7028,
+      "removed": {},
+      "transformations": [],
+      "rows": 7028,
       "first_date": "1998-12-22",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "XLB": {
       "provider": "yahoo",
@@ -1290,16 +1198,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7027,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 7027,
+      "valid_rows": 7028,
+      "removed": {},
+      "transformations": [],
+      "rows": 7028,
       "first_date": "1998-12-22",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "XLU": {
       "provider": "yahoo",
@@ -1343,16 +1247,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7027,
-      "removed": {
-        "incomplete_or_future_session": 1
-      },
-      "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
-      ],
-      "rows": 7027,
+      "valid_rows": 7028,
+      "removed": {},
+      "transformations": [],
+      "rows": 7028,
       "first_date": "1998-12-22",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "VIX": {
       "provider": "cboe",
@@ -1807,33 +1707,33 @@
     },
     "VIX_close": {
       "dates_outside_spx_calendar": 35,
-      "ffilled": 4,
+      "ffilled": 5,
       "missing_after_start": 0
     },
     "SKEW_close": {
       "dates_outside_spx_calendar": 0,
-      "ffilled": 13,
+      "ffilled": 14,
       "missing_after_start": 3
     },
     "VIX9D_close": {
       "dates_outside_spx_calendar": 0,
-      "ffilled": 0,
+      "ffilled": 1,
       "missing_after_start": 0
     },
     "VIX3M_close": {
       "dates_outside_spx_calendar": 0,
-      "ffilled": 0,
+      "ffilled": 1,
       "missing_after_start": 0
     },
     "VVIX_close": {
       "dates_outside_spx_calendar": 0,
-      "ffilled": 37,
+      "ffilled": 38,
       "missing_after_start": 24
     }
   },
   "cross_checks": {
     "SPY_adj_vs_GSPC": {
-      "compared_days": 8516,
+      "compared_days": 8517,
       "days_above_tol": 36,
       "tolerance": 0.01,
       "corr": 0.98501,
@@ -1847,9 +1747,9 @@
     }
   },
   "yield_units_check": {
-    "FVX": {
-      "min": 0.195,
-      "max": 9.1,
+    "TNX": {
+      "min": 0.499,
+      "max": 9.09,
       "out_of_range_rows": 0
     },
     "IRX": {
@@ -1857,41 +1757,71 @@
       "max": 7.99,
       "out_of_range_rows": 0
     },
+    "FVX": {
+      "min": 0.195,
+      "max": 9.1,
+      "out_of_range_rows": 0
+    },
     "TYX": {
       "min": 0.937,
       "max": 9.18,
-      "out_of_range_rows": 0
-    },
-    "TNX": {
-      "min": 0.499,
-      "max": 9.09,
       "out_of_range_rows": 0
     }
   },
   "macro": {
     "CPIAUCSL": {
-      "status": "missing (sin FRED_API_KEY o descarga fallida)"
+      "status": "ok",
+      "mode": "alfred_first_release",
+      "rows": 651,
+      "first_publication": "1972-08-22",
+      "last_publication": "2026-11-10"
     },
     "UNRATE": {
-      "status": "missing (sin FRED_API_KEY o descarga fallida)"
+      "status": "ok",
+      "mode": "alfred_first_release",
+      "rows": 799,
+      "first_publication": "1960-04-12",
+      "last_publication": "2026-11-06"
     },
     "PAYEMS": {
-      "status": "missing (sin FRED_API_KEY o descarga fallida)"
+      "status": "ok",
+      "mode": "alfred_first_release",
+      "rows": 858,
+      "first_publication": "1955-06-07",
+      "last_publication": "2026-11-06"
     },
     "INDPRO": {
-      "status": "missing (sin FRED_API_KEY o descarga fallida)"
+      "status": "ok",
+      "mode": "alfred_first_release",
+      "rows": 922,
+      "first_publication": "1950-03-01",
+      "last_publication": "2026-11-17"
     },
     "ICSA": {
-      "status": "missing (sin FRED_API_KEY o descarga fallida)"
+      "status": "ok",
+      "mode": "alfred_first_release",
+      "rows": 913,
+      "first_publication": "2009-06-04",
+      "last_publication": "2026-11-25"
     },
     "NFCI": {
-      "status": "missing (sin FRED_API_KEY o descarga fallida)"
+      "status": "ok",
+      "mode": "alfred_first_release",
+      "rows": 809,
+      "first_publication": "2011-06-02",
+      "last_publication": "2026-11-25"
     },
     "BAA10Y": {
-      "status": "missing (sin FRED_API_KEY o descarga fallida)"
+      "status": "ok",
+      "mode": "latest",
+      "rows": 10226,
+      "lag_sessions": 1
     },
     "T10YIE": {
-      "status": "missing (sin FRED_API_KEY o descarga fallida)"
+      "status": "ok",
+      "mode": "latest",
+      "rows": 5981,
+      "lag_sessions": 1
     }
   },
   "epu": {
@@ -1910,11 +1840,77 @@
     "last": "2027-11-17",
     "years_with_atypical_count": {}
   },
-  "data_version": "0373ef0a6fcb",
+  "positioning": {
+    "COT": {
+      "status": "ok",
+      "reports": 1945,
+      "first": "1986-01-15",
+      "last": "2026-11-24",
+      "lag": "sesión siguiente a fecha + 3 días (viernes)"
+    },
+    "MARGIN_DEBT": {
+      "status": "ok",
+      "months": 358,
+      "first": "1997-01-31",
+      "last": "2026-10-31",
+      "lag": "fin de mes + 50 días (conservador)"
+    }
+  },
+  "intl": {
+    "DAX": {
+      "status": "ok",
+      "rows": 9843,
+      "first": "1987-12-30",
+      "last": "2026-11-30"
+    },
+    "FTSE": {
+      "status": "ok",
+      "rows": 10841,
+      "first": "1984-01-03",
+      "last": "2026-11-30"
+    },
+    "N225": {
+      "status": "ok",
+      "rows": 15216,
+      "first": "1965-01-05",
+      "last": "2026-11-30"
+    },
+    "CAC": {
+      "status": "ok",
+      "rows": 9335,
+      "first": "1990-03-01",
+      "last": "2026-11-30"
+    },
+    "TSX": {
+      "status": "ok",
+      "rows": 11907,
+      "first": "1979-06-29",
+      "last": "2026-11-30"
+    },
+    "ASX": {
+      "status": "ok",
+      "rows": 8602,
+      "first": "1992-11-23",
+      "last": "2026-11-30"
+    },
+    "HSI": {
+      "status": "ok",
+      "rows": 9851,
+      "first": "1986-12-31",
+      "last": "2026-11-30"
+    },
+    "SMI": {
+      "status": "ok",
+      "rows": 9055,
+      "first": "1990-11-09",
+      "last": "2026-11-30"
+    }
+  },
+  "data_version": "fbb73e189818",
   "panel": {
-    "rows": 10559,
+    "rows": 19351,
     "columns": 51,
-    "first_date": "1985-01-02",
-    "last_date": "2026-11-30"
+    "first_date": "1950-01-03",
+    "last_date": "2026-12-01"
   }
 }

@@ -2,6 +2,8 @@
 
 Etapas (en orden):
     tune      ajuste de hiperparámetros en la ventana 2000-2009
+    tune_b    ajuste de los modelos del bloque B (parsimonioso, historia larga, panel) en 2000-2009
+    risk      bloque A: volatilidad futura, rango probable y caídas fuertes (ajuste, backtest e informe)
     ablation  selección de familias de variables/fuentes en la ventana 2010-2020
     final     backtest walk-forward de todos los candidatos 2000-hoy + calibración
     report    métricas, contrastes, regímenes, selección e informes Markdown
@@ -23,17 +25,24 @@ log = get_logger("run_experiments")
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--stage", choices=["tune", "ablation", "final", "report", "all"], default="all")
+    ap.add_argument("--stage", choices=["tune", "tune_b", "ablation", "final", "risk", "report", "all"],
+                    default="all")
     args = ap.parse_args()
     from src.models import experiments as ex
 
-    stages = ["tune", "ablation", "final", "report"] if args.stage == "all" else [args.stage]
+    stages = ["tune", "tune_b", "ablation", "final", "risk", "report"] if args.stage == "all" else [args.stage]
     data = ex.load_dataset() if any(s != "report" for s in stages) else None
     for st in stages:
         t0 = time.time()
         log.info("=== Etapa %s ===", st)
         if st == "tune":
             ex.stage_tune(data)
+        elif st == "tune_b":
+            from src.models import blockb
+            blockb.stage_tune_b(data)
+        elif st == "risk":
+            from src.models import risk
+            risk.stage_risk(data)
         elif st == "ablation":
             ex.stage_ablation(data)
         elif st == "final":

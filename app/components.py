@@ -58,6 +58,12 @@ def prob_bar(p_up: float) -> str:
             f'<div style="width:{down_w}%;background:{DOWN};justify-content:flex-end">Bajada {pct(down)} ▼</div></div>')
 
 
+def conf_span(level) -> str:
+    level = level or "—"
+    col = {"Alta": UP, "Moderada": "#b8860b", "Baja": DOWN}.get(level, NEUTRAL)
+    return f'<span style="color:{col};font-weight:600">{esc(level)}</span>'
+
+
 def card(kicker: str, big: str, sub: str = "", extra: str = "") -> str:
     return (f'<div class="sp-card"><div class="sp-kicker">{esc(kicker)}</div><div class="sp-big">{big}</div>'
             f'<div class="sp-sub">{sub}</div>{extra}</div>')

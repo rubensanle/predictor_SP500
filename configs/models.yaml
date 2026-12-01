@@ -14,10 +14,26 @@ feature_sets:
   extended_macro: [price, trend, oscillators, volatility, volume, implied_vol_core, rates, fx, indices, calendar,
                    implied_vol_ext, commodities, credit, breadth, sectors, macro, credit_fred]
 
+  # Bloque B: nuevas fuentes sobre el conjunto 'core' (elegido en la primera ablación).
+  core_macro: [price, trend, oscillators, volatility, volume, implied_vol_core, rates, fx, indices, calendar,
+               macro, credit_fred]
+  core_positioning: [price, trend, oscillators, volatility, volume, implied_vol_core, rates, fx, indices, calendar,
+                     positioning]
+  core_macro_positioning: [price, trend, oscillators, volatility, volume, implied_vol_core, rates, fx, indices,
+                           calendar, macro, credit_fred, positioning]
+  # Bloque B: conjunto parsimonioso definido A PRIORI por la literatura (no por resultados):
+  # momentum de series temporales y tendencia (Moskowitz-Ooi-Pedersen 2012), prima de varianza
+  # (Bollerslev-Tauchen-Zhou 2009), pendiente de la curva y spread de crédito (Fama-French 1989).
+  parsimonious: {features: [mom_12_1, dist_sma200, vrp_20, term_10y_3m, baa10y]}
+  # Bloque B: solo variables calculables con el cierre del índice (historia desde 1953 y panel internacional).
+  long_price: {features: [mom_12_1, dist_sma200, ret_20d, rv_20, drawdown_52w]}
+
 # Conjunto usado para el ajuste de hiperparámetros.
 tuning_feature_set: extended
 
 ablation:
+  sets: [core, extended, extended_epu, extended_fomc, extended_macro, core_macro, core_positioning,
+         core_macro_positioning]
   # Un conjunto de variables más rico que 'core' solo se acepta si reduce la pérdida de validación
   # (log loss / MSE) más de este porcentaje relativo. Evita añadir fuentes por diferencias de ruido.
   min_relative_improvement: 0.0025
@@ -55,3 +71,25 @@ regression:
       num_leaves: [2, 4, 8]
       n_estimators: [50, 150, 400]
       min_child_samples: [100, 400]
+
+# Bloque B: modelos nuevos (se ajustan también solo en la ventana 2000-2009).
+block_b:
+  long_train_start: "1953-06-01"
+  panel_markets: [DAX, FTSE, N225, CAC, TSX, ASX, HSI, SMI]
+  logistic_grid: {C: [0.0001, 0.001, 0.01, 0.1, 1.0]}
+  linear_grid: {alpha: [1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0]}
+  xgboost_fixed: {learning_rate: 0.03, subsample: 0.8, colsample_bytree: 0.8, reg_lambda: 1.0, tree_method: hist}
+  xgboost_grid: {max_depth: [1, 2], n_estimators: [50, 150], min_child_weight: [50, 200]}
+  shrink_min_samples: 750
+
+# Bloque A: riesgo (volatilidad futura, rango probable y caídas fuertes).
+block_a:
+  crash_thresholds: {1: -0.02, 5: -0.03, 20: -0.05, 60: -0.10}
+  range_quantiles: [0.10, 0.90]
+  vol_floor: 0.01
+  har_features: [log_rv_5, log_rv_20, log_rv_60, log_vix]
+  crash_logit_features: [log_vix, log_rv_20, vix_z_250, drawdown_52w, dist_sma200]
+  har_grid: {alpha: [0.1, 1.0, 10.0, 100.0]}
+  logistic_grid: {C: [0.001, 0.01, 0.1, 1.0]}
+  xgboost_fixed: {learning_rate: 0.03, subsample: 0.8, colsample_bytree: 0.7, reg_lambda: 1.0, tree_method: hist}
+  xgboost_grid: {max_depth: [2, 3], n_estimators: [100, 300], min_child_weight: [20, 100]}

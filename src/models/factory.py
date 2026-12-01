@@ -14,7 +14,7 @@ from src.baselines.baselines import ZeroBaseline, make_linear
 
 MODEL_NAMES = {"clf": ["zero", "hist_mean", "logistic", "xgboost", "lightgbm"],
                "reg": ["zero", "hist_mean", "linear", "xgboost", "lightgbm"]}
-BASELINES = {"zero", "hist_mean", "logistic", "linear"}
+BASELINES = {"zero", "hist_mean", "hist_mean_long", "logistic", "linear"}
 LINEAR = {"logistic", "linear"}
 GBM = {"xgboost", "lightgbm"}
 

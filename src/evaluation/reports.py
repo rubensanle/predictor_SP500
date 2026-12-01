@@ -158,9 +158,11 @@ def build_all_reports() -> dict:
             tables[(h, wname)] = (tc, tr, wc, wr)
             reg_g = cmp.regimes(data, wc.index)
             sel_c, sel_r = sel[h]["clf_candidate"], sel[h]["reg_model"]
-            clf_c = list(dict.fromkeys([sel_c, ref_clf, "hist_mean", "xgboost+isotonic", "lightgbm+isotonic"]))
+            clf_c = list(dict.fromkeys([sel_c, ref_clf, "hist_mean", sel[h]["clf_best_advanced"], "xgboost+isotonic",
+                                        "lightgbm+isotonic"]))
             clf_c = [c for c in clf_c if c in wc]
-            reg_c = [c for c in dict.fromkeys([sel_r, ref_reg, "hist_mean", "xgboost", "lightgbm"]) if c in wr]
+            reg_c = [c for c in dict.fromkeys([sel_r, ref_reg, "hist_mean", sel[h]["reg_best_advanced"], "xgboost",
+                                               "lightgbm"]) if c in wr]
             hs[wname] = {
                 "ref_clf": ref_clf, "ref_reg": ref_reg,
                 "clf": tc.replace({np.nan: None}).to_dict(orient="index"),

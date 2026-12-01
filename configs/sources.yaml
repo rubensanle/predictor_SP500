@@ -35,6 +35,17 @@ yahoo:
     XLI:    {symbol: "XLI",      family: sectors,    tier: recommended, description: "Industrial Select Sector SPDR"}
     XLB:    {symbol: "XLB",      family: sectors,    tier: recommended, description: "Materials Select Sector SPDR"}
     XLU:    {symbol: "XLU",      family: sectors,    tier: recommended, description: "Utilities Select Sector SPDR"}
+  # Índices internacionales: SOLO para el experimento de panel (entrenar con varios mercados).
+  # No se alinean al panel del S&P 500 ni se usan como variables.
+  intl_series:
+    DAX:  {symbol: "^GDAXI",  description: "DAX (Alemania)"}
+    FTSE: {symbol: "^FTSE",   description: "FTSE 100 (Reino Unido)"}
+    N225: {symbol: "^N225",   description: "Nikkei 225 (Japón)"}
+    CAC:  {symbol: "^FCHI",   description: "CAC 40 (Francia)"}
+    TSX:  {symbol: "^GSPTSE", description: "S&P/TSX (Canadá)"}
+    ASX:  {symbol: "^AXJO",   description: "S&P/ASX 200 (Australia)"}
+    HSI:  {symbol: "^HSI",    description: "Hang Seng (Hong Kong)"}
+    SMI:  {symbol: "^SSMI",   description: "SMI (Suiza)"}
 
 cboe:
   # Ficheros CSV de histórico diario publicados por Cboe (cdn.cboe.com). Uso interno; no redistribuir.
@@ -70,6 +81,30 @@ epu:
   # Economic Policy Uncertainty (Baker, Bloom & Davis), índice diario basado en prensa.
   url: "https://www.policyuncertainty.com/media/All_Daily_Policy_Data.csv"
   family: uncertainty
+  tier: experimental
+  max_retries: 3
+  backoff_seconds: 5
+
+cftc:
+  # Commitments of Traders (informe legacy, futuros). Datos del martes; publicación el viernes 15:30 ET.
+  history_url: "https://www.cftc.gov/files/dea/history/deacot1986_2016.zip"
+  annual_url: "https://www.cftc.gov/files/dea/history/deacot{year}.zip"
+  first_annual_year: 2017
+  # 138741 = S&P 500 (contrato grande, desde 1986); 13874A = E-mini (desde 1997, 1/5 del grande).
+  codes: {"138741": 1.0, "13874A": 0.2}
+  publication_lag_days: 3
+  family: positioning
+  tier: experimental
+  max_retries: 3
+  backoff_seconds: 5
+
+finra:
+  # Estadísticas de cuentas de margen (deuda en margen), mensual desde 1997.
+  page_url: "https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics"
+  # FINRA publica hacia la tercera semana del mes siguiente: se usa un retraso conservador de 50 días
+  # desde el fin de mes (no hay fechas de publicación históricas).
+  publication_lag_days: 50
+  family: positioning
   tier: experimental
   max_retries: 3
   backoff_seconds: 5

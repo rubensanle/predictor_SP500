@@ -168,6 +168,57 @@ def _macro_pit(panel_index: pd.DatetimeIndex) -> tuple[pd.DataFrame | None, dict
     return pd.DataFrame(out, index=panel_index), report
 
 
+def pit_align(values: pd.DataFrame, available: pd.Series, panel_index: pd.DatetimeIndex) -> pd.DataFrame:
+    """Alinea observaciones con fecha de disponibilidad a las sesiones: cada fila es utilizable desde la
+    sesión ESTRICTAMENTE posterior a `available`. Solo se avanza en el tiempo (nunca se vuelve a una
+    observación anterior). Devuelve las columnas de `values` por sesión + `obs_date`."""
+    df = values.copy()
+    df["available"] = pd.to_datetime(available.values)
+    df["obs_date"] = df.index
+    pos = panel_index.searchsorted(df["available"].values, side="right")
+    keep = pos < len(panel_index)
+    df = df[keep]
+    df["usable_from"] = panel_index[pos[keep]]
+    df = df.sort_values(["usable_from", "obs_date"])
+    df = df[df["obs_date"] >= df["obs_date"].cummax()]
+    df = df.drop_duplicates("usable_from", keep="last").set_index("usable_from")
+    return df.drop(columns=["available"]).reindex(panel_index, method="ffill")
+
+
+def _positioning_pit(panel_index: pd.DatetimeIndex) -> tuple[pd.DataFrame | None, dict]:
+    """COT (CFTC) y deuda en margen (FINRA), transformados en su frecuencia y alineados point-in-time."""
+    out, rep = {}, {}
+    p = interim_path("cftc", "COT_SP500")
+    if p.exists():
+        cot = read_parquet(p).sort_index()
+        net = (cot["noncomm_long"] - cot["noncomm_short"]) / cot["open_interest"]
+        vals = pd.DataFrame({"net": net,
+                             "z156": (net - net.rolling(156, min_periods=104).mean()) /
+                                     net.rolling(156, min_periods=104).std(),
+                             "chg4": net - net.shift(4)}, index=cot.index)
+        al = pit_align(vals, cot["release_date"], panel_index)
+        out.update({"cot_nc_net_pct": al["net"], "cot_nc_net_z_156w": al["z156"], "cot_nc_net_chg_4w": al["chg4"]})
+        out["cot_age_days"] = (panel_index - pd.DatetimeIndex(al["obs_date"])).days
+        rep["COT"] = {"status": "ok", "reports": int(len(cot)), "first": str(cot.index.min().date()),
+                      "last": str(cot.index.max().date()), "lag": "sesión siguiente a fecha + 3 días (viernes)"}
+    else:
+        rep["COT"] = {"status": "missing"}
+    p = interim_path("finra", "MARGIN_DEBT")
+    if p.exists():
+        m = read_parquet(p).sort_index()
+        lm = np.log(m["margin_debt"])
+        vals = pd.DataFrame({"yoy": lm - lm.shift(12), "chg3": lm - lm.shift(3)}, index=m.index)
+        al = pit_align(vals, m["release_date"], panel_index)
+        out.update({"margin_debt_yoy": al["yoy"], "margin_debt_chg_3m": al["chg3"]})
+        rep["MARGIN_DEBT"] = {"status": "ok", "months": int(len(m)), "first": str(m.index.min().date()),
+                              "last": str(m.index.max().date()), "lag": "fin de mes + 50 días (conservador)"}
+    else:
+        rep["MARGIN_DEBT"] = {"status": "missing"}
+    if not out:
+        return None, rep
+    return pd.DataFrame(out, index=panel_index), rep
+
+
 def build_processed(now_utc: pd.Timestamp | None = None) -> dict:
     cfg = get_config()
     sources = get_sources()
@@ -261,6 +312,30 @@ def build_processed(now_utc: pd.Timestamp | None = None) -> dict:
                            "last": str(fomc.index.max().date()),
                            "years_with_atypical_count": {int(k): int(v) for k, v in per_year.items()
                                                          if v < 7 or v > 9}}
+
+    pos, pos_rep = _positioning_pit(panel_index)
+    reports["positioning"] = pos_rep
+    if pos is not None:
+        write_parquet(pos, proc / "positioning.parquet")
+
+    # Índices internacionales (solo experimento de panel): limpieza individual en su propio calendario.
+    intl_dir = proc / "intl"
+    intl_dir.mkdir(parents=True, exist_ok=True)
+    reports["intl"] = {}
+    for sid in sources["yahoo"].get("intl_series", {}):
+        p = interim_path("yahoo", sid)
+        if not p.exists():
+            reports["intl"][sid] = {"status": "missing"}
+            continue
+        raw = read_parquet(p)
+        # Calendario propio: se eliminan solo fechas futuras (no se aplica el calendario NYSE).
+        today = pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
+        raw = raw[raw.index < today]
+        raw = raw[~raw.index.duplicated(keep="last")].sort_index()
+        raw = raw[raw["close"] > 0]
+        write_parquet(raw[["close"]], intl_dir / f"{sid}.parquet")
+        reports["intl"][sid] = {"status": "ok", "rows": int(len(raw)), "first": str(raw.index.min().date()),
+                                "last": str(raw.index.max().date())}
 
     data_version = dataframe_hash(panel)[:12]
     reports["data_version"] = data_version

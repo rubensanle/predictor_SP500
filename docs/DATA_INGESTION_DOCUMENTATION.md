@@ -22,6 +22,9 @@ Resumen de la última ejecución: `data/raw/last_ingestion.json`.
 | Cboe | `cboe.py` | VIX, SKEW, VIX9D, VIX3M, VVIX | Completa (Cboe publica un CSV con todo el histórico) + diff con lo almacenado | Fecha de Nueva York (MM/DD/YYYY) | Diaria |
 | FRED/ALFRED | `fred.py` | 6 macro (primera publicación) + 2 diarias | Completa; macro en trozos de 10 años de observación | Fecha de observación + `realtime_start` (publicación) | Mensual/semanal/diaria |
 | EPU | `epu.py` | Índice diario | Completa | Fecha natural (EE. UU.) | Diaria (t+1) |
+| CFTC | `cftc.py` | COT del S&P 500 (contrato grande + E-mini) | Completa (histórico 1986-2016 + ficheros anuales) | Fecha del martes; publicación el viernes (+3 días) | Semanal |
+| FINRA | `finra.py` | Deuda en margen | Completa (Excel enlazado desde su web) | Fin de mes; utilizable +50 días | Mensual |
+| Yahoo (internacional) | `yahoo.py` (`intl_series`) | 8 índices | Igual que Yahoo | Calendario de cada mercado | Diaria |
 | Federal Reserve | `fomc.py` | Reuniones programadas | Página actual + páginas históricas por año (las inexistentes devuelven 404 y se ignoran) | Fecha del comunicado | Ocho al año |
 
 ## 3. Robustez
@@ -49,6 +52,16 @@ Resumen de la última ejecución: `data/raw/last_ingestion.json`.
 Primera descarga completa: 33 series correctas (26 Yahoo, 5 Cboe, EPU, FOMC), 8 series FRED omitidas por falta
 de clave, 0 errores. ^GSPC: 10.560 filas (1985-01-02 → 2026-12-01, la última sesión se descartó al limpiar por
 estar en curso). FOMC: 272 reuniones programadas 1994-2027.
+
+## 5 bis. Ejecución completa del 1-dic-2026 (con FRED_API_KEY)
+
+51 series correctas, 0 errores ni omisiones:
+- 26 Yahoo, más ^GSPC desde 1950 y 8 índices internacionales;
+- 5 Cboe;
+- 8 FRED;
+- EPU, FOMC, CFTC COT (1.945 informes) y FINRA (358 meses).
+
+La clave no aparece en logs ni en el manifiesto (verificado).
 
 ## 6. Licencias y almacenamiento
 

@@ -45,6 +45,12 @@ Columnas `<SERIE>_<campo>` alineadas a las sesiones de ^GSPC (relleno hacia dela
   vencido), `end_date_h` = fecha de la sesión t+h.
 - `close` = cierre de ^GSPC en t (precio de referencia).
 
+### 3.4 bis Objetivos de riesgo (`src/models/risk.py`, calculados al vuelo)
+`vol_fut_h` = sqrt(media de r² en t+1..t+h)·sqrt(252) (h=1: |r|·sqrt(252)); `logvol_h` = log(max(vol, 0,01));
+`crash_h` = 1 si R(t,h) < umbral. Predictores transformados: `log_rv_5/20/60`, `log_vix`.
+Backtest de riesgo: `data/processed/backtest/risk_oos.parquet` (date, horizon, target ∈ {vol, crash, range}, model,
+pred | q_lo/q_hi, y, end_date, fold).
+
 ### 3.5 `data/processed/backtest/oos_predictions.parquet`
 Formato largo: `date, horizon, task (clf|reg), model, pred` (P(subida) o retorno), `pred_none/pred_sigmoid/
 pred_isotonic` (solo clf), `y` (objetivo real), `end_date`, `fold` (año), `train_end`, `n_train`.
@@ -71,6 +77,11 @@ pred_isotonic` (solo clf), `y` (objetivo real), `end_date`, `fold` (año), `trai
 | top_factors | JSON `{selected: [...], challenger: [...]}` |
 | warnings | Avisos de monitorización en el momento de la predicción |
 | challenger_model, challenger_prob_up, challenger_expected_return | Modelo experimental no seleccionado |
+| vol_forecast | Volatilidad esperada anualizada en t+1..t+h (bloque A) |
+| crash_prob, crash_threshold | Probabilidad de R(t,h) < umbral y umbral usado (−2 / −3 / −5 / −10 %) |
+| range_method | `vol_scaled` (rango condicionado a la volatilidad) o `uncond` (cuantiles históricos); define `return_low/high` |
+| risk_confidence | JSON con la confianza de volatilidad, caída y rango |
+| realized_vol, in_range, crash_occurred | Al vencer: volatilidad realizada, si el retorno cayó en el rango, si hubo caída fuerte |
 
 Restricción `UNIQUE(as_of_date, horizon, model_version)`: re-ejecutar el flujo no duplica predicciones.
 Dirección predicha = "sube" si `prob_up > 0,5`; acierto si coincide con `realized_return > 0`.

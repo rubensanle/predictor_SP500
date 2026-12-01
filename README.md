@@ -1,26 +1,29 @@
 # Sistema predictivo del S&P 500 (versión A)
 
 Aplicación web **informativa y experimental** que estima, para 1, 5, 20 y 60 sesiones bursátiles, la
-probabilidad de subida/bajada del S&P 500 y su retorno esperado, con un registro auditable de cada
-predicción y una evaluación honesta frente a referencias simples.
+probabilidad de subida/bajada del S&P 500, su retorno esperado y su **riesgo** (volatilidad esperada, rango
+probable del 80 % y probabilidad de caída fuerte), con un registro auditable de cada predicción y una
+evaluación honesta frente a referencias simples.
 
 > ⚠️ No constituye asesoramiento financiero, recomendación personalizada ni garantía de resultados.
 
-## Resultado principal (medido, no esperado)
+## Resultados principales (medidos, no esperados)
 
-Con datos gratuitos diarios y validación walk-forward estricta (ajuste 2000-2009, selección 2010-2020,
-test 2021-2026), **ningún modelo avanzado (XGBoost, LightGBM) supera de forma estadísticamente
-convincente a las referencias simples** en ningún horizonte. Por eso los modelos en producción son
-baselines: regresión logística/Ridge (h = 1) y frecuencia/media histórica (h = 5, 20, 60), con
-confianza "Baja" en la app. Detalle: [`docs/MODEL_COMPARISON_REPORT.md`](docs/MODEL_COMPARISON_REPORT.md) y
-[`docs/MODEL_CARD.md`](docs/MODEL_CARD.md).
+Protocolo: walk-forward anual, ajuste 2000-2009, selección 2010-2020, test 2021-2026.
+Detalle en [`docs/IMPROVEMENT_EXPERIMENTS.md`](docs/IMPROVEMENT_EXPERIMENTS.md).
 
-| h | Tasa real de subidas (test) | Log loss seleccionado (test) | Mejor avanzado (test) | ¿Mejora significativa? |
-|---:|---:|---:|---:|---|
-| 1 | 53,3 % | 0,6904 (logística) | 0,6899 (LightGBM, p = 0,35) | No |
-| 5 | 58,2 % | 0,6798 (frecuencia histórica) | 0,6792 (XGBoost, p = 0,61) | No |
-| 20 | 65,3 % | 0,6471 (frecuencia histórica) | 0,6460 (LightGBM, p = 0,80) | No |
-| 60 | 74,5 % | 0,5752 (frecuencia histórica) | 0,5816 (XGBoost, peor) | No |
+1. **Dirección: sin ventaja demostrada.** Ningún modelo avanzado supera de forma significativa a las referencias
+   simples. Se probaron GBM, combinación, contracción, el modelo parsimonioso, la historia desde 1953, el panel de
+   9 índices, la macro point-in-time, el COT y el margen. La confianza en la dirección es **Baja**.
+2. **Riesgo: predecible y fiable.** Volatilidad, rango del 80 % y caídas fuertes mejoran con claridad y de forma
+   significativa a sus referencias, en validación y en test. Confianza **Alta** en 8 de 12 salidas.
+
+| h | Dirección: log loss en test (seleccionado / frecuencia histórica) | Volatilidad: R² en test frente a la referencia | Caída fuerte: AUC en test | Rango 80 %: cobertura en test |
+|---:|---|---:|---:|---:|
+| 1 | 0,6904 / 0,6910 | +0,11 | 0,77 | 81 % |
+| 5 | 0,6797 / 0,6797 | +0,37 | 0,73 | 80 % |
+| 20 | 0,6446 / 0,6473 | +0,41 | no seleccionado | 79 % |
+| 60 | 0,5757 / 0,5757 | no seleccionado | no seleccionado | 79 % |
 
 ## Instalación
 
@@ -30,7 +33,7 @@ Requisitos: Python 3.12 (probado en Windows 11).
 cd predictorSP500
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-copy .env.example .env    # opcional: añadir FRED_API_KEY para la familia macro
+copy .env.example .env    # añadir FRED_API_KEY (gratuita) para la macro point-in-time
 ```
 
 ## Uso
@@ -52,11 +55,11 @@ Desde la carpeta del proyecto y con el entorno activado (`.\.venv\Scripts\Activa
 
 ## Cómo funciona
 
-1. **Ingesta** (Yahoo Finance, Cboe, Federal Reserve, EPU; FRED/ALFRED con clave): snapshots brutos
+1. **Ingesta** (Yahoo Finance, Cboe, FRED/ALFRED, CFTC COT, FINRA, Federal Reserve, EPU): snapshots brutos
    inmutables con hash y manifiesto, actualización incremental, reintentos, control de cambios.
 2. **Calidad**: validaciones automáticas (duplicados, calendario NYSE, sesión incompleta, OHLC, unidades,
    valores congelados, extremos marcados pero conservados) → [`DATA_QUALITY_REPORT`](docs/DATA_QUALITY_REPORT.md).
-3. **Variables**: 84 variables sin información futura (verificado por tests de truncado) →
+3. **Variables**: 89 variables sin información futura (verificado por tests de truncado) →
    [`FEATURES_DOCUMENTATION`](docs/FEATURES_DOCUMENTATION.md).
 4. **Validación walk-forward** anual con purgado de h sesiones + embargo, calibración walk-forward,
    contrastes Diebold-Mariano/Clark-West y bootstrap por bloques.
@@ -79,6 +82,8 @@ Desde la carpeta del proyecto y con el entorno activado (`.\.venv\Scripts\Activa
 | [MODEL_COMPARISON_REPORT](docs/MODEL_COMPARISON_REPORT.md) | Comparación frente a baselines (generado) |
 | [VALIDATION_REPORT](docs/VALIDATION_REPORT.md) | Diseño de validación, ajuste, ablación, calibración (generado) |
 | [MODEL_CARD](docs/MODEL_CARD.md) | Ficha del modelo y resultados |
+| [IMPROVEMENT_EXPERIMENTS](docs/IMPROVEMENT_EXPERIMENTS.md) | Bloques A (riesgo) y B (dirección): opciones y decisión |
+| [RISK_REPORT](docs/RISK_REPORT.md) | Resultados detallados del bloque A (generado) |
 | [DEPLOYMENT](docs/DEPLOYMENT.md) · [MONITORING](docs/MONITORING.md) | Despliegue y monitorización |
 | [LIMITATIONS](docs/LIMITATIONS.md) | Limitaciones |
 | [PROJECT_STATUS](docs/PROJECT_STATUS.md) | Estado del proyecto y tareas pendientes |

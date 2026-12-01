@@ -5,8 +5,8 @@
     "best_baseline_reg": "linear",
     "best_adv_clf": "lightgbm",
     "verdict_clf": "validación: mejora no significativa; test: mejora no significativa",
-    "best_adv_reg": "lightgbm",
-    "verdict_reg": "validación Δ%MSE -0.05% (p DM 0.864); test Δ%MSE -0.65% (p DM 0.074)",
+    "best_adv_reg": "combo",
+    "verdict_reg": "validación Δ%MSE -0.07% (p DM 0.556); test Δ%MSE -0.30% (p DM 0.070)",
     "selected_clf": "logistic",
     "selected_reg": "linear",
     "years_adv_better": "14/27"
@@ -15,36 +15,36 @@
     "h": 5,
     "best_baseline_clf": "hist_mean",
     "best_baseline_reg": "linear",
-    "best_adv_clf": "xgboost",
+    "best_adv_clf": "parsi_logistic",
     "verdict_clf": "validación: no mejora; test: mejora no significativa",
     "best_adv_reg": "xgboost",
-    "verdict_reg": "validación Δ%MSE -0.20% (p DM 0.550); test Δ%MSE +0.03% (p DM 0.940)",
+    "verdict_reg": "validación Δ%MSE -0.20% (p DM 0.550); test Δ%MSE +0.05% (p DM 0.904)",
     "selected_clf": "hist_mean",
     "selected_reg": "linear",
-    "years_adv_better": "12/27"
+    "years_adv_better": "14/27"
   },
   {
     "h": 20,
-    "best_baseline_clf": "hist_mean",
-    "best_baseline_reg": "hist_mean",
-    "best_adv_clf": "lightgbm",
-    "verdict_clf": "validación: no mejora; test: mejora no significativa",
+    "best_baseline_clf": "logistic",
+    "best_baseline_reg": "linear",
+    "best_adv_clf": "combo",
+    "verdict_clf": "validación: mejora no significativa; test: no mejora",
     "best_adv_reg": "xgboost",
-    "verdict_reg": "validación Δ%MSE -0.26% (p DM 0.779); test Δ%MSE -3.02% (p DM 0.088)",
-    "selected_clf": "hist_mean",
-    "selected_reg": "hist_mean",
-    "years_adv_better": "11/27"
+    "verdict_reg": "validación Δ%MSE +0.26% (p DM 0.719); test Δ%MSE -1.53% (p DM 0.313)",
+    "selected_clf": "logistic",
+    "selected_reg": "linear",
+    "years_adv_better": "14/27"
   },
   {
     "h": 60,
     "best_baseline_clf": "hist_mean",
-    "best_baseline_reg": "hist_mean",
-    "best_adv_clf": "xgboost",
+    "best_baseline_reg": "linear",
+    "best_adv_clf": "combo",
     "verdict_clf": "validación: no mejora; test: no mejora",
-    "best_adv_reg": "lightgbm",
-    "verdict_reg": "validación Δ%MSE -0.92% (p DM 0.692); test Δ%MSE -1.16% (p DM 0.664)",
+    "best_adv_reg": "combo",
+    "verdict_reg": "validación Δ%MSE +2.30% (p DM 0.345); test Δ%MSE +1.69% (p DM 0.141)",
     "selected_clf": "hist_mean",
-    "selected_reg": "hist_mean",
-    "years_adv_better": "8/27"
+    "selected_reg": "linear",
+    "years_adv_better": "12/27"
   }
 ]

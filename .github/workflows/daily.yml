@@ -5,7 +5,7 @@
 name: daily-pipeline
 on:
   schedule:
-    - cron: "30 22 * * 1-5"   # 22:30 UTC (17:30/18:30 en Nueva York según horario de verano)
+    - cron: "30 7 * * 2-6"    # 07:30 UTC, mar-sáb: datos de la sesión anterior completos (VIX incluido)
   workflow_dispatch:
 permissions:
   contents: write

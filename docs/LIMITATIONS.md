@@ -2,9 +2,14 @@
 
 ## 1. Capacidad predictiva
 
-- **No se ha demostrado ventaja predictiva** sobre referencias simples en ningún horizonte (ver
-  `MODEL_COMPARISON_REPORT.md`). Las probabilidades mostradas equivalen esencialmente a la frecuencia histórica
-  de subidas (h ≥ 5) o a una logística casi constante (h = 1).
+- **Dirección: no se ha demostrado ventaja predictiva** sobre referencias simples en ningún horizonte, ni
+  siquiera con combinación de modelos, contracción, modelos parsimoniosos, historia desde 1953, panel de 9 índices,
+  macro point-in-time, COT ni margen (ver `IMPROVEMENT_EXPERIMENTS.md`). Las probabilidades mostradas equivalen
+  en la práctica a la frecuencia histórica de subidas o a logísticas muy regularizadas.
+- **Riesgo**: la volatilidad, el rango y las caídas fuertes sí son predecibles a 1-20 sesiones, pero:
+  - las caídas fuertes son raras, de modo que sus métricas descansan en pocos episodios (entre el 3 % y el 9 % de los días del test según el horizonte);
+  - a 60 sesiones nada supera a la referencia de forma significativa;
+  - una probabilidad de caída elevada no anticipa la dirección del mercado.
 - Los hiperparámetros óptimos están en el extremo de máxima regularización de la rejilla (árboles de 1 nivel,
   50 iteraciones; C = 1e-4; alpha = 1e5). Ampliar la rejilla en esa dirección solo acercaría los modelos a una
   predicción constante, es decir, al baseline.
@@ -17,9 +22,16 @@
 
 - Solo fuentes gratuitas: sin opciones detalladas, sin constituyentes con precios históricos (no hay breadth
   real sin sesgo de supervivencia), sin intradía, sin fundamentales point-in-time, sin noticias.
-- **Macro no evaluada**: la API de FRED requiere una clave gratuita que no estaba disponible; el sitio web de
-  FRED está bloqueado desde la red de desarrollo. El conector point-in-time (ALFRED) está implementado y
-  probado con datos simulados en tests, pero **no se ha ejecutado contra la API real**.
+- Macro (FRED/ALFRED) evaluada con la API real desde el 1-dic-2026. Limitación: las series semanales solo
+  tienen versiones guardadas desde 2009-2011 y las mensuales anteriores a los años 90 dependen de cómo ALFRED
+  reconstruyó sus primeras publicaciones.
+- COT: la regla de publicación (+3 días) supone un pequeño adelanto de información durante los cierres del
+  Gobierno de EE. UU. (oct-2013, dic-2018/ene-2019), cuando la CFTC publicó con semanas de retraso.
+- FINRA: no hay fechas de publicación históricas; se asume un retraso conservador de 50 días.
+- La ventana de test se consultó en un diagnóstico exploratorio antes de los bloques A y B. Las decisiones se
+  tomaron solo con la validación, pero la confirmación definitiva serán las predicciones registradas en vivo.
+- Cboe publica el VIX del día después de las 17:30 ET; si el flujo se ejecuta antes, se usa el valor anterior
+  (con aviso).
 - Las series FRED de spreads ICE BofA solo ofrecen 3 años desde abril de 2026.
 - Yahoo Finance no tiene API oficial; puede cambiar o limitar el acceso sin aviso. Futuros continuos con
   saltos de roll. Hora de cierre del DXY posterior a la del índice (se usa en predicciones hechas tras las
@@ -29,8 +41,8 @@
 
 ## 3. Metodología
 
-- Los hiperparámetros se ajustaron con el conjunto `extended` y se reutilizan con `core` tras la ablación
-  (dado que todos están en el extremo de regularización, el impacto esperado es mínimo).
+- Los hiperparámetros de los modelos de dirección se ajustaron con el conjunto `extended` y se reutilizan con
+  el conjunto elegido en la ablación. Como están en el extremo de regularización, el impacto esperado es mínimo.
 - El conjunto de variables y el modelo se eligen ambos con la ventana de validación; por eso las métricas de
   validación son algo optimistas para los modelos con selección. El test final corrige este sesgo.
 - La comparación "estrategia vs Buy & Hold" del informe es ilustrativa (h = 1, costes simplificados, sin

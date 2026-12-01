@@ -315,3 +315,27 @@ def macro_features(macro: pd.DataFrame | None, index: pd.DatetimeIndex) -> pd.Da
     register("baa10y_chg_20", "credit_fred", "FRED BAA10Y", "Δ20 del spread Baa", "20 sesiones",
              "Cambio del spread de crédito (20 sesiones)", availability="t-1")
     return f
+
+
+POSITIONING_SPECS = [
+    ("cot_nc_net_pct", "CFTC COT", "(largos - cortos no comerciales) / interés abierto", "semanal",
+     "Posición neta de los especuladores en futuros"),
+    ("cot_nc_net_z_156w", "CFTC COT", "z-score de 156 semanas de la posición neta", "156 semanas",
+     "Posición de especuladores frente a su media de 3 años"),
+    ("cot_nc_net_chg_4w", "CFTC COT", "cambio de la posición neta en 4 semanas", "4 semanas",
+     "Cambio reciente del posicionamiento especulativo"),
+    ("margin_debt_yoy", "FINRA", "Δ12 meses de log(deuda en margen)", "12 meses", "Crecimiento anual de la deuda en margen"),
+    ("margin_debt_chg_3m", "FINRA", "Δ3 meses de log(deuda en margen)", "3 meses", "Crecimiento trimestral de la deuda en margen"),
+]
+
+
+def positioning_features(pos: pd.DataFrame | None, index: pd.DatetimeIndex) -> pd.DataFrame:
+    f = pd.DataFrame(index=index)
+    for name, src, definition, window, lab in POSITIONING_SPECS:
+        avail = ("sesión siguiente a la publicación (viernes tras el martes del dato)" if src == "CFTC COT"
+                 else "fin de mes + 50 días (conservador)")
+        register(name, "positioning", src, definition, window, lab,
+                 frequency="semanal" if src == "CFTC COT" else "mensual", availability=avail,
+                 missing="NaN antes de 1987 (COT) / 1998 (FINRA)")
+        f[name] = pos[name].reindex(index) if pos is not None and name in pos.columns else np.nan
+    return f

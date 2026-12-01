@@ -25,7 +25,7 @@ def get_calendar():
     if xcals is None:
         raise ImportError("exchange_calendars no está instalado")
     end = pd.Timestamp.today().normalize() + pd.DateOffset(years=2)
-    return xcals.get_calendar("XNYS", start="1980-01-01", end=end.strftime("%Y-%m-%d"))
+    return xcals.get_calendar("XNYS", start="1950-01-01", end=end.strftime("%Y-%m-%d"))
 
 
 def _naive(ts) -> pd.Timestamp:

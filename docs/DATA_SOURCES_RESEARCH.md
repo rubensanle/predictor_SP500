@@ -24,7 +24,10 @@ Fecha de la investigación: 1 de diciembre de 2026. Todas las comprobaciones de 
 | Cboe CSV (cdn.cboe.com) | VIX, VIX9D, VIX3M, VIX6M, VVIX, SKEW | OK. VIX 1990, SKEW 1990, VVIX 2006, VIX6M 2008, VIX3M 2009, VIX9D 2011 |
 | Cboe put/call ratios | totalpc.csv, equitypc.csv | Descargan, pero el histórico gratuito está **descontinuado** (no se actualiza): inútil en producción |
 | FRED (fred.stlouisfed.org, fredgraph.csv) | DGS10, ALFRED UNRATE | **Bloqueado desde esta red** (el servidor cierra la conexión) |
-| FRED API (api.stlouisfed.org) | series/observations | Accesible; responde 400 sin clave. **Requiere FRED_API_KEY gratuita** |
+| FRED API (api.stlouisfed.org) | series/observations | **OK con FRED_API_KEY** (configurada el 1-dic-2026): 8 series, primeras publicaciones ALFRED |
+| CFTC COT (informe legacy) | deacot1986_2016.zip + deacot{año}.zip | OK: S&P 500 (138741, desde 1986) + E-mini (13874A, desde 1997), 1.945 informes semanales |
+| FINRA margin statistics | margin-statistics.xlsx | OK: deuda en margen mensual desde ene-1997 |
+| Índices internacionales (Yahoo) | ^GDAXI, ^FTSE, ^N225, ^FCHI, ^GSPTSE, ^AXJO, ^HSI, ^SSMI | OK: desde 1965-1992 según el índice |
 | Federal Reserve FOMC | fomccalendars.htm + fomchistorical{año}.htm | OK. 272 reuniones programadas 1994-2027 (8 por año) |
 | Economic Policy Uncertainty | All_Daily_Policy_Data.csv | OK desde 1985. **Detectado**: valor congelado (10,92) del 1 al 30-nov-2026 |
 | fja05680/sp500 (GitHub) | constituyentes históricos | OK (lista de altas/bajas), pero sin precios de las empresas excluidas |

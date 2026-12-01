@@ -31,7 +31,7 @@ target:
   zero_return_class: 0
 
 data:
-  start_date: "1990-01-01"
+  start_date: "1953-01-01"   # ^GSPC desde 1950 (experimento de historia larga); el resto empieza más tarde
   # Relleno hacia delante máximo (en sesiones) al alinear series auxiliares con el calendario del SPX.
   max_ffill_sessions: 5
   # Una barra de la sesión en curso se considera completa solo X minutos después del cierre.

@@ -51,6 +51,27 @@ Pérdida = log loss (clasificación, `clf`) o MSE (regresión, `reg`). Δ% = cam
 60 sesiones las familias adicionales **empeoran** hasta un 5 % (más variables = más sobreajuste con pocas
 observaciones independientes). La variante macro (`extended_macro`) no pudo evaluarse sin `FRED_API_KEY`.
 
+## 2 bis. Segunda ablación (con FRED_API_KEY, COT de la CFTC y deuda en margen de FINRA)
+
+Misma ventana 2010-2020 y mismos hiperparámetros. Δ% frente a `core` (negativo = mejora):
+
+| Tarea | Modelo | h | core + macro | core + posicionamiento | core + macro + posicionamiento | extended + macro |
+|---|---|---:|---:|---:|---:|---:|
+| clf | logistic | 20 | −0,50 % | +0,03 % | −0,45 % | **−0,70 %** |
+| clf | logistic | 60 | **−2,05 %** | +0,30 % | −1,69 % | −2,03 % |
+| clf | xgboost | 20 | +0,52 % | **−0,68 %** | −0,03 % | +0,80 % |
+| clf | xgboost | 60 | +1,43 % | **−0,52 %** | +0,27 % | +2,14 % |
+| clf | lightgbm | 20 | +0,60 % | **−0,43 %** | −0,20 % | +0,54 % |
+| clf | lightgbm | 60 | +2,27 % | **−0,74 %** | +0,34 % | +2,15 % |
+| reg | linear | 20 | −0,57 % | −0,03 % | **−0,63 %** | −0,42 % |
+| reg | linear | 60 | **−5,51 %** | +0,07 % | −5,41 % | −4,49 % |
+
+En el resto de combinaciones (h = 1 y 5, regresión con GBM) ninguna variante supera el umbral del 0,25 %.
+La macro ayuda a los modelos **lineales** a 20-60 sesiones y el posicionamiento a los **GBM** a 20-60 sesiones.
+Estas variantes pasan a usarse en esos modelos, pero en la comparación final **no superan significativamente a la
+frecuencia histórica** (ver `IMPROVEMENT_EXPERIMENTS.md`). Por el mismo protocolo, el modelo lineal de
+20-60 sesiones con macro se convierte en el baseline seleccionado allí donde es el mejor en validación.
+
 ## 3. Decisión final
 
 | Fuente | En ingesta | En modelos de producción | Motivo |
@@ -66,20 +87,23 @@ observaciones independientes). La variante macro (`extended_macro`) no pudo eval
 | RSP, sectores XL* | Sí | **No** | Sin mejora demostrada |
 | FOMC (federalreserve.gov) | Sí | **No** | Sin mejora demostrada |
 | EPU | Sí | **No** | Sin mejora demostrada; además, datos congelados en nov-2026 |
-| FRED/ALFRED macro + BAA10Y/T10YIE | Sí (si hay clave) | Pendiente | Requiere `FRED_API_KEY`; se evaluará con la misma ablación |
+| FRED/ALFRED macro + BAA10Y/T10YIE | Sí (clave configurada en `.env`) | **Sí**, en la logística de dirección a 20 sesiones y en el Ridge de retorno a 20-60 | Mejora la validación por encima del umbral en modelos lineales |
+| CFTC COT (posicionamiento en futuros) | Sí | Sí, en el Ridge de retorno a 20 sesiones y en los GBM experimentales a 20-60 | Mejora la validación de los GBM por encima del umbral |
+| FINRA deuda en margen | Sí | Igual que COT (familia `positioning`) | Ídem |
+| Índices internacionales (8) | Sí | No (solo experimento de panel) | El panel no superó al baseline |
+| ^GSPC desde 1950 | Sí | No (solo experimento de historia larga) | La historia larga no superó al baseline |
 | Resto (ver comparación) | No | No | Descartadas por disponibilidad, licencia, coste o falta de justificación |
 
 Las fuentes "en ingesta pero no en producción" se conservan porque su coste de mantenimiento es bajo y
 permiten repetir la ablación cuando haya más datos (p. ej. cada año). Si una reevaluación futura supera el
 umbral, el cambio se hace solo editando la configuración y relanzando `scripts.run_experiments`.
 
-## 4. Cómo completar la evaluación macro (requiere acción del usuario)
+## 4. Evaluación macro (completada el 1-dic-2026)
 
-1. Obtener una clave gratuita en <https://fredaccount.stlouisfed.org/apikeys>.
-2. Copiar `.env.example` a `.env` y rellenar `FRED_API_KEY=...`.
-3. Ejecutar: `python -m scripts.run_ingestion --providers fred`, `python -m scripts.build_dataset`,
-   `python -m scripts.run_experiments --stage all` y `python -m scripts.train_production`.
-   La familia `extended_macro` entrará automáticamente en la ablación.
+La clave de FRED está configurada en `.env` (fichero no versionado). Las 8 series se descargan como primeras
+publicaciones de ALFRED, con retrasos reales de publicación (IPC ~42 días, paro y nóminas ~35 días), y se
+evaluaron en la segunda ablación (§2 bis). Las series semanales (peticiones de desempleo, NFCI) solo tienen
+versiones guardadas desde 2009-2011.
 
 ## 5. Propuestas de experimentación premium (no contratadas)
 

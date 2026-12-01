@@ -39,8 +39,16 @@ def main() -> int:
         run["steps"]["calendar"] = {"last_completed_session": str(expected.date()), "last_in_data": last}
         log.info("1. Calendario: última sesión cerrada %s; último dato %s", expected.date(), last)
         if last == str(expected.date()) and not args.force:
-            log.info("Sin sesión nueva: solo se actualizan resultados vencidos y la salud del sistema")
-            args.skip_ingestion = True
+            # Aunque el índice esté al día, una entrada clave puede haberse publicado tarde (p. ej. el VIX de
+            # Cboe): en ese caso se vuelve a descargar.
+            from src.monitoring.health import CRITICAL_INPUTS, IMPORTANT_INPUTS
+            cols = read_json(path("data_processed") / "last_observation.json", {}).get("columns", {})
+            stale = [c for c in CRITICAL_INPUTS + IMPORTANT_INPUTS if cols.get(c) and cols[c] < last]
+            if stale:
+                log.info("Índice al día pero entradas con retraso (%s): se repite la descarga", ", ".join(stale))
+            else:
+                log.info("Sin sesión nueva: solo se actualizan resultados vencidos y la salud del sistema")
+                args.skip_ingestion = True
 
         if not args.skip_ingestion:
             from src.ingestion.pipeline import run_ingestion

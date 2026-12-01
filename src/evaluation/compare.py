@@ -55,7 +55,11 @@ def wide(long: pd.DataFrame, h: int, task: str, start=None, end=None, require_y:
     if task == "clf":
         for model, g in df.groupby("model"):
             g = g.set_index("date")
-            methods = ["none"] if model in ("zero", "hist_mean") else get_config()["calibration"]["methods"]
+            if model in ("zero", "hist_mean", "hist_mean_long"):
+                methods = ["none"]
+            else:
+                methods = [m for m in get_config()["calibration"]["methods"]
+                           if f"pred_{m}" in g and g[f"pred_{m}"].notna().any()]
             for m in methods:
                 cols[candidate_name(model, m)] = g[f"pred_{m}"]
     else:

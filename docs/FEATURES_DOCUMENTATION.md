@@ -2,8 +2,8 @@
 
 > Generado automáticamente por `python -m scripts.build_dataset` (fuente: `reports/feature_catalog.json` y `src/features/engineering.py`).
 
-- Versión del dataset: **`858f4dde9332`** (datos `0373ef0a6fcb`)
-- Número de variables: **84**
+- Versión del dataset: **`3f25a5bcd23e`** (datos `fbb73e189818`)
+- Número de variables: **89**
 
 ## Principios
 
@@ -36,35 +36,36 @@
 | `uncertainty` | Índice diario de incertidumbre de política económica (EPU), basado en prensa. |
 | `macro` | Macro point-in-time (primera publicación ALFRED): inflación, empleo, actividad, condiciones financieras. |
 | `credit_fred` | Spread Baa-Tesoro y breakeven de inflación (FRED, series diarias no revisadas). |
+| `positioning` | Posicionamiento: especuladores en futuros del S&P 500 (CFTC COT) y deuda en margen (FINRA). |
 
 ## Catálogo de variables
 
 | Nombre | Familia | Fuente | Frecuencia | Definición / transformación | Ventana | Disponibilidad | Primer dato | % ausente desde 1991 | Ausentes |
 |---|---|---|---|---|---|---|---|---:|---|
-| `mom_12_1` | price | Yahoo ^GSPC | diaria | log(C_(t-20)/C_(t-250)): momentum 12-1 meses | 250 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `dist_sma20` | trend | Yahoo ^GSPC | diaria | C_t / SMA20_t - 1 | 20 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `dist_sma50` | trend | Yahoo ^GSPC | diaria | C_t / SMA50_t - 1 | 50 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `dist_sma200` | trend | Yahoo ^GSPC | diaria | C_t / SMA200_t - 1 | 200 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `sma50_sma200` | trend | Yahoo ^GSPC | diaria | SMA50/SMA200 - 1 | 200 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `golden_cross` | trend | Yahoo ^GSPC | diaria | 1 si SMA50 > SMA200 | 200 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `slope_sma50` | trend | Yahoo ^GSPC | diaria | SMA50_t / SMA50_(t-10) - 1 | 60 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `slope_sma200` | trend | Yahoo ^GSPC | diaria | SMA200_t / SMA200_(t-20) - 1 | 220 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `pos_52w` | trend | Yahoo ^GSPC | diaria | (C - min252)/(max252 - min252) | 252 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `drawdown_52w` | trend | Yahoo ^GSPC | diaria | C / max252 - 1 | 252 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `rsi_5` | oscillators | Yahoo ^GSPC | diaria | RSI de Wilder (5) | 5 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `rsi_14` | oscillators | Yahoo ^GSPC | diaria | RSI de Wilder (14) | 14 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `macd_norm` | oscillators | Yahoo ^GSPC | diaria | (EMA12 - EMA26)/C | 26 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `macd_signal_norm` | oscillators | Yahoo ^GSPC | diaria | EMA9 del MACD normalizado | 35 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `macd_hist_norm` | oscillators | Yahoo ^GSPC | diaria | MACD - señal | 35 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `rv_5` | volatility | Yahoo ^GSPC | diaria | std(r diarios, 5) * sqrt(252) | 5 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `rv_20` | volatility | Yahoo ^GSPC | diaria | std(r diarios, 20) * sqrt(252) | 20 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `rv_60` | volatility | Yahoo ^GSPC | diaria | std(r diarios, 60) * sqrt(252) | 60 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `rv_250` | volatility | Yahoo ^GSPC | diaria | std(r diarios, 250) * sqrt(252) | 250 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `rv_ratio_5_60` | volatility | Yahoo ^GSPC | diaria | rv_5 / rv_60 | 60 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `atr_14_norm` | volatility | Yahoo ^GSPC | diaria | ATR Wilder(14) / C | 14 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `range_1d` | volatility | Yahoo ^GSPC | diaria | (H - L) / C | 1 sesión | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `range_avg_20` | volatility | Yahoo ^GSPC | diaria | media 20 de (H-L)/C | 20 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `downside_vol_20` | volatility | Yahoo ^GSPC | diaria | sqrt(media(min(r,0)^2, 20)) * sqrt(252) | 20 sesiones | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `mom_12_1` | price | Yahoo ^GSPC | diaria | log(C_(t-20)/C_(t-250)): momentum 12-1 meses | 250 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `dist_sma20` | trend | Yahoo ^GSPC | diaria | C_t / SMA20_t - 1 | 20 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `dist_sma50` | trend | Yahoo ^GSPC | diaria | C_t / SMA50_t - 1 | 50 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `dist_sma200` | trend | Yahoo ^GSPC | diaria | C_t / SMA200_t - 1 | 200 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `sma50_sma200` | trend | Yahoo ^GSPC | diaria | SMA50/SMA200 - 1 | 200 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `golden_cross` | trend | Yahoo ^GSPC | diaria | 1 si SMA50 > SMA200 | 200 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `slope_sma50` | trend | Yahoo ^GSPC | diaria | SMA50_t / SMA50_(t-10) - 1 | 60 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `slope_sma200` | trend | Yahoo ^GSPC | diaria | SMA200_t / SMA200_(t-20) - 1 | 220 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `pos_52w` | trend | Yahoo ^GSPC | diaria | (C - min252)/(max252 - min252) | 252 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `drawdown_52w` | trend | Yahoo ^GSPC | diaria | C / max252 - 1 | 252 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `rsi_5` | oscillators | Yahoo ^GSPC | diaria | RSI de Wilder (5) | 5 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `rsi_14` | oscillators | Yahoo ^GSPC | diaria | RSI de Wilder (14) | 14 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `macd_norm` | oscillators | Yahoo ^GSPC | diaria | (EMA12 - EMA26)/C | 26 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `macd_signal_norm` | oscillators | Yahoo ^GSPC | diaria | EMA9 del MACD normalizado | 35 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `macd_hist_norm` | oscillators | Yahoo ^GSPC | diaria | MACD - señal | 35 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `rv_5` | volatility | Yahoo ^GSPC | diaria | std(r diarios, 5) * sqrt(252) | 5 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `rv_20` | volatility | Yahoo ^GSPC | diaria | std(r diarios, 20) * sqrt(252) | 20 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `rv_60` | volatility | Yahoo ^GSPC | diaria | std(r diarios, 60) * sqrt(252) | 60 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `rv_250` | volatility | Yahoo ^GSPC | diaria | std(r diarios, 250) * sqrt(252) | 250 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `rv_ratio_5_60` | volatility | Yahoo ^GSPC | diaria | rv_5 / rv_60 | 60 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `atr_14_norm` | volatility | Yahoo ^GSPC | diaria | ATR Wilder(14) / C | 14 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `range_1d` | volatility | Yahoo ^GSPC | diaria | (H - L) / C | 1 sesión | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `range_avg_20` | volatility | Yahoo ^GSPC | diaria | media 20 de (H-L)/C | 20 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `downside_vol_20` | volatility | Yahoo ^GSPC | diaria | sqrt(media(min(r,0)^2, 20)) * sqrt(252) | 20 sesiones | cierre de t | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `volume_ratio_20` | volume | Yahoo SPY | diaria | log(V_t / media(V, 20)) | 20 sesiones | cierre de t | 1993-02-26 | 6.03 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `volume_ratio_60` | volume | Yahoo SPY | diaria | log(V_t / media(V, 60)) | 60 sesiones | cierre de t | 1993-04-26 | 6.47 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `vix_level` | implied_vol_core | Cboe VIX | diaria | VIX_t | 1 sesión | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
@@ -75,7 +76,7 @@
 | `skew_level` | implied_vol_core | Cboe SKEW | diaria | SKEW_t | 1 sesión | cierre de t | 1990-01-02 | 0.03 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `skew_chg_20` | implied_vol_core | Cboe SKEW | diaria | SKEW_t - SKEW_(t-20) | 20 sesiones | cierre de t | 1990-01-30 | 0.07 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `vix_vix3m` | implied_vol_ext | Cboe VIX/VIX3M | diaria | VIX / VIX3M | 1 sesión | cierre de t | 2009-09-18 | 52.16 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `vix9d_vix` | implied_vol_ext | Cboe VIX9D/VIX | diaria | VIX9D / VIX | 1 sesión | cierre de t | 2011-01-04 | 55.77 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `vix9d_vix` | implied_vol_ext | Cboe VIX9D/VIX | diaria | VIX9D / VIX | 1 sesión | cierre de t | 2011-01-04 | 55.76 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `vvix_level` | implied_vol_ext | Cboe VVIX | diaria | VVIX_t | 1 sesión | cierre de t | 2006-03-06 | 42.56 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `vvix_vix` | implied_vol_ext | Cboe VVIX/VIX | diaria | VVIX / VIX | 1 sesión | cierre de t | 2006-03-06 | 42.56 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `y3m` | rates | Yahoo ^IRX/^FVX/^TNX/^TYX | diaria | Rendimiento T-bill 13 semanas (%) | 1 sesión | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
@@ -90,47 +91,52 @@
 | `ndx_spx_rel_20` | indices | Yahoo ^NDX | diaria | ret_20(NDX) - ret_20(SPX) | 20 sesiones | cierre de t | 1990-01-30 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `rut_spx_rel_20` | indices | Yahoo ^RUT | diaria | ret_20(RUT) - ret_20(SPX) | 20 sesiones | cierre de t | 1990-01-30 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `rut_spx_rel_60` | indices | Yahoo ^RUT | diaria | ret_60(RUT) - ret_60(SPX) | 60 sesiones | cierre de t | 1990-03-28 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `gold_ret_20` | commodities | Yahoo GC=F | diaria | log(Oro_t/Oro_(t-20)) | 20 sesiones | cierre de t | 2000-09-28 | 27.23 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `gold_ret_20` | commodities | Yahoo GC=F | diaria | log(Oro_t/Oro_(t-20)) | 20 sesiones | cierre de t | 2000-09-28 | 27.22 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `oil_ret_20` | commodities | Yahoo CL=F | diaria | log(WTI_t/WTI_(t-20)) (NaN si precio <= 0) | 20 sesiones | cierre de t | 2000-09-21 | 27.17 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `oil_ret_60` | commodities | Yahoo CL=F | diaria | log(WTI_t/WTI_(t-60)) (NaN si precio <= 0) | 60 sesiones | cierre de t | 2000-11-16 | 27.61 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `copper_gold_chg_60` | commodities | Yahoo HG=F, GC=F | diaria | Δ60 log(Cobre/Oro) | 60 sesiones | cierre de t | 2000-11-24 | 27.67 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `copper_gold_chg_60` | commodities | Yahoo HG=F, GC=F | diaria | Δ60 log(Cobre/Oro) | 60 sesiones | cierre de t | 2000-11-24 | 27.66 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `hyg_ief_rel_20` | credit | Yahoo HYG, IEF | diaria | ret_20(HYG) - ret_20(IEF) | 20 sesiones | cierre de t | 2007-05-09 | 45.57 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `hyg_ief_rel_60` | credit | Yahoo HYG, IEF | diaria | ret_60(HYG) - ret_60(IEF) | 60 sesiones | cierre de t | 2007-07-06 | 46.01 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `lqd_ief_rel_20` | credit | Yahoo LQD, IEF | diaria | ret_20(LQD) - ret_20(IEF) | 20 sesiones | cierre de t | 2002-08-27 | 32.5 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `tip_ief_rel_20` | credit | Yahoo TIP, IEF | diaria | ret_20(TIP) - ret_20(IEF) | 20 sesiones | cierre de t | 2004-01-06 | 36.28 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `rsp_spy_rel_20` | breadth | Yahoo RSP, SPY | diaria | ret_20(RSP) - ret_20(SPY) | 20 sesiones | cierre de t | 2003-05-30 | 34.6 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `rsp_spy_rel_60` | breadth | Yahoo RSP, SPY | diaria | ret_60(RSP) - ret_60(SPY) | 60 sesiones | cierre de t | 2003-07-28 | 35.04 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `sector_pct_above_sma50` | sectors | Yahoo XL* (9 sectores) | diaria | % de sectores con precio > SMA50 | 50 sesiones | cierre de t | 1999-03-05 | 22.84 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `sector_pct_above_sma50` | sectors | Yahoo XL* (9 sectores) | diaria | % de sectores con precio > SMA50 | 50 sesiones | cierre de t | 1999-03-05 | 22.83 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `sector_pct_above_sma200` | sectors | Yahoo XL* (9 sectores) | diaria | % de sectores con precio > SMA200 | 200 sesiones | cierre de t | 1999-10-07 | 24.49 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `sector_dispersion_20` | sectors | Yahoo XL* | diaria | desv. típica transversal de ret_20 sectoriales | 20 sesiones | cierre de t | 1999-01-22 | 22.51 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `defensive_cyclical_20` | sectors | Yahoo XL* | diaria | ret_20 defensivos - ret_20 cíclicos | 20 sesiones | cierre de t | 1999-01-22 | 22.51 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `day_of_week` | calendar | Calendario NYSE | diaria | 0=lunes ... 4=viernes | - | conocido de antemano | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `month` | calendar | Calendario NYSE | diaria | Mes 1-12 | - | conocido de antemano | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `sessions_to_month_end` | calendar | Calendario NYSE | diaria | Sesiones restantes del mes | - | conocido de antemano | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `opex_week` | calendar | Calendario | diaria | 1 si la semana contiene el tercer viernes del mes | - | conocido de antemano | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `pre_holiday` | calendar | Calendario NYSE | diaria | 1 si la próxima sesión está a > 1 día hábil | - | conocido de antemano | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `day_of_week` | calendar | Calendario NYSE | diaria | 0=lunes ... 4=viernes | - | conocido de antemano | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `month` | calendar | Calendario NYSE | diaria | Mes 1-12 | - | conocido de antemano | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `sessions_to_month_end` | calendar | Calendario NYSE | diaria | Sesiones restantes del mes | - | conocido de antemano | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `opex_week` | calendar | Calendario | diaria | 1 si la semana contiene el tercer viernes del mes | - | conocido de antemano | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `pre_holiday` | calendar | Calendario NYSE | diaria | 1 si la próxima sesión está a > 1 día hábil | - | conocido de antemano | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `sessions_to_fomc` | events | federalreserve.gov | diaria | Sesiones hasta la próxima decisión programada (máx 60) | - | calendario publicado de antemano | 1993-12-06 | 8.19 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `sessions_since_fomc` | events | federalreserve.gov | diaria | Sesiones desde la última decisión (máx 60) | - | calendario publicado de antemano | 1994-02-04 | 8.67 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `epu_log_ma5` | uncertainty | policyuncertainty.com | diaria | log(media 5 sesiones EPU) | 5 sesiones | t-1 (publicación al día siguiente) | 1990-01-02 | 0.17 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `epu_chg_20` | uncertainty | policyuncertainty.com | diaria | Δ20 de log(media5 EPU) | 25 sesiones | t-1 | 1990-01-02 | 0.17 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `epu_z_250` | uncertainty | policyuncertainty.com | diaria | z-score anual de log(media5 EPU) | 252 sesiones | t-1 | 1990-01-02 | 0.17 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `cpi_yoy` | macro | FRED/ALFRED | mensual/semanal | Inflación interanual IPC (primera publicación) | según publicación | sesión siguiente a la primera publicación (ALFRED) | sin datos | 100.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
-| `unrate` | macro | FRED/ALFRED | mensual/semanal | Tasa de paro (primera publicación) | según publicación | sesión siguiente a la primera publicación (ALFRED) | sin datos | 100.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
-| `unrate_chg_3m` | macro | FRED/ALFRED | mensual/semanal | Cambio de la tasa de paro en 3 meses | según publicación | sesión siguiente a la primera publicación (ALFRED) | sin datos | 100.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
-| `payems_chg_3m` | macro | FRED/ALFRED | mensual/semanal | Variación de nóminas en 3 meses (miles) | según publicación | sesión siguiente a la primera publicación (ALFRED) | sin datos | 100.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
-| `indpro_yoy` | macro | FRED/ALFRED | mensual/semanal | Producción industrial interanual | según publicación | sesión siguiente a la primera publicación (ALFRED) | sin datos | 100.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
-| `claims_yoy` | macro | FRED/ALFRED | mensual/semanal | Peticiones de desempleo vs hace 52 semanas | según publicación | sesión siguiente a la primera publicación (ALFRED) | sin datos | 100.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
-| `nfci` | macro | FRED/ALFRED | mensual/semanal | Índice de condiciones financieras (Chicago Fed) | según publicación | sesión siguiente a la primera publicación (ALFRED) | sin datos | 100.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
-| `nfci_chg_4w` | macro | FRED/ALFRED | mensual/semanal | Cambio del NFCI en 4 semanas | según publicación | sesión siguiente a la primera publicación (ALFRED) | sin datos | 100.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
-| `baa10y` | credit_fred | FRED/ALFRED | diaria | Spread Moody's Baa - Tesoro 10 años | según publicación | t-1 (FRED publica al día siguiente) | sin datos | 100.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
-| `breakeven_10y` | credit_fred | FRED/ALFRED | diaria | Breakeven de inflación a 10 años | según publicación | t-1 (FRED publica al día siguiente) | sin datos | 100.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
-| `baa10y_chg_20` | credit_fred | FRED BAA10Y | diaria | Δ20 del spread Baa | 20 sesiones | t-1 | sin datos | 100.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `epu_log_ma5` | uncertainty | policyuncertainty.com | diaria | log(media 5 sesiones EPU) | 5 sesiones | t-1 (publicación al día siguiente) | 1985-01-07 | 0.18 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `epu_chg_20` | uncertainty | policyuncertainty.com | diaria | Δ20 de log(media5 EPU) | 25 sesiones | t-1 | 1985-02-04 | 0.18 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `epu_z_250` | uncertainty | policyuncertainty.com | diaria | z-score anual de log(media5 EPU) | 252 sesiones | t-1 | 1985-10-21 | 0.18 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `cpi_yoy` | macro | FRED/ALFRED | mensual/semanal | Inflación interanual IPC (primera publicación) | según publicación | sesión siguiente a la primera publicación (ALFRED) | 1973-08-22 | 0.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
+| `unrate` | macro | FRED/ALFRED | mensual/semanal | Tasa de paro (primera publicación) | según publicación | sesión siguiente a la primera publicación (ALFRED) | 1960-04-13 | 0.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
+| `unrate_chg_3m` | macro | FRED/ALFRED | mensual/semanal | Cambio de la tasa de paro en 3 meses | según publicación | sesión siguiente a la primera publicación (ALFRED) | 1960-07-13 | 0.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
+| `payems_chg_3m` | macro | FRED/ALFRED | mensual/semanal | Variación de nóminas en 3 meses (miles) | según publicación | sesión siguiente a la primera publicación (ALFRED) | 1955-09-08 | 0.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
+| `indpro_yoy` | macro | FRED/ALFRED | mensual/semanal | Producción industrial interanual | según publicación | sesión siguiente a la primera publicación (ALFRED) | 1953-01-02 | 0.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
+| `claims_yoy` | macro | FRED/ALFRED | mensual/semanal | Peticiones de desempleo vs hace 52 semanas | según publicación | sesión siguiente a la primera publicación (ALFRED) | 2010-06-04 | 54.12 | NaN si no hay FRED_API_KEY o antes del primer vintage |
+| `nfci` | macro | FRED/ALFRED | mensual/semanal | Índice de condiciones financieras (Chicago Fed) | según publicación | sesión siguiente a la primera publicación (ALFRED) | 2011-06-03 | 56.91 | NaN si no hay FRED_API_KEY o antes del primer vintage |
+| `nfci_chg_4w` | macro | FRED/ALFRED | mensual/semanal | Cambio del NFCI en 4 semanas | según publicación | sesión siguiente a la primera publicación (ALFRED) | 2011-06-30 | 57.12 | NaN si no hay FRED_API_KEY o antes del primer vintage |
+| `baa10y` | credit_fred | FRED/ALFRED | diaria | Spread Moody's Baa - Tesoro 10 años | según publicación | t-1 (FRED publica al día siguiente) | 1986-01-03 | 0.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
+| `breakeven_10y` | credit_fred | FRED/ALFRED | diaria | Breakeven de inflación a 10 años | según publicación | t-1 (FRED publica al día siguiente) | 2003-01-03 | 33.48 | NaN si no hay FRED_API_KEY o antes del primer vintage |
+| `baa10y_chg_20` | credit_fred | FRED BAA10Y | diaria | Δ20 del spread Baa | 20 sesiones | t-1 | 1986-01-31 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `cot_nc_net_pct` | positioning | CFTC COT | semanal | (largos - cortos no comerciales) / interés abierto | semanal | sesión siguiente a la publicación (viernes tras el martes del dato) | 1986-01-20 | 0.0 | NaN antes de 1987 (COT) / 1998 (FINRA) |
+| `cot_nc_net_z_156w` | positioning | CFTC COT | semanal | z-score de 156 semanas de la posición neta | 156 semanas | sesión siguiente a la publicación (viernes tras el martes del dato) | 1990-05-04 | 0.0 | NaN antes de 1987 (COT) / 1998 (FINRA) |
+| `cot_nc_net_chg_4w` | positioning | CFTC COT | semanal | cambio de la posición neta en 4 semanas | 4 semanas | sesión siguiente a la publicación (viernes tras el martes del dato) | 1986-03-18 | 0.0 | NaN antes de 1987 (COT) / 1998 (FINRA) |
+| `margin_debt_yoy` | positioning | FINRA | mensual | Δ12 meses de log(deuda en margen) | 12 meses | fin de mes + 50 días (conservador) | 1998-03-23 | 20.18 | NaN antes de 1987 (COT) / 1998 (FINRA) |
+| `margin_debt_chg_3m` | positioning | FINRA | mensual | Δ3 meses de log(deuda en margen) | 3 meses | fin de mes + 50 días (conservador) | 1997-06-20 | 18.09 | NaN antes de 1987 (COT) / 1998 (FINRA) |
 
 ## Estadísticas de los objetivos
 
 | Horizonte | Observaciones | Retornos exactamente 0 | % subidas | Media | Desv. típica |
 |---:|---:|---:|---:|---:|---:|
-| 1 | 9295 | 5 | 53.61% | 0.0389% | 1.1333% |
-| 5 | 9291 | 2 | 57.60% | 0.1897% | 2.3292% |
-| 20 | 9276 | 1 | 63.53% | 0.7624% | 4.3593% |
-| 60 | 9236 | 1 | 70.31% | 2.3088% | 7.1673% |
+| 1 | 18602 | 99 | 53.07% | 0.0353% | 1.0021% |
+| 5 | 18598 | 36 | 56.57% | 0.1753% | 2.1911% |
+| 20 | 18583 | 12 | 61.49% | 0.7006% | 4.2401% |
+| 60 | 18543 | 9 | 66.42% | 2.1162% | 7.1971% |

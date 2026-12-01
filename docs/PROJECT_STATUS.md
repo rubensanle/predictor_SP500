@@ -13,16 +13,17 @@ Registro del estado del proyecto por fases (actualizado el 1-dic-2026).
 | G. Comparación y selección | Hecho | `docs/MODEL_COMPARISON_REPORT.md`, `models/selection.json` |
 | H. Registro histórico y explicabilidad | Hecho | `data/predictions/predictions.db`, SHAP/contribuciones lineales |
 | I. Aplicación web | Hecho y verificada en navegador (escritorio y móvil) | `app/streamlit_app.py` |
-| J. Automatización, tests, monitorización | Hecho | `scripts/run_daily.py`, 60 tests (59 sin red + 1 con descarga real, todos en verde), `docs/MONITORING.md` |
+| J. Automatización, tests, monitorización | Hecho | `scripts/run_daily.py`, 67 tests (66 sin red + 1 con descarga real, todos en verde), `docs/MONITORING.md` |
 | K. Despliegue y documentación | Preparado (no desplegado públicamente) | `Dockerfile`, `docker-compose.yml`, `.github/workflows`, `docs/DEPLOYMENT.md` |
+| Mejora — Bloque A (riesgo) | Hecho y adoptado | `src/models/risk.py`, `docs/RISK_REPORT.md`: confianza Alta en 8 de 12 salidas |
+| Mejora — Bloque B (dirección) | Hecho; solo se adoptan las nuevas fuentes donde la validación las justifica | `src/models/blockb.py`, `docs/IMPROVEMENT_EXPERIMENTS.md` |
 
 ## Pendiente (requiere acción o decisión del usuario)
 
-1. **FRED_API_KEY** (gratuita): para ingerir y evaluar la familia macro point-in-time (ver
-   `DATA_SOURCE_SELECTION.md` §4). El conector está implementado y probado con datos de prueba, no contra la API real.
+1. ~~FRED_API_KEY~~: configurada el 1-dic-2026 en `.env`; macro evaluada.
 2. **Despliegue**: elegir entre local programado, Docker en VM o Streamlit Cloud + GitHub Actions
    (`DEPLOYMENT.md`). Requiere cuentas del usuario; no se ha publicado nada.
-3. **Programar el flujo diario**: `scripts/register_windows_task.ps1` (no se ha registrado la tarea).
+3. **Programar el flujo diario**: `scripts/register_windows_task.ps1` (martes a sábado, 08:30 de Madrid; no se ha registrado la tarea).
 4. **Experimentos premium** (opciones SPX, breadth sin sesgo): solo con autorización y presupuesto.
 
 ## Pendiente técnico (mejoras posibles, no bloqueantes)
@@ -44,3 +45,8 @@ Registro del estado del proyecto por fases (actualizado el 1-dic-2026).
 | 2026-12-01 | EPU: rachas ≥ 5 valores iguales → NaN | Datos congelados detectados en nov-2026 |
 | 2026-12-01 | Deriva relativa a su propia historia | El PSI fijo daba avisos permanentes |
 | 2026-12-01 | `model_n_jobs` fijo | XGBoost con submuestreo depende del nº de hilos |
+| 2026-12-01 | Adoptar el bloque A (riesgo) | Mejoras grandes y significativas en validación, confirmadas en test |
+| 2026-12-01 | No adoptar los modelos B1-B3 | Ninguno supera al baseline con p < 0,10 en validación |
+| 2026-12-01 | Macro y posicionamiento en los modelos que los justifican | Superan el umbral de parsimonia en la ablación |
+| 2026-12-01 | Flujo diario por la mañana (Madrid) | El VIX de Cboe se publica después de las 17:30 ET |
+| 2026-12-01 | Primera predicción evaluada en vivo | h=1 del 30-nov: P(subida) 52,5 %, resultado +0,81 %, dentro del rango |

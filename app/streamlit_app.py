@@ -125,17 +125,43 @@ with tab_dash:
                 st.caption("P(bajada) = 100 % − P(subida). Un retorno exactamente nulo cuenta como «no sube». "
                            "Una probabilidad no es una certeza: con un 60 % de subida, 4 de cada 10 veces baja.")
             with colB:
-                er, lo, hi = show.get("expected_return"), show.get("return_low"), show.get("return_high")
+                er = show.get("expected_return")
                 st.markdown(ui.card("Retorno esperado", ui.pct(er, 2, sign=True),
-                                    f"Rango histórico del 80 %: {ui.pct(lo, 1, sign=True)} a {ui.pct(hi, 1, sign=True)}"
-                                    ". Es un promedio estimado, no un objetivo: el resultado real puede ser negativo."),
+                                    "Es un promedio estimado, no un objetivo: el resultado real puede ser negativo."),
                             unsafe_allow_html=True)
                 level = conf.get("level", "—")
-                col = {"Alta": ui.UP, "Moderada": "#b8860b", "Baja": ui.DOWN}.get(level, ui.NEUTRAL)
-                st.markdown(ui.card("Confianza en el modelo", f'<span style="color:{col}">{ui.esc(level)}</span>',
+                st.markdown(ui.card("Confianza en la dirección", ui.conf_span(level),
                                     f"Calibración histórica: <b>{ui.esc(conf.get('calibration', '—'))}</b> · "
                                     f"Ventaja frente a referencias simples: {ui.esc(conf.get('skill', '—'))}."),
                             unsafe_allow_html=True)
+            # ---- Bloque A: riesgo esperado (volatilidad, rango probable, caída fuerte)
+            if pd.notna(show.get("vol_forecast")):
+                rconf = show.get("risk_confidence") or {}
+                if isinstance(rconf, str):
+                    import json as _json
+                    rconf = _json.loads(rconf)
+                st.markdown(f"#### Riesgo esperado · {labels[h]}")
+                r1, r2, r3 = st.columns(3)
+                with r1:
+                    st.markdown(ui.card("Volatilidad esperada", ui.pct(show["vol_forecast"], 1),
+                                        f"Anualizada. Movimiento típico en el periodo: ±"
+                                        f"{ui.pct(show['vol_forecast'] * (h / 252) ** 0.5, 1)}.<br>Confianza: "
+                                        f"{ui.conf_span(rconf.get('vol'))}"), unsafe_allow_html=True)
+                with r2:
+                    lo, hi = show.get("return_low"), show.get("return_high")
+                    method = ("ajustado a la volatilidad actual" if show.get("range_method") == "vol_scaled"
+                              else "histórico, igual en cualquier contexto")
+                    st.markdown(ui.card("Rango probable (80 %)", f"{ui.pct(lo, 1, sign=True)} a {ui.pct(hi, 1, sign=True)}",
+                                        f"En 8 de cada 10 casos el retorno del periodo debería caer aquí (rango {method})."
+                                        f"<br>Confianza: {ui.conf_span(rconf.get('range'))}"), unsafe_allow_html=True)
+                with r3:
+                    st.markdown(ui.card(f"Probabilidad de caída fuerte",
+                                        ui.pct(show["crash_prob"], 1),
+                                        f"Probabilidad de que el índice caiga más de un "
+                                        f"{ui.pct(-show['crash_threshold'], 0)} en el periodo."
+                                        f"<br>Confianza: {ui.conf_span(rconf.get('crash'))}"), unsafe_allow_html=True)
+                st.caption("El riesgo (cuánto puede moverse el mercado) es bastante más predecible que la dirección. "
+                           "Estas estimaciones no indican hacia dónde irá el mercado.")
             with st.expander("¿Qué significa «confianza» aquí?"):
                 st.markdown(
                     "- **Probabilidad de subida**: lo que estima el modelo para este plazo.\n"
@@ -288,6 +314,33 @@ with tab_perf:
                 cols = ["n"] + [c for c in g.columns if c.endswith("|log_loss")]
                 st.caption(title)
                 st.dataframe(g[cols].rename(columns=lambda c: c.replace("|log_loss", "")))
+        rs = service.risk_summary().get("horizons", {}).get(str(hp))
+        if rs:
+            st.markdown("**Riesgo (bloque A): volatilidad, rango probable y caídas fuertes**")
+            wl = "test" if win == "test" else "validation"
+            vt = pd.DataFrame(rs["vol"][wl]["table"]).T[["n", "rmse_log", "r2_vs_ref", "r2_vs_hist", "corr", "dm_p"]]
+            st.caption(f"Volatilidad futura — seleccionado `{rs['vol']['selected']}` (confianza {rs['vol']['confidence']}); "
+                       f"referencia `{rs['vol'][wl]['ref']}`. R² > 0 = mejor que la referencia.")
+            st.dataframe(vt.rename(columns={"n": "N", "rmse_log": "RMSE (log)", "r2_vs_ref": "R² vs ref",
+                                            "r2_vs_hist": "R² vs media", "corr": "Correlación", "dm_p": "p-valor DM"})
+                         .sort_values("RMSE (log)"))
+            ct = pd.DataFrame(rs["crash"][wl]["table"]).T[["n", "base_rate", "log_loss", "auc", "ece", "d_log_loss",
+                                                            "dm_p"]]
+            st.caption(f"Caída fuerte (< {rs['crash']['threshold']:.0%}) — seleccionado `{rs['crash']['selected']}` "
+                       f"(confianza {rs['crash']['confidence']}).")
+            st.dataframe(ct.rename(columns={"n": "N", "base_rate": "Frecuencia", "log_loss": "Log loss", "auc": "AUC",
+                                            "ece": "Error calibración", "d_log_loss": "Δ log loss vs ref",
+                                            "dm_p": "p-valor DM"}).sort_values("Log loss"),
+                         column_config={"Frecuencia": st.column_config.NumberColumn(format="percent")})
+            rt = pd.DataFrame(rs["range"][wl]["table"]).T
+            st.caption(f"Rango del 80 % — seleccionado `{rs['range']['selected']}` (confianza "
+                       f"{rs['range']['confidence']}). La cobertura debería estar cerca del 80 %.")
+            st.dataframe(rt[[c for c in ["n", "coverage", "below", "above", "mean_width", "pinball", "dm_p"]
+                             if c in rt]].rename(columns={"n": "N", "coverage": "Cobertura", "below": "Por debajo",
+                                                          "above": "Por encima", "mean_width": "Anchura media",
+                                                          "pinball": "Pérdida pinball", "dm_p": "p-valor DM"}),
+                         column_config={c: st.column_config.NumberColumn(format="percent")
+                                        for c in ["Cobertura", "Por debajo", "Por encima", "Anchura media"]})
         st.markdown("**Importancia global de las variables**")
         st.caption("Cuánto usa cada modelo cada variable de media en las últimas 1.500 sesiones de entrenamiento "
                    "(|SHAP| en árboles; |coeficiente × valor estandarizado| en modelos lineales). Es distinto de la "

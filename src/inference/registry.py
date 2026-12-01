@@ -50,6 +50,14 @@ CREATE TABLE IF NOT EXISTS predictions (
     challenger_model TEXT,
     challenger_prob_up REAL,
     challenger_expected_return REAL,
+    vol_forecast REAL,
+    crash_prob REAL,
+    crash_threshold REAL,
+    range_method TEXT,
+    risk_confidence TEXT,
+    realized_vol REAL,
+    in_range INTEGER,
+    crash_occurred INTEGER,
     UNIQUE (as_of_date, horizon, model_version)
 );
 CREATE INDEX IF NOT EXISTS idx_pred_status ON predictions(status);
@@ -59,7 +67,12 @@ CREATE INDEX IF NOT EXISTS idx_pred_h_date ON predictions(horizon, as_of_date);
 COLUMNS = ["created_at_utc", "as_of_date", "horizon", "target_date", "reference_price", "prob_up", "prob_down",
            "expected_return", "return_low", "return_high", "clf_model", "calibration", "reg_model", "model_version",
            "data_version", "dataset_version", "training_end", "confidence_level", "status", "invalid_reason",
-           "top_factors", "warnings", "challenger_model", "challenger_prob_up", "challenger_expected_return"]
+           "top_factors", "warnings", "challenger_model", "challenger_prob_up", "challenger_expected_return",
+           "vol_forecast", "crash_prob", "crash_threshold", "range_method", "risk_confidence"]
+
+# Columnas añadidas después de la primera versión del esquema (migración sin pérdida de datos).
+MIGRATIONS = {"vol_forecast": "REAL", "crash_prob": "REAL", "crash_threshold": "REAL", "range_method": "TEXT",
+              "risk_confidence": "TEXT", "realized_vol": "REAL", "in_range": "INTEGER", "crash_occurred": "INTEGER"}
 
 
 class PredictionRegistry:
@@ -68,6 +81,10 @@ class PredictionRegistry:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         with self._conn() as c:
             c.executescript(SCHEMA)
+            existing = {row[1] for row in c.execute("PRAGMA table_info(predictions)")}
+            for col, typ in MIGRATIONS.items():
+                if col not in existing:
+                    c.execute(f"ALTER TABLE predictions ADD COLUMN {col} {typ}")
 
     @contextmanager
     def _conn(self):
@@ -82,7 +99,7 @@ class PredictionRegistry:
         """Inserta una predicción. Devuelve (id, creada). Si ya existe (misma fecha/horizonte/versión), no duplica."""
         row = {k: rec.get(k) for k in COLUMNS}
         row["created_at_utc"] = row["created_at_utc"] or utc_now_str()
-        for k in ("top_factors", "warnings"):
+        for k in ("top_factors", "warnings", "risk_confidence"):
             if row[k] is not None and not isinstance(row[k], str):
                 row[k] = json.dumps(row[k], ensure_ascii=False, default=str)
         if row["status"] is None:
@@ -129,9 +146,16 @@ class PredictionRegistry:
                 rret = rprice / float(r.reference_price) - 1.0
                 pred_up = (r.prob_up or 0) > 0.5
                 correct = int(pred_up == (rret > 0))
+                p0 = close.index.get_loc(as_of)
+                lr = np.diff(np.log(close.iloc[p0:pos + 1].values))
+                rvol = float(np.sqrt(np.mean(lr ** 2) * 252))
+                in_range = (int(r.return_low <= rret <= r.return_high)
+                            if pd.notna(r.return_low) and pd.notna(r.return_high) else None)
+                crash = int(rret < r.crash_threshold) if pd.notna(r.crash_threshold) else None
                 c.execute("UPDATE predictions SET status='evaluated', realized_date=?, realized_price=?, "
-                          "realized_return=?, direction_correct=?, evaluated_at_utc=? WHERE id=?",
-                          (str(rdate.date()), rprice, rret, correct, utc_now_str(), int(r.id)))
+                          "realized_return=?, direction_correct=?, evaluated_at_utc=?, realized_vol=?, in_range=?, "
+                          "crash_occurred=? WHERE id=?",
+                          (str(rdate.date()), rprice, rret, correct, utc_now_str(), rvol, in_range, crash, int(r.id)))
                 n += 1
         return n
 
@@ -148,6 +172,11 @@ class PredictionRegistry:
                 "brier": float(np.mean((p - y) ** 2)),
                 "log_loss": float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p))),
                 "mae_return": float(np.mean(np.abs(g["realized_return"] - g["expected_return"]))),
+                "range_coverage": float(g["in_range"].mean()) if g["in_range"].notna().any() else None,
+                "crashes": int(g["crash_occurred"].fillna(0).sum()),
+                "vol_log_error": (float(np.mean(np.abs(np.log(g["realized_vol"].clip(lower=1e-4)) -
+                                                       np.log(g["vol_forecast"])))) if g["vol_forecast"].notna().any()
+                                  else None),
                 "first": str(g["as_of_date"].min()), "last": str(g["as_of_date"].max()),
             }
         counts = self.frame()

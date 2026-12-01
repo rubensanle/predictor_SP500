@@ -23,6 +23,7 @@ FAMILY_DESCRIPTIONS = {
     "uncertainty": "Índice diario de incertidumbre de política económica (EPU), basado en prensa.",
     "macro": "Macro point-in-time (primera publicación ALFRED): inflación, empleo, actividad, condiciones financieras.",
     "credit_fred": "Spread Baa-Tesoro y breakeven de inflación (FRED, series diarias no revisadas).",
+    "positioning": "Posicionamiento: especuladores en futuros del S&P 500 (CFTC COT) y deuda en margen (FINRA).",
 }
 
 

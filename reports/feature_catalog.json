@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-01T20:50:31Z",
-  "data_version": "0373ef0a6fcb",
-  "dataset_version": "858f4dde9332",
+  "generated_at_utc": "2026-12-01T22:36:14Z",
+  "data_version": "fbb73e189818",
+  "dataset_version": "3f25a5bcd23e",
   "families": {
     "price": "Retornos pasados y momentum del S&P 500: persistencia (momentum) o reversión de tendencias.",
     "trend": "Medias móviles, cruces, pendientes y posición del precio en su rango anual: régimen de tendencia.",
@@ -21,7 +21,8 @@
     "events": "Calendario de reuniones programadas del FOMC (deriva previa a los anuncios).",
     "uncertainty": "Índice diario de incertidumbre de política económica (EPU), basado en prensa.",
     "macro": "Macro point-in-time (primera publicación ALFRED): inflación, empleo, actividad, condiciones financieras.",
-    "credit_fred": "Spread Baa-Tesoro y breakeven de inflación (FRED, series diarias no revisadas)."
+    "credit_fred": "Spread Baa-Tesoro y breakeven de inflación (FRED, series diarias no revisadas).",
+    "positioning": "Posicionamiento: especuladores en futuros del S&P 500 (CFTC COT) y deuda en margen (FINRA)."
   },
   "features": {
     "mom_12_1": {
@@ -34,7 +35,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Momentum anual excluyendo el último mes",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "dist_sma20": {
@@ -47,7 +48,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Distancia del precio a su media de 20 sesiones",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "dist_sma50": {
@@ -60,7 +61,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Distancia del precio a su media de 50 sesiones",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "dist_sma200": {
@@ -73,7 +74,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Distancia del precio a su media de 200 sesiones",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "sma50_sma200": {
@@ -86,7 +87,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Separación entre medias de 50 y 200 sesiones",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "golden_cross": {
@@ -99,7 +100,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Media de 50 por encima de la de 200 (tendencia alcista)",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "slope_sma50": {
@@ -112,7 +113,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Pendiente de la media de 50 sesiones",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "slope_sma200": {
@@ -125,7 +126,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Pendiente de la media de 200 sesiones",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "pos_52w": {
@@ -138,7 +139,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Posición del precio en su rango de 52 semanas",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "drawdown_52w": {
@@ -151,7 +152,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Caída desde el máximo de 52 semanas",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "rsi_5": {
@@ -164,7 +165,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "RSI de 5 sesiones (sobrecompra/sobreventa)",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "rsi_14": {
@@ -177,7 +178,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "RSI de 14 sesiones (sobrecompra/sobreventa)",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "macd_norm": {
@@ -190,7 +191,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "MACD normalizado",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "macd_signal_norm": {
@@ -203,7 +204,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Señal del MACD",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "macd_hist_norm": {
@@ -216,7 +217,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Histograma del MACD (aceleración)",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "rv_5": {
@@ -229,7 +230,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Volatilidad realizada de 5 sesiones",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "rv_20": {
@@ -242,7 +243,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Volatilidad realizada de 20 sesiones",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "rv_60": {
@@ -255,7 +256,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Volatilidad realizada de 60 sesiones",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "rv_250": {
@@ -268,7 +269,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Volatilidad realizada de 250 sesiones",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "rv_ratio_5_60": {
@@ -281,7 +282,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Volatilidad reciente frente a la trimestral",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "atr_14_norm": {
@@ -294,7 +295,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Rango verdadero medio (ATR) relativo",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "range_1d": {
@@ -307,7 +308,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Rango intradía de la última sesión",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "range_avg_20": {
@@ -320,7 +321,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Rango intradía medio de 20 sesiones",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "downside_vol_20": {
@@ -333,7 +334,7 @@
       "availability": "cierre de t",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Volatilidad de las caídas (20 sesiones)",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "volume_ratio_20": {
@@ -477,7 +478,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Volatilidad a 9 días frente a 30 días",
       "first_valid": "2011-01-04",
-      "missing_pct_since_1991": 55.77
+      "missing_pct_since_1991": 55.76
     },
     "vvix_level": {
       "name": "vvix_level",
@@ -672,7 +673,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Variación del oro en 20 sesiones",
       "first_valid": "2000-09-28",
-      "missing_pct_since_1991": 27.23
+      "missing_pct_since_1991": 27.22
     },
     "oil_ret_20": {
       "name": "oil_ret_20",
@@ -711,7 +712,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Cobre frente a oro (ciclo económico)",
       "first_valid": "2000-11-24",
-      "missing_pct_since_1991": 27.67
+      "missing_pct_since_1991": 27.66
     },
     "hyg_ief_rel_20": {
       "name": "hyg_ief_rel_20",
@@ -802,7 +803,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Porcentaje de sectores por encima de su media de 50",
       "first_valid": "1999-03-05",
-      "missing_pct_since_1991": 22.84
+      "missing_pct_since_1991": 22.83
     },
     "sector_pct_above_sma200": {
       "name": "sector_pct_above_sma200",
@@ -853,7 +854,7 @@
       "availability": "conocido de antemano",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Día de la semana",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "month": {
@@ -866,7 +867,7 @@
       "availability": "conocido de antemano",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Mes del año",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "sessions_to_month_end": {
@@ -879,7 +880,7 @@
       "availability": "conocido de antemano",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Sesiones hasta fin de mes",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "opex_week": {
@@ -892,7 +893,7 @@
       "availability": "conocido de antemano",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Semana de vencimiento de opciones",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "pre_holiday": {
@@ -905,7 +906,7 @@
       "availability": "conocido de antemano",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Víspera de festivo",
-      "first_valid": "1990-01-02",
+      "first_valid": "1953-01-02",
       "missing_pct_since_1991": 0.0
     },
     "sessions_to_fomc": {
@@ -944,8 +945,8 @@
       "availability": "t-1 (publicación al día siguiente)",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Incertidumbre de política económica",
-      "first_valid": "1990-01-02",
-      "missing_pct_since_1991": 0.17
+      "first_valid": "1985-01-07",
+      "missing_pct_since_1991": 0.18
     },
     "epu_chg_20": {
       "name": "epu_chg_20",
@@ -957,8 +958,8 @@
       "availability": "t-1",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Cambio de la incertidumbre en 20 sesiones",
-      "first_valid": "1990-01-02",
-      "missing_pct_since_1991": 0.17
+      "first_valid": "1985-02-04",
+      "missing_pct_since_1991": 0.18
     },
     "epu_z_250": {
       "name": "epu_z_250",
@@ -970,8 +971,8 @@
       "availability": "t-1",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Incertidumbre frente a su media anual",
-      "first_valid": "1990-01-02",
-      "missing_pct_since_1991": 0.17
+      "first_valid": "1985-10-21",
+      "missing_pct_since_1991": 0.18
     },
     "cpi_yoy": {
       "name": "cpi_yoy",
@@ -983,8 +984,8 @@
       "availability": "sesión siguiente a la primera publicación (ALFRED)",
       "missing": "NaN si no hay FRED_API_KEY o antes del primer vintage",
       "label_es": "Inflación interanual",
-      "first_valid": null,
-      "missing_pct_since_1991": 100.0
+      "first_valid": "1973-08-22",
+      "missing_pct_since_1991": 0.0
     },
     "unrate": {
       "name": "unrate",
@@ -996,8 +997,8 @@
       "availability": "sesión siguiente a la primera publicación (ALFRED)",
       "missing": "NaN si no hay FRED_API_KEY o antes del primer vintage",
       "label_es": "Tasa de paro",
-      "first_valid": null,
-      "missing_pct_since_1991": 100.0
+      "first_valid": "1960-04-13",
+      "missing_pct_since_1991": 0.0
     },
     "unrate_chg_3m": {
       "name": "unrate_chg_3m",
@@ -1009,8 +1010,8 @@
       "availability": "sesión siguiente a la primera publicación (ALFRED)",
       "missing": "NaN si no hay FRED_API_KEY o antes del primer vintage",
       "label_es": "Cambio del paro (3 meses)",
-      "first_valid": null,
-      "missing_pct_since_1991": 100.0
+      "first_valid": "1960-07-13",
+      "missing_pct_since_1991": 0.0
     },
     "payems_chg_3m": {
       "name": "payems_chg_3m",
@@ -1022,8 +1023,8 @@
       "availability": "sesión siguiente a la primera publicación (ALFRED)",
       "missing": "NaN si no hay FRED_API_KEY o antes del primer vintage",
       "label_es": "Creación de empleo (3 meses)",
-      "first_valid": null,
-      "missing_pct_since_1991": 100.0
+      "first_valid": "1955-09-08",
+      "missing_pct_since_1991": 0.0
     },
     "indpro_yoy": {
       "name": "indpro_yoy",
@@ -1035,8 +1036,8 @@
       "availability": "sesión siguiente a la primera publicación (ALFRED)",
       "missing": "NaN si no hay FRED_API_KEY o antes del primer vintage",
       "label_es": "Producción industrial interanual",
-      "first_valid": null,
-      "missing_pct_since_1991": 100.0
+      "first_valid": "1953-01-02",
+      "missing_pct_since_1991": 0.0
     },
     "claims_yoy": {
       "name": "claims_yoy",
@@ -1048,8 +1049,8 @@
       "availability": "sesión siguiente a la primera publicación (ALFRED)",
       "missing": "NaN si no hay FRED_API_KEY o antes del primer vintage",
       "label_es": "Peticiones de desempleo (interanual)",
-      "first_valid": null,
-      "missing_pct_since_1991": 100.0
+      "first_valid": "2010-06-04",
+      "missing_pct_since_1991": 54.12
     },
     "nfci": {
       "name": "nfci",
@@ -1061,8 +1062,8 @@
       "availability": "sesión siguiente a la primera publicación (ALFRED)",
       "missing": "NaN si no hay FRED_API_KEY o antes del primer vintage",
       "label_es": "Condiciones financieras",
-      "first_valid": null,
-      "missing_pct_since_1991": 100.0
+      "first_valid": "2011-06-03",
+      "missing_pct_since_1991": 56.91
     },
     "nfci_chg_4w": {
       "name": "nfci_chg_4w",
@@ -1074,8 +1075,8 @@
       "availability": "sesión siguiente a la primera publicación (ALFRED)",
       "missing": "NaN si no hay FRED_API_KEY o antes del primer vintage",
       "label_es": "Cambio de condiciones financieras",
-      "first_valid": null,
-      "missing_pct_since_1991": 100.0
+      "first_valid": "2011-06-30",
+      "missing_pct_since_1991": 57.12
     },
     "baa10y": {
       "name": "baa10y",
@@ -1087,8 +1088,8 @@
       "availability": "t-1 (FRED publica al día siguiente)",
       "missing": "NaN si no hay FRED_API_KEY o antes del primer vintage",
       "label_es": "Spread de crédito Baa",
-      "first_valid": null,
-      "missing_pct_since_1991": 100.0
+      "first_valid": "1986-01-03",
+      "missing_pct_since_1991": 0.0
     },
     "breakeven_10y": {
       "name": "breakeven_10y",
@@ -1100,8 +1101,8 @@
       "availability": "t-1 (FRED publica al día siguiente)",
       "missing": "NaN si no hay FRED_API_KEY o antes del primer vintage",
       "label_es": "Inflación esperada a 10 años",
-      "first_valid": null,
-      "missing_pct_since_1991": 100.0
+      "first_valid": "2003-01-03",
+      "missing_pct_since_1991": 33.48
     },
     "baa10y_chg_20": {
       "name": "baa10y_chg_20",
@@ -1113,38 +1114,103 @@
       "availability": "t-1",
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Cambio del spread de crédito (20 sesiones)",
-      "first_valid": null,
-      "missing_pct_since_1991": 100.0
+      "first_valid": "1986-01-31",
+      "missing_pct_since_1991": 0.0
+    },
+    "cot_nc_net_pct": {
+      "name": "cot_nc_net_pct",
+      "family": "positioning",
+      "source": "CFTC COT",
+      "frequency": "semanal",
+      "definition": "(largos - cortos no comerciales) / interés abierto",
+      "window": "semanal",
+      "availability": "sesión siguiente a la publicación (viernes tras el martes del dato)",
+      "missing": "NaN antes de 1987 (COT) / 1998 (FINRA)",
+      "label_es": "Posición neta de los especuladores en futuros",
+      "first_valid": "1986-01-20",
+      "missing_pct_since_1991": 0.0
+    },
+    "cot_nc_net_z_156w": {
+      "name": "cot_nc_net_z_156w",
+      "family": "positioning",
+      "source": "CFTC COT",
+      "frequency": "semanal",
+      "definition": "z-score de 156 semanas de la posición neta",
+      "window": "156 semanas",
+      "availability": "sesión siguiente a la publicación (viernes tras el martes del dato)",
+      "missing": "NaN antes de 1987 (COT) / 1998 (FINRA)",
+      "label_es": "Posición de especuladores frente a su media de 3 años",
+      "first_valid": "1990-05-04",
+      "missing_pct_since_1991": 0.0
+    },
+    "cot_nc_net_chg_4w": {
+      "name": "cot_nc_net_chg_4w",
+      "family": "positioning",
+      "source": "CFTC COT",
+      "frequency": "semanal",
+      "definition": "cambio de la posición neta en 4 semanas",
+      "window": "4 semanas",
+      "availability": "sesión siguiente a la publicación (viernes tras el martes del dato)",
+      "missing": "NaN antes de 1987 (COT) / 1998 (FINRA)",
+      "label_es": "Cambio reciente del posicionamiento especulativo",
+      "first_valid": "1986-03-18",
+      "missing_pct_since_1991": 0.0
+    },
+    "margin_debt_yoy": {
+      "name": "margin_debt_yoy",
+      "family": "positioning",
+      "source": "FINRA",
+      "frequency": "mensual",
+      "definition": "Δ12 meses de log(deuda en margen)",
+      "window": "12 meses",
+      "availability": "fin de mes + 50 días (conservador)",
+      "missing": "NaN antes de 1987 (COT) / 1998 (FINRA)",
+      "label_es": "Crecimiento anual de la deuda en margen",
+      "first_valid": "1998-03-23",
+      "missing_pct_since_1991": 20.18
+    },
+    "margin_debt_chg_3m": {
+      "name": "margin_debt_chg_3m",
+      "family": "positioning",
+      "source": "FINRA",
+      "frequency": "mensual",
+      "definition": "Δ3 meses de log(deuda en margen)",
+      "window": "3 meses",
+      "availability": "fin de mes + 50 días (conservador)",
+      "missing": "NaN antes de 1987 (COT) / 1998 (FINRA)",
+      "label_es": "Crecimiento trimestral de la deuda en margen",
+      "first_valid": "1997-06-20",
+      "missing_pct_since_1991": 18.09
     }
   },
   "targets": {
     "1": {
-      "n": 9295,
-      "n_zero": 5,
-      "pct_up": 0.5361,
-      "mean": 0.00038889933755881044,
-      "std": 0.011333463709790452
+      "n": 18602,
+      "n_zero": 99,
+      "pct_up": 0.5307,
+      "mean": 0.00035320803235817054,
+      "std": 0.010021119472093056
     },
     "5": {
-      "n": 9291,
-      "n_zero": 2,
-      "pct_up": 0.576,
-      "mean": 0.0018969809150049784,
-      "std": 0.02329172563825533
+      "n": 18598,
+      "n_zero": 36,
+      "pct_up": 0.5657,
+      "mean": 0.001753496851081386,
+      "std": 0.021910605428665998
     },
     "20": {
-      "n": 9276,
-      "n_zero": 1,
-      "pct_up": 0.6353,
-      "mean": 0.0076243325972601885,
-      "std": 0.04359307659959814
+      "n": 18583,
+      "n_zero": 12,
+      "pct_up": 0.6149,
+      "mean": 0.007006220573347318,
+      "std": 0.04240145771704537
     },
     "60": {
-      "n": 9236,
-      "n_zero": 1,
-      "pct_up": 0.7031,
-      "mean": 0.023087773656937427,
-      "std": 0.07167287835531783
+      "n": 18543,
+      "n_zero": 9,
+      "pct_up": 0.6642,
+      "mean": 0.02116240670962504,
+      "std": 0.07197144067364193
     }
   }
 }

@@ -36,6 +36,9 @@ def _version_id(payload: dict) -> str:
 
 def _train(data: pd.DataFrame, model: str, task: str, h: int) -> dict:
     """Entrena un modelo con todos los objetivos vencidos. Devuelve artefacto + metadatos."""
+    from src.models import blockb
+    if model in blockb.B_NAMES:
+        return blockb.train_b_part(data, model, task, h, _train)
     ycol = f"up_{h}" if task == "clf" else f"ret_{h}"
     train_start = pd.Timestamp(get_config()["validation"]["train_start"])
     rows = data[(data.index >= train_start) & data[ycol].notna()]
@@ -57,7 +60,7 @@ def _train(data: pd.DataFrame, model: str, task: str, h: int) -> dict:
 
 
 def _calibrator(long: pd.DataFrame, model: str, method: str, h: int) -> Calibrator | None:
-    if method == "none" or model in ("zero", "hist_mean"):
+    if method == "none" or model in ("zero", "hist_mean", "hist_mean_long"):
         return None
     df = long[(long["horizon"] == h) & (long["task"] == "clf") & (long["model"] == model) & long["y"].notna()]
     return Calibrator(method).fit(df["pred"].values, df["y"].values)
@@ -82,6 +85,8 @@ def train_production() -> dict:
     meta = {"version": version, "created_at_utc": utc_now_str(), "data_version": data_info.get("data_version"),
             "dataset_version": catalog.get("dataset_version"), "last_data_date": str(data.index.max().date()),
             "horizons": {}}
+    from src.models.risk import train_risk_production
+    risk_parts = train_risk_production(data)  # bloque A (vacío si no se ha ejecutado la etapa 'risk')
     for h in horizons():
         s = selection[h]
         clf = _train(data, s["clf_model"], "clf", h)
@@ -100,7 +105,8 @@ def train_production() -> dict:
         if not (ch_model == s["clf_model"] and ch_cal == s["calibration"]):
             challenger = {"clf": _train(data, ch_model, "clf", h), "reg": _train(data, ch_reg, "reg", h),
                           "calibrator": _calibrator(long, ch_model, ch_cal, h), "calibration": ch_cal}
-        art = {"clf": clf, "reg": reg, "calibrator": cal, "calibration": s["calibration"], "challenger": challenger}
+        art = {"clf": clf, "reg": reg, "calibrator": cal, "calibration": s["calibration"], "challenger": challenger,
+               "risk": risk_parts[h][0] if h in risk_parts else None}
         joblib.dump(art, vdir / f"h{h}.joblib")
         panels = [(f"Seleccionado: {clf['model']}", clf.get("global_importance", []))]
         if challenger is not None:
@@ -119,6 +125,7 @@ def train_production() -> dict:
             "challenger": None if challenger is None else {
                 "clf": _m(challenger["clf"]), "reg": _m(challenger["reg"]), "calibration": ch_cal,
                 "val_log_loss": ll[ch_c]},
+            "risk": risk_parts[h][1] if h in risk_parts else None,
         }
         log.info("Producción h=%d: clf=%s(%s) reg=%s challenger=%s", h, s["clf_model"], s["calibration"],
                  s["reg_model"], ch_c if challenger else "-")

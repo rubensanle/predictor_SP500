@@ -47,11 +47,18 @@ def normalize(df: pd.DataFrame) -> pd.DataFrame:
     return out.sort_index()
 
 
+def _spec(series_id: str) -> dict:
+    cfg = get_sources()["yahoo"]
+    return cfg["series"].get(series_id) or cfg["intl_series"][series_id]
+
+
 def fetch_series(series_id: str, store: RawStore, mode: str = "incremental") -> FetchResult:
     cfg = get_sources()["yahoo"]
-    spec = cfg["series"][series_id]
+    spec = _spec(series_id)
     symbol = spec["symbol"]
-    start = get_config()["data"]["start_date"] if series_id != "GSPC" else "1985-01-01"
+    # ^GSPC e índices internacionales: historia larga (experimento de más datos). Resto: desde start_date.
+    long_history = series_id == "GSPC" or series_id in cfg.get("intl_series", {})
+    start = "1950-01-01" if long_history else get_config()["data"]["start_date"]
     target = interim_path("yahoo", series_id)
     incremental = mode == "incremental" and target.exists()
     if incremental:
@@ -92,7 +99,8 @@ def fetch_series(series_id: str, store: RawStore, mode: str = "incremental") -> 
 
 def fetch_all(store: RawStore, mode: str = "incremental", only: list[str] | None = None) -> list[FetchResult]:
     results = []
-    for sid in get_sources()["yahoo"]["series"]:
+    ycfg = get_sources()["yahoo"]
+    for sid in list(ycfg["series"]) + list(ycfg.get("intl_series", {})):
         if only and sid not in only:
             continue
         res = fetch_series(sid, store, mode)

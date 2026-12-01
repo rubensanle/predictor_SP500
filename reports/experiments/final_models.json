@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T20:04:01Z",
+  "generated_at_utc": "2026-12-01T22:20:26Z",
   "folds": [
     "2000",
     "2001",
@@ -1368,8 +1368,8 @@
       "params": {
         "C": 0.0001
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "extended_macro",
+      "n_features": 79,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -1404,6 +1404,10 @@
         "vrp_20",
         "skew_level",
         "skew_chg_20",
+        "vix_vix3m",
+        "vix9d_vix",
+        "vvix_level",
+        "vvix_vix",
         "y3m",
         "y10y",
         "term_10y_3m",
@@ -1416,11 +1420,36 @@
         "ndx_spx_rel_20",
         "rut_spx_rel_20",
         "rut_spx_rel_60",
+        "gold_ret_20",
+        "oil_ret_20",
+        "oil_ret_60",
+        "copper_gold_chg_60",
+        "hyg_ief_rel_20",
+        "hyg_ief_rel_60",
+        "lqd_ief_rel_20",
+        "tip_ief_rel_20",
+        "rsp_spy_rel_20",
+        "rsp_spy_rel_60",
+        "sector_pct_above_sma50",
+        "sector_pct_above_sma200",
+        "sector_dispersion_20",
+        "defensive_cyclical_20",
         "day_of_week",
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "cpi_yoy",
+        "unrate",
+        "unrate_chg_3m",
+        "payems_chg_3m",
+        "indpro_yoy",
+        "claims_yoy",
+        "nfci",
+        "nfci_chg_4w",
+        "baa10y",
+        "breakeven_10y",
+        "baa10y_chg_20"
       ]
     },
     "clf|xgboost|20": {
@@ -1434,8 +1463,8 @@
         "n_estimators": 50,
         "min_child_weight": 100
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "core_positioning",
+      "n_features": 55,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -1486,7 +1515,12 @@
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "cot_nc_net_pct",
+        "cot_nc_net_z_156w",
+        "cot_nc_net_chg_4w",
+        "margin_debt_yoy",
+        "margin_debt_chg_3m"
       ]
     },
     "clf|lightgbm|20": {
@@ -1500,8 +1534,8 @@
         "n_estimators": 50,
         "min_child_samples": 400
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "core_positioning",
+      "n_features": 55,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -1552,7 +1586,12 @@
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "cot_nc_net_pct",
+        "cot_nc_net_z_156w",
+        "cot_nc_net_chg_4w",
+        "margin_debt_yoy",
+        "margin_debt_chg_3m"
       ]
     },
     "reg|zero|20": {
@@ -1673,8 +1712,8 @@
       "params": {
         "alpha": 100000.0
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "core_macro_positioning",
+      "n_features": 66,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -1725,7 +1764,23 @@
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "cpi_yoy",
+        "unrate",
+        "unrate_chg_3m",
+        "payems_chg_3m",
+        "indpro_yoy",
+        "claims_yoy",
+        "nfci",
+        "nfci_chg_4w",
+        "baa10y",
+        "breakeven_10y",
+        "baa10y_chg_20",
+        "cot_nc_net_pct",
+        "cot_nc_net_z_156w",
+        "cot_nc_net_chg_4w",
+        "margin_debt_yoy",
+        "margin_debt_chg_3m"
       ]
     },
     "reg|xgboost|20": {
@@ -1978,8 +2033,8 @@
       "params": {
         "C": 0.0001
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "core_macro",
+      "n_features": 61,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -2030,7 +2085,18 @@
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "cpi_yoy",
+        "unrate",
+        "unrate_chg_3m",
+        "payems_chg_3m",
+        "indpro_yoy",
+        "claims_yoy",
+        "nfci",
+        "nfci_chg_4w",
+        "baa10y",
+        "breakeven_10y",
+        "baa10y_chg_20"
       ]
     },
     "clf|xgboost|60": {
@@ -2044,8 +2110,8 @@
         "n_estimators": 50,
         "min_child_weight": 100
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "core_positioning",
+      "n_features": 55,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -2096,7 +2162,12 @@
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "cot_nc_net_pct",
+        "cot_nc_net_z_156w",
+        "cot_nc_net_chg_4w",
+        "margin_debt_yoy",
+        "margin_debt_chg_3m"
       ]
     },
     "clf|lightgbm|60": {
@@ -2110,8 +2181,8 @@
         "n_estimators": 50,
         "min_child_samples": 400
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "core_positioning",
+      "n_features": 55,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -2162,7 +2233,12 @@
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "cot_nc_net_pct",
+        "cot_nc_net_z_156w",
+        "cot_nc_net_chg_4w",
+        "margin_debt_yoy",
+        "margin_debt_chg_3m"
       ]
     },
     "reg|zero|60": {
@@ -2283,8 +2359,8 @@
       "params": {
         "alpha": 100000.0
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "core_macro",
+      "n_features": 61,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -2335,7 +2411,18 @@
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "cpi_yoy",
+        "unrate",
+        "unrate_chg_3m",
+        "payems_chg_3m",
+        "indpro_yoy",
+        "claims_yoy",
+        "nfci",
+        "nfci_chg_4w",
+        "baa10y",
+        "breakeven_10y",
+        "baa10y_chg_20"
       ]
     },
     "reg|xgboost|60": {
@@ -2469,6 +2556,798 @@
         "opex_week",
         "pre_holiday"
       ]
+    },
+    "clf|parsi_logistic|1": {
+      "params": {
+        "C": 0.0001
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "vrp_20",
+        "term_10y_3m",
+        "baa10y"
+      ],
+      "family": "parsi"
+    },
+    "clf|parsi_xgboost|1": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 200
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "vrp_20",
+        "term_10y_3m",
+        "baa10y"
+      ],
+      "family": "parsi"
+    },
+    "clf|long_logistic|1": {
+      "params": {
+        "C": 0.0001
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "long"
+    },
+    "clf|long_xgboost|1": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 50
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "long"
+    },
+    "clf|panel_logistic|1": {
+      "params": {
+        "C": 0.0001
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "panel"
+    },
+    "clf|panel_xgboost|1": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 50
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "panel"
+    },
+    "reg|parsi_linear|1": {
+      "params": {
+        "alpha": 100000.0
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "vrp_20",
+        "term_10y_3m",
+        "baa10y"
+      ],
+      "family": "parsi"
+    },
+    "reg|parsi_xgboost|1": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 200
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "vrp_20",
+        "term_10y_3m",
+        "baa10y"
+      ],
+      "family": "parsi"
+    },
+    "reg|long_linear|1": {
+      "params": {
+        "alpha": 100000.0
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "long"
+    },
+    "reg|long_xgboost|1": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 200
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "long"
+    },
+    "reg|panel_linear|1": {
+      "params": {
+        "alpha": 100000.0
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "panel"
+    },
+    "reg|panel_xgboost|1": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 50
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "panel"
+    },
+    "clf|parsi_logistic|5": {
+      "params": {
+        "C": 0.0001
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "vrp_20",
+        "term_10y_3m",
+        "baa10y"
+      ],
+      "family": "parsi"
+    },
+    "clf|parsi_xgboost|5": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 200
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "vrp_20",
+        "term_10y_3m",
+        "baa10y"
+      ],
+      "family": "parsi"
+    },
+    "clf|long_logistic|5": {
+      "params": {
+        "C": 0.001
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "long"
+    },
+    "clf|long_xgboost|5": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 200
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "long"
+    },
+    "clf|panel_logistic|5": {
+      "params": {
+        "C": 0.0001
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "panel"
+    },
+    "clf|panel_xgboost|5": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 50
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "panel"
+    },
+    "reg|parsi_linear|5": {
+      "params": {
+        "alpha": 100000.0
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "vrp_20",
+        "term_10y_3m",
+        "baa10y"
+      ],
+      "family": "parsi"
+    },
+    "reg|parsi_xgboost|5": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 200
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "vrp_20",
+        "term_10y_3m",
+        "baa10y"
+      ],
+      "family": "parsi"
+    },
+    "reg|long_linear|5": {
+      "params": {
+        "alpha": 100000.0
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "long"
+    },
+    "reg|long_xgboost|5": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 200
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "long"
+    },
+    "reg|panel_linear|5": {
+      "params": {
+        "alpha": 100000.0
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "panel"
+    },
+    "reg|panel_xgboost|5": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 50
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "panel"
+    },
+    "clf|parsi_logistic|20": {
+      "params": {
+        "C": 0.0001
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "vrp_20",
+        "term_10y_3m",
+        "baa10y"
+      ],
+      "family": "parsi"
+    },
+    "clf|parsi_xgboost|20": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 200
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "vrp_20",
+        "term_10y_3m",
+        "baa10y"
+      ],
+      "family": "parsi"
+    },
+    "clf|long_logistic|20": {
+      "params": {
+        "C": 1.0
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "long"
+    },
+    "clf|long_xgboost|20": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 200
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "long"
+    },
+    "clf|panel_logistic|20": {
+      "params": {
+        "C": 0.0001
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "panel"
+    },
+    "clf|panel_xgboost|20": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 200
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "panel"
+    },
+    "reg|parsi_linear|20": {
+      "params": {
+        "alpha": 100000.0
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "vrp_20",
+        "term_10y_3m",
+        "baa10y"
+      ],
+      "family": "parsi"
+    },
+    "reg|parsi_xgboost|20": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 200
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "vrp_20",
+        "term_10y_3m",
+        "baa10y"
+      ],
+      "family": "parsi"
+    },
+    "reg|long_linear|20": {
+      "params": {
+        "alpha": 100000.0
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "long"
+    },
+    "reg|long_xgboost|20": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 200
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "long"
+    },
+    "reg|panel_linear|20": {
+      "params": {
+        "alpha": 100000.0
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "panel"
+    },
+    "reg|panel_xgboost|20": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 50
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "panel"
+    },
+    "clf|parsi_logistic|60": {
+      "params": {
+        "C": 0.0001
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "vrp_20",
+        "term_10y_3m",
+        "baa10y"
+      ],
+      "family": "parsi"
+    },
+    "clf|parsi_xgboost|60": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 200
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "vrp_20",
+        "term_10y_3m",
+        "baa10y"
+      ],
+      "family": "parsi"
+    },
+    "clf|long_logistic|60": {
+      "params": {
+        "C": 0.0001
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "long"
+    },
+    "clf|long_xgboost|60": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 50
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "long"
+    },
+    "clf|panel_logistic|60": {
+      "params": {
+        "C": 0.0001
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "panel"
+    },
+    "clf|panel_xgboost|60": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 50
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "panel"
+    },
+    "reg|parsi_linear|60": {
+      "params": {
+        "alpha": 100000.0
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "vrp_20",
+        "term_10y_3m",
+        "baa10y"
+      ],
+      "family": "parsi"
+    },
+    "reg|parsi_xgboost|60": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 200
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "vrp_20",
+        "term_10y_3m",
+        "baa10y"
+      ],
+      "family": "parsi"
+    },
+    "reg|long_linear|60": {
+      "params": {
+        "alpha": 100000.0
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "long"
+    },
+    "reg|long_xgboost|60": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 50
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "long"
+    },
+    "reg|panel_linear|60": {
+      "params": {
+        "alpha": 100000.0
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "panel"
+    },
+    "reg|panel_xgboost|60": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 50
+      },
+      "features": [
+        "mom_12_1",
+        "dist_sma200",
+        "ret_20d",
+        "rv_20",
+        "drawdown_52w"
+      ],
+      "family": "panel"
     }
   }
 }

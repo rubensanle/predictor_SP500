@@ -43,8 +43,11 @@ def load_dataset() -> pd.DataFrame:
 
 
 def feature_set(data: pd.DataFrame, name: str) -> list[str]:
-    fams = get_model_config()["feature_sets"][name]
-    feats = features_for_families(fams, feature_columns(data))
+    spec = get_model_config()["feature_sets"][name]
+    if isinstance(spec, dict):  # lista explícita de variables (conjuntos definidos a priori por teoría)
+        feats = [f for f in spec["features"] if f in data.columns]
+    else:
+        feats = features_for_families(spec, feature_columns(data))
     # Una variable sin ningún dato (p. ej. macro sin FRED_API_KEY) no aporta: se excluye.
     return [f for f in feats if data[f].notna().any()]
 
@@ -147,10 +150,12 @@ def stage_ablation(data: pd.DataFrame | None = None) -> dict:
     vcfg = get_config()["validation"]
     val_start = pd.Timestamp(vcfg["tuning_end"]) + pd.Timedelta(days=1)
     folds = yearly_folds(data.index, val_start, vcfg["validation_end"])
-    sets = list(get_model_config()["feature_sets"])
+    sets = [s for s in get_model_config()["feature_sets"] if s in get_model_config()["ablation"]["sets"]]
     feats_by_set = {s: feature_set(data, s) for s in sets}
-    base_n = len(feats_by_set["extended"])
-    available = {s: (s in ("core", "extended") or len(feats_by_set[s]) > base_n) for s in sets}
+    # Un conjunto solo está disponible si añade variables con datos a su conjunto de partida.
+    parents = {s: ("core" if s.startswith("core_") else "extended") for s in sets}
+    available = {s: (s in ("core", "extended") or len(feats_by_set[s]) > len(feats_by_set[parents[s]]))
+                 for s in sets}
     rows, choice = [], {}
     for h in horizons():
         for task in ("clf", "reg"):
@@ -219,7 +224,13 @@ def stage_final(data: pd.DataFrame | None = None) -> pd.DataFrame:
                 meta[f"{task}|{model}|{h}"] = {"params": params, "feature_set": fset, "n_features": len(feats),
                                                "features": feats}
                 log.info("final h=%d %s %-9s n=%d", h, task, model, len(oos))
+    # Bloque B: candidatos parsimoniosos, historia larga, panel internacional y combinaciones.
+    from src.models import blockb
+    b_parts, b_meta = blockb.final_candidates(data, folds)
+    parts += b_parts
+    meta.update(b_meta)
     long = pd.concat(parts, ignore_index=True)
+    long = pd.concat([long] + blockb.combination_candidates(long), ignore_index=True)
     bt_dir = path("data_processed") / "backtest"
     bt_dir.mkdir(parents=True, exist_ok=True)
     write_parquet(long, bt_dir / "oos_predictions.parquet")

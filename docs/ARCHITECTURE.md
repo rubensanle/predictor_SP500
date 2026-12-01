@@ -40,12 +40,12 @@
 |---|---|
 | `configs/` | Parámetros: periodos, horizontes, fuentes, rejillas, umbrales |
 | `src/utils/` | Configuración, logs sin secretos, E/S atómica y hashes, calendario NYSE |
-| `src/ingestion/` | Un módulo por proveedor; almacén bruto inmutable; consolidación con control de cambios |
+| `src/ingestion/` | Un módulo por proveedor (Yahoo, Cboe, FRED/ALFRED, CFTC, FINRA, EPU, FOMC); almacén bruto inmutable; consolidación con control de cambios |
 | `src/preprocessing/` | Validaciones de calidad, limpieza, alineación, macro point-in-time, informe de calidad |
 | `src/targets/` | Definición de R(t,h) y clases (convención de cero) |
 | `src/features/` | Cálculo de variables y catálogo con metadatos |
 | `src/baselines/` | Cero, media histórica expansiva, Ridge, logística |
-| `src/models/` | Fábrica con interfaz única, experimentos reproducibles, producción y versionado |
+| `src/models/` | Fábrica con interfaz única, experimentos reproducibles (`experiments.py`), bloque B (`blockb.py`: combinación, contracción, parsimonioso, historia larga, panel), bloque A (`risk.py`: volatilidad, rango, caída fuerte), producción y versionado |
 | `src/validation/` | Pliegues anuales, purgado/embargo, motor walk-forward |
 | `src/calibration/` | Platt e isotónica walk-forward |
 | `src/evaluation/` | Métricas, contrastes, regímenes, selección e informes |

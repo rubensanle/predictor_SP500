@@ -15,9 +15,11 @@ cd C:\Users\34620\Desktop\predictorSP500
 .\.venv\Scripts\python.exe -m uvicorn src.api.main:app --port 8000  # API opcional: http://localhost:8000/docs
 ```
 
-Actualización diaria: `python -m scripts.run_daily` tras el cierre (≥ 16:45 ET = 22:45 hora de Madrid).
-Programación en Windows: `scripts/register_windows_task.ps1` (crea una tarea L-V 23:30; revisar antes de
-ejecutar). En Linux: `crontab` con `30 23 * * 1-5 cd /ruta && .venv/bin/python -m scripts.run_daily`.
+Actualización diaria: `python -m scripts.run_daily` **por la mañana (hora de Madrid), antes de la apertura de
+Nueva York**, cuando ya están publicados todos los datos de la sesión anterior. El VIX de Cboe no estaba
+disponible a las 17:30 ET del 1-dic-2026. Si se ejecuta antes, el sistema avisa y repite la descarga en la
+siguiente ejecución. Programación en Windows: `scripts/register_windows_task.ps1` (crea una tarea de martes a
+sábado a las 08:30; revisar antes de ejecutar). En Linux: `30 7 * * 2-6 cd /ruta && .venv/bin/python -m scripts.run_daily`.
 
 ## 2. Variables de entorno y secretos
 

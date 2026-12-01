@@ -57,6 +57,10 @@ def metrics_summary() -> dict:
     return read_json(path("reports") / "metrics_summary.json", {})
 
 
+def risk_summary() -> dict:
+    return read_json(path("reports") / "risk_summary.json", {})
+
+
 def health() -> dict:
     return read_json(path("reports") / "monitoring" / "health.json", {})
 

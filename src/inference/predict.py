@@ -22,11 +22,8 @@ log = get_logger(__name__)
 
 
 def _predict_one(part: dict, x: pd.DataFrame, task: str) -> float:
-    if part["model"] == "zero":
-        return 0.5 if task == "clf" else 0.0
-    if part["model"] == "hist_mean":
-        return float(part["hist_mean_value"])
-    return float(part["adapter"].predict(x[part["features"]])[0])
+    from src.models.blockb import predict_part
+    return predict_part(part, x, task)
 
 
 def _prob(art_clf: dict, cal, x: pd.DataFrame) -> float:
@@ -64,10 +61,17 @@ def make_predictions(health: dict | None = None, now_utc: str | None = None) -> 
             p_up = _prob(art["clf"], art["calibrator"], x)
             exp_ret = _predict_one(art["reg"], x, "reg")
             q = hm.get("residual_q10_q90") or [np.nan, np.nan]
-            factors = top_factors(art["clf"]["adapter"], x) if art["clf"]["adapter"] is not None else []
+            factors = top_factors(art["clf"]["adapter"], x) if art["clf"].get("adapter") is not None else []
             rec.update({"prob_up": p_up, "prob_down": 1.0 - p_up, "expected_return": exp_ret,
                         "return_low": exp_ret + q[0], "return_high": exp_ret + q[1],
                         "top_factors": {"selected": factors, "challenger": []}, "status": "pending"})
+            if art.get("risk") is not None:
+                from src.models.risk import predict_risk
+                rr = predict_risk(art["risk"], data, h)
+                rec.update({"vol_forecast": rr["vol_forecast"], "crash_prob": rr["crash_prob"],
+                            "crash_threshold": rr["crash_threshold"], "range_method": rr["range_method"],
+                            "return_low": rr["return_low"], "return_high": rr["return_high"],
+                            "risk_confidence": (hm.get("risk") or {}).get("confidence")})
             ch = art.get("challenger")
             if ch is not None:
                 rec["challenger_model"] = f"{ch['clf']['model']}+{ch['calibration']}"

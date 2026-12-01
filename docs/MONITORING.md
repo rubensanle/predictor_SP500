@@ -30,6 +30,13 @@ El PSI de 60 sesiones de variables muy persistentes (niveles de tipos, medias la
 supera el percentil 95 de ese mismo estadístico calculado cada ~6 meses desde 2000.
 Estado el 1-dic-2026: PSI mediano 1,98, percentil 15 % → ok; 1/50 variables fuera de rango (vix_chg_5).
 
+## Publicación tardía de entradas
+
+El 1-dic-2026 el flujo se ejecutó a las 17:30 ET y Cboe aún no había publicado el VIX del día: el control
+`input_VIX_close` marcó *warning* (relleno con el valor anterior) y las predicciones quedaron registradas con
+ese aviso. Por eso la ejecución programada pasa a la mañana siguiente. Además, `run_daily` repite la descarga
+si el índice está al día pero alguna entrada clave va retrasada.
+
 ## Datos congelados
 
 La limpieza anula rachas de ≥ 5 valores idénticos en EPU (detectado: 1-30 nov 2026) y el informe de calidad

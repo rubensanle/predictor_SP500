@@ -39,14 +39,16 @@ def _fit_predict_fold(data: pd.DataFrame, features: list[str], y: pd.Series, fol
 
 
 def run_walk_forward(data: pd.DataFrame, features: list[str], horizon: int, task: str, model_name: str,
-                     params: dict | None, folds: list[Fold], *, fold_jobs: int = 4, model_jobs: int | None = None
-                     ) -> pd.DataFrame:
+                     params: dict | None, folds: list[Fold], *, fold_jobs: int = 4, model_jobs: int | None = None,
+                     target_col: str | None = None, train_start: str | None = None) -> pd.DataFrame:
+    """`target_col` permite otros objetivos (p. ej. volatilidad futura o caídas fuertes) y `train_start`
+    una ventana de entrenamiento distinta (experimento de historia larga)."""
     cfg = get_config()["validation"]
     seed = int(get_config()["project"]["seed"])
     model_jobs = int(model_jobs or get_config()["project"].get("model_n_jobs", 4))
-    ycol = target_column(task, horizon)
+    ycol = target_col or target_column(task, horizon)
     y = data[ycol]
-    train_start = cfg["train_start"]
+    train_start = train_start or cfg["train_start"]
     if model_name == "hist_mean":
         pred = historical_mean_predictions(y, horizon, start=train_start)
         parts = []
