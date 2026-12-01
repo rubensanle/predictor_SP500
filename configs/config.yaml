@@ -1,0 +1,72 @@
+# Configuración global del sistema predictivo del S&P 500.
+# Todas las rutas son relativas a la raíz del repositorio.
+
+project:
+  name: sp500-predictor
+  version: "1.0.0"
+  market_timezone: America/New_York
+  seed: 42
+  # Hilos por modelo. FIJO para reproducibilidad: con submuestreo, XGBoost produce resultados distintos
+  # con distinto número de hilos (verificado en tests/test_validation.py).
+  model_n_jobs: 4
+
+paths:
+  data_raw: data/raw
+  data_interim: data/interim
+  data_processed: data/processed
+  data_external: data/external
+  predictions_db: data/predictions/predictions.db
+  models: models
+  reports: reports
+  figures: reports/figures
+  logs: logs
+
+target:
+  # Convención única de precios: nivel de cierre del índice S&P 500 (^GSPC, retorno de precio,
+  # sin dividendos). SPY solo se usa como fuente de volumen. Ver docs/DATA_DICTIONARY.md.
+  price_series: GSPC
+  horizons: [1, 5, 20, 60]
+  # Tratamiento de R(t,h) == 0 exactamente: se asigna a la clase "no sube" (0).
+  # P(bajada) en la interfaz = P(R <= 0) = 1 - P(subida).
+  zero_return_class: 0
+
+data:
+  start_date: "1990-01-01"
+  # Relleno hacia delante máximo (en sesiones) al alinear series auxiliares con el calendario del SPX.
+  max_ffill_sessions: 5
+  # Una barra de la sesión en curso se considera completa solo X minutos después del cierre.
+  session_close_buffer_minutes: 45
+
+validation:
+  # Walk-forward: reentrenamiento anual con ventana expansiva.
+  train_start: "1991-01-01"    # primer dato de entrenamiento (1990 sirve de calentamiento de ventanas)
+  oos_start: "2000-01-01"      # primera fecha con predicción fuera de muestra
+  tuning_end: "2009-12-31"     # ventana de ajuste de hiperparámetros (OOS 2000-2009)
+  validation_end: "2020-12-31" # ventana de selección de modelos/fuentes/calibración (OOS 2010-2020)
+  test_start: "2021-01-01"     # test final: no interviene en ninguna decisión
+  retrain_frequency: yearly
+  min_train_sessions: 1500
+  embargo_sessions: 5          # sesiones adicionales tras el purgado de h sesiones
+
+calibration:
+  methods: [none, sigmoid, isotonic]
+  min_samples: 750
+
+evaluation:
+  # Un modelo avanzado sustituye al mejor baseline solo si lo mejora en validación con p DM < este umbral.
+  selection_max_dm_pvalue: 0.10
+  bootstrap_samples: 1000
+  # bloque mínimo del bootstrap; el efectivo es max(min_block, 2*h)
+  bootstrap_min_block: 20
+  regimes:
+    vix_low: 15
+    vix_high: 25
+    trend_window: 60
+    trend_threshold: 0.05
+
+monitoring:
+  max_staleness_sessions: 1
+  psi_warning: 0.25
+  psi_critical: 0.5
+  min_live_evaluated_for_degradation: 30
+  extreme_return_sigma: 8

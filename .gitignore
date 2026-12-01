@@ -1,0 +1,33 @@
+# Entorno
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secretos
+.env
+.streamlit/secrets.toml
+
+# Datos: NO se versionan (licencias de Yahoo/Cboe no permiten redistribuirlos) y se regeneran
+data/raw/*
+data/interim/*
+data/processed/*
+data/external/*
+data/predictions/*
+!data/**/.gitkeep
+
+# Artefactos regenerables
+logs/*
+!logs/.gitkeep
+models/v*/
+reports/monitoring/
+
+# Configuración local de herramientas (rutas absolutas de esta máquina)
+.claude/
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

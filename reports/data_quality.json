@@ -1,0 +1,1920 @@
+{
+  "generated_at_utc": "2026-12-01T20:50:29Z",
+  "last_completed_session": "2026-11-30",
+  "series": {
+    "GSPC": {
+      "provider": "yahoo",
+      "series_id": "GSPC",
+      "raw_rows_last_snapshot": 10560,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 10560,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 21,
+      "extreme_moves_examples": [
+        "2020-03-24: 8.97%",
+        "2020-03-26: 6.05%",
+        "2020-04-06: 6.80%",
+        "2025-04-04: -6.16%",
+        "2025-04-09: 9.09%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 10559,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 10559,
+      "first_date": "1985-01-02",
+      "last_date": "2026-11-30"
+    },
+    "SPY": {
+      "provider": "yahoo",
+      "series_id": "SPY",
+      "raw_rows_last_snapshot": 8518,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 8518,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 13,
+      "extreme_moves_examples": [
+        "2020-03-16: -11.59%",
+        "2020-03-24: 8.67%",
+        "2020-03-26: 5.67%",
+        "2020-04-06: 6.50%",
+        "2025-04-09: 9.99%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 8517,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 8517,
+      "first_date": "1993-01-29",
+      "last_date": "2026-11-30"
+    },
+    "NDX": {
+      "provider": "yahoo",
+      "series_id": "NDX",
+      "raw_rows_last_snapshot": 9297,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 9297,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 6,
+      "extreme_moves_examples": [
+        "2020-03-09: -7.07%",
+        "2020-03-12: -9.73%",
+        "2020-03-13: 9.60%",
+        "2020-03-16: -13.00%",
+        "2025-04-09: 11.35%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 9296,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 9296,
+      "first_date": "1990-01-02",
+      "last_date": "2026-11-30"
+    },
+    "RUT": {
+      "provider": "yahoo",
+      "series_id": "RUT",
+      "raw_rows_last_snapshot": 9297,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 9297,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 10,
+      "extreme_moves_examples": [
+        "2020-03-13: 7.48%",
+        "2020-03-16: -15.40%",
+        "2020-03-18: -11.01%",
+        "2020-03-24: 8.98%",
+        "2020-04-06: 7.92%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 9296,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 9296,
+      "first_date": "1990-01-02",
+      "last_date": "2026-11-30"
+    },
+    "IRX": {
+      "provider": "yahoo",
+      "series_id": "IRX",
+      "raw_rows_last_snapshot": 9266,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 9266,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 31,
+        "non_session_dates": 0,
+        "missing_examples": [
+          "2005-10-10",
+          "2005-11-11",
+          "2006-10-09",
+          "2010-10-11",
+          "2016-11-11"
+        ],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 0,
+      "extreme_moves_examples": [],
+      "stale_runs_5plus": 27,
+      "unit_breaks_years": [],
+      "valid_rows": 9265,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 9265,
+      "first_date": "1990-01-02",
+      "last_date": "2026-11-30"
+    },
+    "FVX": {
+      "provider": "yahoo",
+      "series_id": "FVX",
+      "raw_rows_last_snapshot": 9266,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 9266,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 31,
+        "non_session_dates": 0,
+        "missing_examples": [
+          "2005-10-10",
+          "2005-11-11",
+          "2006-10-09",
+          "2010-10-11",
+          "2016-11-11"
+        ],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 0,
+      "extreme_moves_examples": [],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 9265,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 9265,
+      "first_date": "1990-01-02",
+      "last_date": "2026-11-30"
+    },
+    "TNX": {
+      "provider": "yahoo",
+      "series_id": "TNX",
+      "raw_rows_last_snapshot": 9266,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 9266,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 31,
+        "non_session_dates": 0,
+        "missing_examples": [
+          "2005-10-10",
+          "2005-11-11",
+          "2006-10-09",
+          "2010-10-11",
+          "2016-11-11"
+        ],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 0,
+      "extreme_moves_examples": [],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 9265,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 9265,
+      "first_date": "1990-01-02",
+      "last_date": "2026-11-30"
+    },
+    "TYX": {
+      "provider": "yahoo",
+      "series_id": "TYX",
+      "raw_rows_last_snapshot": 9266,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 9266,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 31,
+        "non_session_dates": 0,
+        "missing_examples": [
+          "2005-10-10",
+          "2005-11-11",
+          "2006-10-09",
+          "2010-10-11",
+          "2016-11-11"
+        ],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 0,
+      "extreme_moves_examples": [],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 9265,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 9265,
+      "first_date": "1990-01-02",
+      "last_date": "2026-11-30"
+    },
+    "DXY": {
+      "provider": "yahoo",
+      "series_id": "DXY",
+      "raw_rows_last_snapshot": 9406,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 9406,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "note": "Mercado con calendario propio (futuros/divisas); se alinea al SPX"
+      },
+      "extreme_moves_flagged": 0,
+      "extreme_moves_examples": [],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 9405,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 9405,
+      "first_date": "1990-01-01",
+      "last_date": "2026-11-30"
+    },
+    "GOLD": {
+      "provider": "yahoo",
+      "series_id": "GOLD",
+      "raw_rows_last_snapshot": 6589,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 6589,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 236,
+        "low_above_min_oc": 227,
+        "high_below_low": 1
+      },
+      "calendar_check": {
+        "note": "Mercado con calendario propio (futuros/divisas); se alinea al SPX"
+      },
+      "extreme_moves_flagged": 8,
+      "extreme_moves_examples": [
+        "2013-04-15: -9.82%",
+        "2013-06-20: -6.60%",
+        "2020-03-23: 5.44%",
+        "2020-03-24: 5.78%",
+        "2026-01-30: -11.41%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 6588,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura",
+        "441 filas con OHLC inconsistente: high/low puestos a NaN"
+      ],
+      "rows": 6588,
+      "first_date": "2000-08-30",
+      "last_date": "2026-11-30"
+    },
+    "OIL": {
+      "provider": "yahoo",
+      "series_id": "OIL",
+      "raw_rows_last_snapshot": 6597,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 6597,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 2,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 3,
+        "low_above_min_oc": 4,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "note": "Mercado con calendario propio (futuros/divisas); se alinea al SPX"
+      },
+      "extreme_moves_flagged": 13,
+      "extreme_moves_examples": [
+        "2020-04-27: -28.18%",
+        "2020-04-29: 19.92%",
+        "2020-04-30: 22.39%",
+        "2020-05-05: 18.61%",
+        "2026-04-08: -17.93%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 6595,
+      "removed": {
+        "incomplete_or_future_session": 1,
+        "missing_close": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura",
+        "2 filas con precio <= 0 puestas a NaN (no se puede usar logaritmo)",
+        "7 filas con OHLC inconsistente: high/low puestos a NaN",
+        "Eliminadas 1 filas sin precio de cierre"
+      ],
+      "rows": 6595,
+      "first_date": "2000-08-23",
+      "last_date": "2026-11-30"
+    },
+    "COPPER": {
+      "provider": "yahoo",
+      "series_id": "COPPER",
+      "raw_rows_last_snapshot": 6593,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 6593,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 170,
+        "low_above_min_oc": 134,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "note": "Mercado con calendario propio (futuros/divisas); se alinea al SPX"
+      },
+      "extreme_moves_flagged": 2,
+      "extreme_moves_examples": [
+        "2025-07-08: 12.44%",
+        "2025-07-31: -25.17%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 6592,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura",
+        "300 filas con OHLC inconsistente: high/low puestos a NaN"
+      ],
+      "rows": 6592,
+      "first_date": "2000-08-30",
+      "last_date": "2026-11-30"
+    },
+    "HYG": {
+      "provider": "yahoo",
+      "series_id": "HYG",
+      "raw_rows_last_snapshot": 4943,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 4943,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 35,
+      "extreme_moves_examples": [
+        "2020-04-08: 2.57%",
+        "2020-04-09: 6.34%",
+        "2020-06-11: -2.60%",
+        "2022-06-13: -3.40%",
+        "2025-04-09: 2.64%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 4942,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 4942,
+      "first_date": "2007-04-11",
+      "last_date": "2026-11-30"
+    },
+    "LQD": {
+      "provider": "yahoo",
+      "series_id": "LQD",
+      "raw_rows_last_snapshot": 6125,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 6125,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 15,
+      "extreme_moves_examples": [
+        "2020-03-18: -5.13%",
+        "2020-03-19: -5.07%",
+        "2020-03-23: 7.13%",
+        "2020-03-25: 4.68%",
+        "2020-04-09: 4.59%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 6124,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 6124,
+      "first_date": "2002-07-30",
+      "last_date": "2026-11-30"
+    },
+    "IEF": {
+      "provider": "yahoo",
+      "series_id": "IEF",
+      "raw_rows_last_snapshot": 6125,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 6125,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 0,
+      "extreme_moves_examples": [],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 6124,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 6124,
+      "first_date": "2002-07-30",
+      "last_date": "2026-11-30"
+    },
+    "TIP": {
+      "provider": "yahoo",
+      "series_id": "TIP",
+      "raw_rows_last_snapshot": 5783,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 5783,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 4,
+      "extreme_moves_examples": [
+        "2020-03-10: -2.91%",
+        "2020-03-11: -2.29%",
+        "2020-03-17: -2.84%",
+        "2020-03-20: 4.36%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 5782,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 5782,
+      "first_date": "2003-12-05",
+      "last_date": "2026-11-30"
+    },
+    "RSP": {
+      "provider": "yahoo",
+      "series_id": "RSP",
+      "raw_rows_last_snapshot": 5935,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 5935,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 12,
+      "extreme_moves_examples": [
+        "2020-03-18: -6.74%",
+        "2020-03-24: 10.14%",
+        "2020-04-06: 7.29%",
+        "2025-04-04: -5.78%",
+        "2025-04-09: 7.69%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 5934,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 5934,
+      "first_date": "2003-05-01",
+      "last_date": "2026-11-30"
+    },
+    "XLK": {
+      "provider": "yahoo",
+      "series_id": "XLK",
+      "raw_rows_last_snapshot": 7028,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 7028,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 6,
+      "extreme_moves_examples": [
+        "2020-03-12: -10.27%",
+        "2020-03-13: 11.09%",
+        "2020-03-16: -14.87%",
+        "2020-03-24: 9.75%",
+        "2025-04-09: 12.60%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 7027,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 7027,
+      "first_date": "1998-12-22",
+      "last_date": "2026-11-30"
+    },
+    "XLF": {
+      "provider": "yahoo",
+      "series_id": "XLF",
+      "raw_rows_last_snapshot": 7028,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 7028,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 9,
+      "extreme_moves_examples": [
+        "2020-03-16: -14.74%",
+        "2020-03-18: -8.87%",
+        "2020-03-24: 11.69%",
+        "2025-04-04: -7.60%",
+        "2025-04-09: 7.27%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 7027,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 7027,
+      "first_date": "1998-12-22",
+      "last_date": "2026-11-30"
+    },
+    "XLE": {
+      "provider": "yahoo",
+      "series_id": "XLE",
+      "raw_rows_last_snapshot": 7028,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 7028,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 8,
+      "extreme_moves_examples": [
+        "2020-03-16: -14.63%",
+        "2020-03-18: -15.50%",
+        "2020-03-24: 14.87%",
+        "2025-04-03: -8.18%",
+        "2025-04-04: -9.65%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 7027,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 7027,
+      "first_date": "1998-12-22",
+      "last_date": "2026-11-30"
+    },
+    "XLV": {
+      "provider": "yahoo",
+      "series_id": "XLV",
+      "raw_rows_last_snapshot": 7028,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 7028,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 12,
+      "extreme_moves_examples": [
+        "2020-03-16: -10.38%",
+        "2020-03-17: 6.09%",
+        "2020-03-24: 7.42%",
+        "2020-03-26: 6.43%",
+        "2025-04-04: -5.64%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 7027,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 7027,
+      "first_date": "1998-12-22",
+      "last_date": "2026-11-30"
+    },
+    "XLY": {
+      "provider": "yahoo",
+      "series_id": "XLY",
+      "raw_rows_last_snapshot": 7028,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 7028,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 6,
+      "extreme_moves_examples": [
+        "2020-03-12: -10.65%",
+        "2020-03-16: -13.55%",
+        "2020-03-24: 8.97%",
+        "2020-04-06: 7.99%",
+        "2025-04-09: 10.34%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 7027,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 7027,
+      "first_date": "1998-12-22",
+      "last_date": "2026-11-30"
+    },
+    "XLP": {
+      "provider": "yahoo",
+      "series_id": "XLP",
+      "raw_rows_last_snapshot": 7028,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 7028,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 11,
+      "extreme_moves_examples": [
+        "2020-03-16: -7.02%",
+        "2020-03-17: 8.10%",
+        "2020-03-20: -6.70%",
+        "2020-03-26: 5.33%",
+        "2022-05-18: -6.65%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 7027,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 7027,
+      "first_date": "1998-12-22",
+      "last_date": "2026-11-30"
+    },
+    "XLI": {
+      "provider": "yahoo",
+      "series_id": "XLI",
+      "raw_rows_last_snapshot": 7028,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 7028,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 10,
+      "extreme_moves_examples": [
+        "2020-03-13: 7.52%",
+        "2020-03-16: -12.04%",
+        "2020-03-18: -7.65%",
+        "2020-03-24: 11.91%",
+        "2025-04-09: 8.51%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 7027,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 7027,
+      "first_date": "1998-12-22",
+      "last_date": "2026-11-30"
+    },
+    "XLB": {
+      "provider": "yahoo",
+      "series_id": "XLB",
+      "raw_rows_last_snapshot": 7028,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 7028,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 5,
+      "extreme_moves_examples": [
+        "2020-03-09: -9.83%",
+        "2020-03-12: -10.12%",
+        "2020-03-16: -11.66%",
+        "2020-03-24: 11.12%",
+        "2025-04-09: 8.38%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 7027,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 7027,
+      "first_date": "1998-12-22",
+      "last_date": "2026-11-30"
+    },
+    "XLU": {
+      "provider": "yahoo",
+      "series_id": "XLU",
+      "raw_rows_last_snapshot": 7028,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 7028,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "adj_close": 0.0,
+        "volume": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 17,
+      "extreme_moves_examples": [
+        "2020-03-23: -6.23%",
+        "2020-03-24: 10.21%",
+        "2020-03-26: 8.18%",
+        "2020-04-01: -6.20%",
+        "2020-04-06: 7.44%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 7027,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-11-30): sesión en curso o fecha futura"
+      ],
+      "rows": 7027,
+      "first_date": "1998-12-22",
+      "last_date": "2026-11-30"
+    },
+    "VIX": {
+      "provider": "cboe",
+      "series_id": "VIX",
+      "raw_rows_last_snapshot": 9327,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 9327,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 20,
+        "low_above_min_oc": 27,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 4,
+        "non_session_dates": 35,
+        "missing_examples": [
+          "1991-03-01",
+          "1997-01-31",
+          "1997-11-26",
+          "1999-12-31"
+        ],
+        "non_session_examples": [
+          "2026-05-25",
+          "2026-06-19",
+          "2026-07-03",
+          "2026-09-07",
+          "2026-11-26"
+        ]
+      },
+      "extreme_moves_flagged": 8,
+      "extreme_moves_examples": [
+        "2018-02-05: 76.82%",
+        "2024-08-05: 50.02%",
+        "2024-12-18: 55.41%",
+        "2025-04-09: -44.24%",
+        "2026-11-05: 52.86%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 9327,
+      "removed": {},
+      "transformations": [
+        "47 filas con OHLC inconsistente: high/low puestos a NaN"
+      ],
+      "rows": 9327,
+      "first_date": "1990-01-02",
+      "last_date": "2026-11-30"
+    },
+    "SKEW": {
+      "provider": "cboe",
+      "series_id": "SKEW",
+      "raw_rows_last_snapshot": 9280,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 9280,
+      "missing_pct_interim": {
+        "close": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {},
+      "calendar_check": {
+        "missing_sessions": 16,
+        "non_session_dates": 0,
+        "missing_examples": [
+          "2011-02-09",
+          "2017-09-14",
+          "2018-12-03",
+          "2019-07-05",
+          "2024-11-29"
+        ],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 10,
+      "extreme_moves_examples": [
+        "1998-01-12: -7.42%",
+        "1998-10-19: -19.37%",
+        "2004-01-07: -8.50%",
+        "2020-03-13: 13.38%",
+        "2020-03-16: -14.36%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 9280,
+      "removed": {},
+      "transformations": [],
+      "rows": 9280,
+      "first_date": "1990-01-02",
+      "last_date": "2026-11-30"
+    },
+    "VIX9D": {
+      "provider": "cboe",
+      "series_id": "VIX9D",
+      "raw_rows_last_snapshot": 4000,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 4000,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 3,
+      "extreme_moves_examples": [
+        "2017-05-17: 81.14%",
+        "2018-02-05: 114.62%",
+        "2024-12-18: 97.28%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 4000,
+      "removed": {},
+      "transformations": [],
+      "rows": 4000,
+      "first_date": "2011-01-04",
+      "last_date": "2026-11-30"
+    },
+    "VIX3M": {
+      "provider": "cboe",
+      "series_id": "VIX3M",
+      "raw_rows_last_snapshot": 4326,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 4326,
+      "missing_pct_interim": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {
+        "high_below_max_oc": 0,
+        "low_above_min_oc": 0,
+        "high_below_low": 0
+      },
+      "calendar_check": {
+        "missing_sessions": 0,
+        "non_session_dates": 0,
+        "missing_examples": [],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 9,
+      "extreme_moves_examples": [
+        "2024-08-05: 36.76%",
+        "2024-12-18: 29.04%",
+        "2025-04-04: 29.32%",
+        "2025-04-09: -32.72%",
+        "2026-11-05: 30.68%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 4326,
+      "removed": {},
+      "transformations": [],
+      "rows": 4326,
+      "first_date": "2009-09-18",
+      "last_date": "2026-11-30"
+    },
+    "VVIX": {
+      "provider": "cboe",
+      "series_id": "VVIX",
+      "raw_rows_last_snapshot": 5157,
+      "raw_duplicated_dates": 0,
+      "interim_rows": 5157,
+      "missing_pct_interim": {
+        "close": 0.0
+      },
+      "invalid_dates": {
+        "future_dates": 0,
+        "weekend_dates": 0,
+        "unsorted": 0,
+        "duplicated_index": 0
+      },
+      "non_positive_rows": 0,
+      "ohlc_inconsistencies": {},
+      "calendar_check": {
+        "missing_sessions": 61,
+        "non_session_dates": 0,
+        "missing_examples": [
+          "2006-08-15",
+          "2006-08-17",
+          "2006-08-18",
+          "2010-11-11",
+          "2013-05-13"
+        ],
+        "non_session_examples": []
+      },
+      "extreme_moves_flagged": 9,
+      "extreme_moves_examples": [
+        "2018-02-05: 34.57%",
+        "2021-01-27: 31.30%",
+        "2021-11-26: 30.41%",
+        "2024-09-03: 32.55%",
+        "2026-11-05: 40.08%"
+      ],
+      "stale_runs_5plus": 0,
+      "unit_breaks_years": [],
+      "valid_rows": 5157,
+      "removed": {},
+      "transformations": [],
+      "rows": 5157,
+      "first_date": "2006-03-06",
+      "last_date": "2026-11-30"
+    }
+  },
+  "alignment": {
+    "SPY_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "SPY_adj_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "SPY_volume": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "NDX_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "RUT_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "IRX_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 31,
+      "missing_after_start": 0
+    },
+    "FVX_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 31,
+      "missing_after_start": 0
+    },
+    "TNX_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 31,
+      "missing_after_start": 0
+    },
+    "TYX_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 31,
+      "missing_after_start": 0
+    },
+    "DXY_close": {
+      "dates_outside_spx_calendar": 111,
+      "ffilled": 2,
+      "missing_after_start": 0
+    },
+    "GOLD_close": {
+      "dates_outside_spx_calendar": 6,
+      "ffilled": 19,
+      "missing_after_start": 0
+    },
+    "OIL_close": {
+      "dates_outside_spx_calendar": 5,
+      "ffilled": 16,
+      "missing_after_start": 0
+    },
+    "COPPER_close": {
+      "dates_outside_spx_calendar": 9,
+      "ffilled": 18,
+      "missing_after_start": 0
+    },
+    "HYG_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "HYG_adj_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "LQD_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "LQD_adj_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "IEF_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "IEF_adj_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "TIP_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "TIP_adj_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "RSP_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "RSP_adj_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLK_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLK_adj_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLF_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLF_adj_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLE_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLE_adj_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLV_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLV_adj_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLY_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLY_adj_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLP_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLP_adj_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLI_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLI_adj_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLB_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLB_adj_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLU_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "XLU_adj_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "VIX_close": {
+      "dates_outside_spx_calendar": 35,
+      "ffilled": 4,
+      "missing_after_start": 0
+    },
+    "SKEW_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 13,
+      "missing_after_start": 3
+    },
+    "VIX9D_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "VIX3M_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 0,
+      "missing_after_start": 0
+    },
+    "VVIX_close": {
+      "dates_outside_spx_calendar": 0,
+      "ffilled": 37,
+      "missing_after_start": 24
+    }
+  },
+  "cross_checks": {
+    "SPY_adj_vs_GSPC": {
+      "compared_days": 8516,
+      "days_above_tol": 36,
+      "tolerance": 0.01,
+      "corr": 0.98501,
+      "examples": [
+        "2008-11-05",
+        "2008-11-17",
+        "2009-07-16",
+        "2009-07-17",
+        "2020-03-16"
+      ]
+    }
+  },
+  "yield_units_check": {
+    "FVX": {
+      "min": 0.195,
+      "max": 9.1,
+      "out_of_range_rows": 0
+    },
+    "IRX": {
+      "min": -0.105,
+      "max": 7.99,
+      "out_of_range_rows": 0
+    },
+    "TYX": {
+      "min": 0.937,
+      "max": 9.18,
+      "out_of_range_rows": 0
+    },
+    "TNX": {
+      "min": 0.499,
+      "max": 9.09,
+      "out_of_range_rows": 0
+    }
+  },
+  "macro": {
+    "CPIAUCSL": {
+      "status": "missing (sin FRED_API_KEY o descarga fallida)"
+    },
+    "UNRATE": {
+      "status": "missing (sin FRED_API_KEY o descarga fallida)"
+    },
+    "PAYEMS": {
+      "status": "missing (sin FRED_API_KEY o descarga fallida)"
+    },
+    "INDPRO": {
+      "status": "missing (sin FRED_API_KEY o descarga fallida)"
+    },
+    "ICSA": {
+      "status": "missing (sin FRED_API_KEY o descarga fallida)"
+    },
+    "NFCI": {
+      "status": "missing (sin FRED_API_KEY o descarga fallida)"
+    },
+    "BAA10Y": {
+      "status": "missing (sin FRED_API_KEY o descarga fallida)"
+    },
+    "T10YIE": {
+      "status": "missing (sin FRED_API_KEY o descarga fallida)"
+    }
+  },
+  "epu": {
+    "status": "ok",
+    "rows": 15309,
+    "last_date": "2026-11-30",
+    "last_valid_date": "2026-10-31",
+    "frozen_values_set_to_nan": 30,
+    "frozen_ranges": "2026-11-01..2026-11-30",
+    "lag_sessions": 1
+  },
+  "fomc": {
+    "status": "ok",
+    "meetings": 272,
+    "first": "1994-02-04",
+    "last": "2027-11-17",
+    "years_with_atypical_count": {}
+  },
+  "data_version": "0373ef0a6fcb",
+  "panel": {
+    "rows": 10559,
+    "columns": 51,
+    "first_date": "1985-01-02",
+    "last_date": "2026-11-30"
+  }
+}

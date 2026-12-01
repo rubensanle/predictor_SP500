@@ -1,0 +1,85 @@
+# Catálogo de fuentes de datos seleccionadas (ver docs/DATA_SOURCE_SELECTION.md).
+# tier: mvp | recommended | experimental
+# Cada serie tiene un identificador interno (clave) estable que usan el resto de módulos.
+
+yahoo:
+  # Yahoo Finance vía yfinance. Uso personal/investigación; NO redistribuir los datos brutos.
+  max_retries: 4
+  backoff_seconds: 5
+  pause_between_requests: 1.0
+  incremental_overlap_days: 15
+  series:
+    GSPC:   {symbol: "^GSPC",    family: target,     tier: mvp,         description: "S&P 500 index level (price return)"}
+    SPY:    {symbol: "SPY",      family: volume,     tier: mvp,         description: "SPDR S&P 500 ETF (volumen)"}
+    NDX:    {symbol: "^NDX",     family: indices,    tier: mvp,         description: "Nasdaq 100 index"}
+    RUT:    {symbol: "^RUT",     family: indices,    tier: mvp,         description: "Russell 2000 index"}
+    IRX:    {symbol: "^IRX",     family: rates,      tier: mvp,         description: "13-week T-bill yield (%)"}
+    FVX:    {symbol: "^FVX",     family: rates,      tier: mvp,         description: "5-year Treasury yield (%)"}
+    TNX:    {symbol: "^TNX",     family: rates,      tier: mvp,         description: "10-year Treasury yield (%)"}
+    TYX:    {symbol: "^TYX",     family: rates,      tier: mvp,         description: "30-year Treasury yield (%)"}
+    DXY:    {symbol: "DX-Y.NYB", family: fx,         tier: mvp,         description: "US Dollar Index"}
+    GOLD:   {symbol: "GC=F",     family: commodities, tier: recommended, description: "Gold front-month future"}
+    OIL:    {symbol: "CL=F",     family: commodities, tier: recommended, description: "WTI crude front-month future"}
+    COPPER: {symbol: "HG=F",     family: commodities, tier: recommended, description: "Copper front-month future"}
+    HYG:    {symbol: "HYG",      family: credit,     tier: recommended, description: "iShares High Yield Corp Bond ETF"}
+    LQD:    {symbol: "LQD",      family: credit,     tier: recommended, description: "iShares Investment Grade Corp Bond ETF"}
+    IEF:    {symbol: "IEF",      family: credit,     tier: recommended, description: "iShares 7-10y Treasury ETF"}
+    TIP:    {symbol: "TIP",      family: credit,     tier: recommended, description: "iShares TIPS ETF (inflación implícita)"}
+    RSP:    {symbol: "RSP",      family: breadth,    tier: recommended, description: "Invesco S&P 500 Equal Weight ETF"}
+    XLK:    {symbol: "XLK",      family: sectors,    tier: recommended, description: "Technology Select Sector SPDR"}
+    XLF:    {symbol: "XLF",      family: sectors,    tier: recommended, description: "Financial Select Sector SPDR"}
+    XLE:    {symbol: "XLE",      family: sectors,    tier: recommended, description: "Energy Select Sector SPDR"}
+    XLV:    {symbol: "XLV",      family: sectors,    tier: recommended, description: "Health Care Select Sector SPDR"}
+    XLY:    {symbol: "XLY",      family: sectors,    tier: recommended, description: "Consumer Discretionary Select Sector SPDR"}
+    XLP:    {symbol: "XLP",      family: sectors,    tier: recommended, description: "Consumer Staples Select Sector SPDR"}
+    XLI:    {symbol: "XLI",      family: sectors,    tier: recommended, description: "Industrial Select Sector SPDR"}
+    XLB:    {symbol: "XLB",      family: sectors,    tier: recommended, description: "Materials Select Sector SPDR"}
+    XLU:    {symbol: "XLU",      family: sectors,    tier: recommended, description: "Utilities Select Sector SPDR"}
+
+cboe:
+  # Ficheros CSV de histórico diario publicados por Cboe (cdn.cboe.com). Uso interno; no redistribuir.
+  base_url: "https://cdn.cboe.com/api/global/us_indices/daily_prices/{name}_History.csv"
+  max_retries: 4
+  backoff_seconds: 5
+  series:
+    VIX:   {name: VIX,   family: implied_vol, tier: mvp,         description: "Cboe Volatility Index (30d)"}
+    SKEW:  {name: SKEW,  family: implied_vol, tier: recommended, description: "Cboe SKEW Index"}
+    VIX9D: {name: VIX9D, family: implied_vol, tier: recommended, description: "Cboe 9-day volatility index"}
+    VIX3M: {name: VIX3M, family: implied_vol, tier: recommended, description: "Cboe 3-month volatility index"}
+    VVIX:  {name: VVIX,  family: implied_vol, tier: recommended, description: "Cboe VIX of VIX"}
+
+fred:
+  # FRED/ALFRED API (requiere FRED_API_KEY gratuita). Las series 'alfred' se descargan como
+  # "initial release only" (output_type=4): cada observación lleva su fecha real de publicación.
+  api_url: "https://api.stlouisfed.org/fred/series/observations"
+  api_key_env: FRED_API_KEY
+  max_requests_per_minute: 100
+  max_retries: 4
+  backoff_seconds: 5
+  series:
+    CPIAUCSL: {mode: alfred, family: macro, tier: recommended, frequency: monthly, description: "CPI all items, SA (primera publicación)"}
+    UNRATE:   {mode: alfred, family: macro, tier: recommended, frequency: monthly, description: "Tasa de desempleo (primera publicación)"}
+    PAYEMS:   {mode: alfred, family: macro, tier: recommended, frequency: monthly, description: "Nóminas no agrícolas (primera publicación)"}
+    INDPRO:   {mode: alfred, family: macro, tier: recommended, frequency: monthly, description: "Producción industrial (primera publicación)"}
+    ICSA:     {mode: alfred, family: macro, tier: recommended, frequency: weekly,  description: "Peticiones iniciales de desempleo (primera publicación)"}
+    NFCI:     {mode: alfred, family: macro, tier: recommended, frequency: weekly,  description: "Chicago Fed National Financial Conditions Index (primera publicación)"}
+    BAA10Y:   {mode: latest, family: credit_fred, tier: recommended, frequency: daily, description: "Moody's Baa - 10y Treasury spread (no se revisa)"}
+    T10YIE:   {mode: latest, family: credit_fred, tier: recommended, frequency: daily, description: "Breakeven de inflación a 10 años (no se revisa)"}
+
+epu:
+  # Economic Policy Uncertainty (Baker, Bloom & Davis), índice diario basado en prensa.
+  url: "https://www.policyuncertainty.com/media/All_Daily_Policy_Data.csv"
+  family: uncertainty
+  tier: experimental
+  max_retries: 3
+  backoff_seconds: 5
+
+fomc:
+  # Calendario de reuniones programadas del FOMC (federalreserve.gov). Fechas conocidas de antemano.
+  current_url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  historical_url: "https://www.federalreserve.gov/monetarypolicy/fomchistorical{year}.htm"
+  first_year: 1994
+  family: events
+  tier: experimental
+  max_retries: 3
+  backoff_seconds: 3

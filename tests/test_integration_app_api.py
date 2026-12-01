@@ -1,0 +1,78 @@
+"""Tests de integración de la aplicación web y de la API.
+
+Usan los artefactos reales del repositorio (registro, métricas, modelo). Si no existen (repositorio
+recién clonado sin ejecutar el pipeline) se omiten con un mensaje explícito.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _has_artifacts() -> bool:
+    """Requiere métricas, un modelo de producción con sus ficheros y el dataset (no versionados en Git)."""
+    import json
+
+    prod = ROOT / "models" / "production.json"
+    if not (ROOT / "reports" / "metrics_summary.json").exists() or not prod.exists():
+        return False
+    version = json.loads(prod.read_text(encoding="utf-8")).get("version", "")
+    return ((ROOT / "models" / version / "metadata.json").exists()
+            and (ROOT / "data" / "processed" / "dataset.parquet").exists())
+
+
+HAS_ARTIFACTS = _has_artifacts()
+pytestmark = pytest.mark.skipif(not HAS_ARTIFACTS, reason="Ejecute el pipeline completo para generar artefactos")
+
+
+def test_api_endpoints():
+    from fastapi.testclient import TestClient
+
+    from src.api.main import app
+
+    client = TestClient(app)
+    r = client.get("/health")
+    assert r.status_code == 200 and r.json()["status"] in ("ok", "warning", "critical")
+    r = client.get("/metrics")
+    assert r.status_code == 200 and set(r.json()["selection"]) == {"1", "5", "20", "60"}
+    r = client.get("/model")
+    assert r.status_code == 200 and r.json()["version"].startswith("v")
+    r = client.get("/predictions/history", params={"horizon": 7})
+    assert r.status_code == 400
+    r = client.get("/predictions/latest")
+    if r.status_code == 200:
+        preds = r.json()["predictions"]
+        for v in preds.values():
+            p = v["latest_valid"]
+            if p:
+                assert abs(p["prob_up"] + p["prob_down"] - 1) < 1e-9  # suman 100 %
+
+
+def test_streamlit_app_renders_without_errors():
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=120)
+    at.run()
+    assert not at.exception, at.exception
+    texts = " ".join(m.value for m in at.markdown)
+    assert "informativa y experimental" in texts
+    assert len(at.tabs) == 4
+    # Cambiar de horizonte no debe romper la app
+    for h in (1, 20, 60):
+        at.segmented_control(key="h_sel").set_value(h).run()
+        assert not at.exception
+
+
+def test_prediction_contract():
+    from src.inference.service import latest_valid_by_horizon
+
+    data = latest_valid_by_horizon()
+    for h, item in data.items():
+        p = item["latest_valid"]
+        if p is None:
+            continue
+        assert 0 < p["prob_up"] < 1
+        assert p["reference_price"] > 0 and p["model_version"] and p["as_of_date"] < p["target_date"]

@@ -1,0 +1,5530 @@
+{
+  "generated_at_utc": "2026-12-01T19:58:49Z",
+  "window": [
+    "2000-01-01",
+    "2009-12-31"
+  ],
+  "feature_set": "extended",
+  "n_features": 68,
+  "metric": {
+    "clf": "log_loss (probabilidad sin calibrar)",
+    "reg": "MSE"
+  },
+  "elapsed_s": 445.4,
+  "best": {
+    "clf|logistic|1": {
+      "params": {
+        "C": 0.0001
+      },
+      "tuning_loss": 0.693875028858041
+    },
+    "clf|xgboost|1": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "tuning_loss": 0.6932244738933898
+    },
+    "clf|lightgbm|1": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "tuning_loss": 0.692939617671478
+    },
+    "reg|linear|1": {
+      "params": {
+        "alpha": 100000.0
+      },
+      "tuning_loss": 0.00019638897371693036
+    },
+    "reg|xgboost|1": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "tuning_loss": 0.00019623805412542737
+    },
+    "reg|lightgbm|1": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "tuning_loss": 0.00019598057183367826
+    },
+    "clf|logistic|5": {
+      "params": {
+        "C": 0.0001
+      },
+      "tuning_loss": 0.7011562893693278
+    },
+    "clf|xgboost|5": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "tuning_loss": 0.7023552889383817
+    },
+    "clf|lightgbm|5": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "tuning_loss": 0.7026759956593822
+    },
+    "reg|linear|5": {
+      "params": {
+        "alpha": 100000.0
+      },
+      "tuning_loss": 0.0007796590469099625
+    },
+    "reg|xgboost|5": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "tuning_loss": 0.0007945974923231941
+    },
+    "reg|lightgbm|5": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "tuning_loss": 0.0007874276894398795
+    },
+    "clf|logistic|20": {
+      "params": {
+        "C": 0.0001
+      },
+      "tuning_loss": 0.7179417668007999
+    },
+    "clf|xgboost|20": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "tuning_loss": 0.7228541352799307
+    },
+    "clf|lightgbm|20": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "tuning_loss": 0.7259072718478186
+    },
+    "reg|linear|20": {
+      "params": {
+        "alpha": 100000.0
+      },
+      "tuning_loss": 0.0028759233829513168
+    },
+    "reg|xgboost|20": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "tuning_loss": 0.002995356788322822
+    },
+    "reg|lightgbm|20": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "tuning_loss": 0.002954526582319774
+    },
+    "clf|logistic|60": {
+      "params": {
+        "C": 0.0001
+      },
+      "tuning_loss": 0.8075483221666947
+    },
+    "clf|xgboost|60": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "tuning_loss": 0.8170879415815281
+    },
+    "clf|lightgbm|60": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "tuning_loss": 0.8414292456759744
+    },
+    "reg|linear|60": {
+      "params": {
+        "alpha": 100000.0
+      },
+      "tuning_loss": 0.008971708614390199
+    },
+    "reg|xgboost|60": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "tuning_loss": 0.010830960351995154
+    },
+    "reg|lightgbm|60": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "tuning_loss": 0.009402576388920562
+    }
+  },
+  "all": [
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "logistic",
+      "params": {
+        "C": 0.0001
+      },
+      "loss": 0.693875028858041,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "logistic",
+      "params": {
+        "C": 0.001
+      },
+      "loss": 0.7305933326893449,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "logistic",
+      "params": {
+        "C": 0.01
+      },
+      "loss": 0.8587443338645844,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "logistic",
+      "params": {
+        "C": 0.1
+      },
+      "loss": 0.9320586804188637,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.6932244738933898,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.6939969623592994,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.6944909031620871,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.6955210684102363,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.6990584438820974,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.6995169403813813,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.6946899751463246,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.6943916925060194,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.698824164583119,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.6962798521893185,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.7086125615318641,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.7027275818505955,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.695405760864145,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.6939763446094163,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.7015020698578702,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.696298534913134,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.7180045719241704,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.7057613560102969,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.692939617671478,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.6940649703328294,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.6942482499182384,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.6958567834783862,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.6985733650995036,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.7000835177204763,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.693823132743469,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.6939322185952659,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.6980115216810465,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.6975078470683589,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.7083541798481672,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.705886539260732,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.6954714362553921,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.6940370891663089,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.7037423307775333,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.6975024648783069,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.7224687683345891,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.7061114753748887,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 10.0
+      },
+      "loss": 0.0003822241974011627,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 100.0
+      },
+      "loss": 0.00035525694843797613,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 1000.0
+      },
+      "loss": 0.0002672045653884656,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 10000.0
+      },
+      "loss": 0.00020231469207525888,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 100000.0
+      },
+      "loss": 0.00019638897371693036,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.00019730525845235858,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.00019623805412542737,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.00019963648618431134,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.00019692013927902625,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.0002045271259260075,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.000198239731804357,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.00019790735023087822,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.0001966524697789838,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.00020244580612553695,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.00019794938214838417,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.00021143415150939862,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.00020184607706276415,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.0001977784181162401,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.00019722130771861602,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.00020505141495420797,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.00019929067461137048,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.00021844673202866166,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.0002039411933450064,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.00019598057183367826,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.00019644254555446197,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.00019651731103653174,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.00019698282988241835,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.000198132971073075,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.0001985757149273979,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.00019651138336816598,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.00019643797689715016,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.00019846674090333335,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.00019820505519162893,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.00020216487218635576,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.00020095902883071346,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.00019714821633994467,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.00019654328725181663,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.00020025561577836196,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.0001982883625515099,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.000207327065838884,
+      "n": 2515
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.00020129666382313668,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "logistic",
+      "params": {
+        "C": 0.0001
+      },
+      "loss": 0.7011562893693278,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "logistic",
+      "params": {
+        "C": 0.001
+      },
+      "loss": 0.7305855665815651,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "logistic",
+      "params": {
+        "C": 0.01
+      },
+      "loss": 0.8561301351105696,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "logistic",
+      "params": {
+        "C": 0.1
+      },
+      "loss": 0.9869724292945736,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.7027003600761023,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.7023552889383817,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.7176323411047133,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.7117823833892526,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.7422213294546905,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.7324685333474994,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.7108494697535683,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.7062227296808434,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.7372254477202076,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.7245205850254356,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.7856569279166787,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.7562834561597958,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.7189091560751211,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.7075457026699827,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.751887234660408,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.7266421373309452,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.8136446009536996,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.7628701918907119,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.7026759956593822,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.7031945399601777,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.7164370553417687,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.7104178220814596,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.7403675854686304,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.7306399671800609,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.7129669734939227,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.7075393322466678,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.7414053267720474,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.7236081761730532,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.7948110269812865,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.7607016971884871,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.7240088704362354,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.7084715838285133,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.7648353685101222,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.7249539448208676,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.8459223630252974,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.7674198184402705,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 10.0
+      },
+      "loss": 0.0015397760372217715,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 100.0
+      },
+      "loss": 0.0013483019971883361,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 1000.0
+      },
+      "loss": 0.0010151876572649693,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 10000.0
+      },
+      "loss": 0.0008159656810704853,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 100000.0
+      },
+      "loss": 0.0007796590469099625,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.0008267819376225234,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.0007945974923231941,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.0008954285547008744,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.0008163051534608974,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.0010120319316537071,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.0008495570742556324,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.0008538027428059825,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.0008110893487040147,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.0009690019152705045,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.0008611542744020419,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.0011056830387156874,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.0009410536528716397,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.0008701210758618738,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.0008227948621952251,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.0010090574418906756,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.0008894465108459671,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.0011035601594407962,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.0009839997505056428,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.0007930334450884715,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.0007874276894398795,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.000815271826352392,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.0008038228423281401,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.0008497398516134105,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.0008363354800840242,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.0008149263189335723,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.000795667416121465,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.0008702546804464569,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.0008323125802014183,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.0009486343721109998,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.0008867673558870881,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.0008296043291395316,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.0007956672880679907,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.0009069395002519244,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.0008363032052533025,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.00100648804808046,
+      "n": 2515
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.0008902559900574698,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "logistic",
+      "params": {
+        "C": 0.0001
+      },
+      "loss": 0.7179417668007999,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "logistic",
+      "params": {
+        "C": 0.001
+      },
+      "loss": 0.8411438191448893,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "logistic",
+      "params": {
+        "C": 0.01
+      },
+      "loss": 1.1622635496645053,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "logistic",
+      "params": {
+        "C": 0.1
+      },
+      "loss": 1.4730295055251974,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.7343775507321387,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.7228541352799307,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.7875051226878077,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.7595096990673448,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.8805500228575911,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.8272764546935449,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.7615262964564328,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.7389481836378221,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.8559716086231987,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.7952294414907283,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 1.0379328939552004,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.9023967280788112,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.7781074020730487,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.7368864340763531,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.8963626634205532,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.8015616280597142,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 1.1053489219588355,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.9124964905913013,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.733133337022746,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.7259072718478186,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.7877766541242849,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.7672294562234301,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.8832605916169273,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.8480472085149576,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.7541098684702647,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.7440719517587391,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.8516639261820127,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.8195807704082453,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 1.0404241121435063,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.9491492788913494,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.7861814848134867,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.7474362004085247,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.9229058676616593,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.8300917723233294,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 1.1762322888501024,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.9729771432845807,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 10.0
+      },
+      "loss": 0.008650385246437764,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 100.0
+      },
+      "loss": 0.007581675376378518,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 1000.0
+      },
+      "loss": 0.005050390572640285,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 10000.0
+      },
+      "loss": 0.003297304352093424,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 100000.0
+      },
+      "loss": 0.0028759233829513168,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.0033303044272735803,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.002995356788322822,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.003879711764234532,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.003199365571144957,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.004679655765774045,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.003612248605271066,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.003609146197377182,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.003224994194859739,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.004330324673833457,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.0036695788881184435,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.005121147940539056,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.004427647893720235,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.003715778090075187,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.003325662536206524,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.004451073831026516,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.00392606602512224,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.005118694101860405,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.0046468456180407776,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.002995765239622818,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.002954526582319774,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.0032310830265472076,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.0031907752373488045,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.0036411269039158993,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.0036276152434921802,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.0032562026147617226,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.0030366317512474394,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.003728931794070893,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.003426281770064166,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.004392492384055755,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.004036566546027891,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.00345506444649409,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.003067649402101395,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.004127454782160619,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.0034902410281659572,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.0047697075168512465,
+      "n": 2515
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.004116344818079257,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "logistic",
+      "params": {
+        "C": 0.0001
+      },
+      "loss": 0.8075483221666947,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "logistic",
+      "params": {
+        "C": 0.001
+      },
+      "loss": 1.066501413561379,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "logistic",
+      "params": {
+        "C": 0.01
+      },
+      "loss": 1.7329418332006423,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "logistic",
+      "params": {
+        "C": 0.1
+      },
+      "loss": 2.333889223281078,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.849847892036278,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.8170879415815281,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.9823483212205645,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.8936022337297711,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 1.178706636489787,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.9867211316269676,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.888970146041204,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.8425534138757151,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 1.0946736129464294,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.9285780022966222,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 1.36742819681666,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 1.0441677157933065,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.9018872328447028,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.8392015065948659,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 1.1265854867485707,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.9225818877652345,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 1.3846595343436239,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 1.0436988206297582,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.8471159972270152,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.8414292456759744,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.9795589467527389,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.9383379634294479,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 1.1941138490840506,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 1.0663841293156522,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.8951908280596699,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.8704663883981323,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 1.0979550294170994,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.9843764970665947,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 1.3859641730105141,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 1.1563086446444257,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.8960569003448587,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.8759811653055587,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 1.157609613255767,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 1.0089558104024494,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 1.5003929559653455,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 1.1733179760175165,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 10.0
+      },
+      "loss": 0.02407357479930958,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 100.0
+      },
+      "loss": 0.021878778203421614,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 1000.0
+      },
+      "loss": 0.01616033496619385,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 10000.0
+      },
+      "loss": 0.010952543377022865,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "linear",
+      "params": {
+        "alpha": 100000.0
+      },
+      "loss": 0.008971708614390199,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.01135646657476296,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.010830960351995154,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.013263015851711187,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.012186563262433989,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.015703870031703596,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 1,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.014067622948203979,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.013679797067400258,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.011340148292303088,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.0157756840567357,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.0133850472605421,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.017918027714526504,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.01576982600235206,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 50,
+        "min_child_weight": 20
+      },
+      "loss": 0.0158323371649133,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 50,
+        "min_child_weight": 100
+      },
+      "loss": 0.012926729368351892,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 150,
+        "min_child_weight": 20
+      },
+      "loss": 0.017830019530108022,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 150,
+        "min_child_weight": 100
+      },
+      "loss": 0.015184841161049789,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 400,
+        "min_child_weight": 20
+      },
+      "loss": 0.019412206912212845,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 400,
+        "min_child_weight": 100
+      },
+      "loss": 0.01719510870098911,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.010854386249830164,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.009402576388920562,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.011993886666444669,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.010675962306693026,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.013868488259058351,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 2,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.01287284917034491,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.011578904004548494,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.010122565405606201,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.013587813537893281,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.011535871331043036,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.0158016055157744,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 4,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.013532482759669402,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 50,
+        "min_child_samples": 100
+      },
+      "loss": 0.01288580224812655,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 50,
+        "min_child_samples": 400
+      },
+      "loss": 0.010155494459451497,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 150,
+        "min_child_samples": 100
+      },
+      "loss": 0.015534766756251884,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 150,
+        "min_child_samples": 400
+      },
+      "loss": 0.011533954080974794,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 400,
+        "min_child_samples": 100
+      },
+      "loss": 0.01724502117855189,
+      "n": 2515
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "num_leaves": 8,
+        "n_estimators": 400,
+        "min_child_samples": 400
+      },
+      "loss": 0.013537124749804043,
+      "n": 2515
+    }
+  ]
+}

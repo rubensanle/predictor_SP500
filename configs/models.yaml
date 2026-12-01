@@ -1,0 +1,57 @@
+# Definición de modelos candidatos y rejillas de hiperparámetros.
+# La búsqueda se realiza SOLO sobre la ventana de ajuste (OOS 2000-2009).
+
+feature_sets:
+  # Familias de variables (ver src/features/catalog.py). El experimento de ablación
+  # (scripts/run_experiments.py --stage ablation) decide qué conjunto se usa por horizonte.
+  core: [price, trend, oscillators, volatility, volume, implied_vol_core, rates, fx, indices, calendar]
+  extended: [price, trend, oscillators, volatility, volume, implied_vol_core, rates, fx, indices, calendar,
+             implied_vol_ext, commodities, credit, breadth, sectors]
+  extended_epu: [price, trend, oscillators, volatility, volume, implied_vol_core, rates, fx, indices, calendar,
+                 implied_vol_ext, commodities, credit, breadth, sectors, uncertainty]
+  extended_fomc: [price, trend, oscillators, volatility, volume, implied_vol_core, rates, fx, indices, calendar,
+                  implied_vol_ext, commodities, credit, breadth, sectors, events]
+  extended_macro: [price, trend, oscillators, volatility, volume, implied_vol_core, rates, fx, indices, calendar,
+                   implied_vol_ext, commodities, credit, breadth, sectors, macro, credit_fred]
+
+# Conjunto usado para el ajuste de hiperparámetros.
+tuning_feature_set: extended
+
+ablation:
+  # Un conjunto de variables más rico que 'core' solo se acepta si reduce la pérdida de validación
+  # (log loss / MSE) más de este porcentaje relativo. Evita añadir fuentes por diferencias de ruido.
+  min_relative_improvement: 0.0025
+
+classification:
+  logistic:
+    grid:
+      C: [0.0001, 0.001, 0.01, 0.1]
+  xgboost:
+    fixed: {learning_rate: 0.03, subsample: 0.8, colsample_bytree: 0.7, reg_lambda: 1.0, tree_method: hist}
+    grid:
+      max_depth: [1, 2, 3]
+      n_estimators: [50, 150, 400]
+      min_child_weight: [20, 100]
+  lightgbm:
+    fixed: {learning_rate: 0.03, subsample: 0.8, subsample_freq: 1, colsample_bytree: 0.7, reg_lambda: 1.0}
+    grid:
+      num_leaves: [2, 4, 8]
+      n_estimators: [50, 150, 400]
+      min_child_samples: [100, 400]
+
+regression:
+  linear:
+    grid:
+      alpha: [10.0, 100.0, 1000.0, 10000.0, 100000.0]
+  xgboost:
+    fixed: {learning_rate: 0.03, subsample: 0.8, colsample_bytree: 0.7, reg_lambda: 1.0, tree_method: hist}
+    grid:
+      max_depth: [1, 2, 3]
+      n_estimators: [50, 150, 400]
+      min_child_weight: [20, 100]
+  lightgbm:
+    fixed: {learning_rate: 0.03, subsample: 0.8, subsample_freq: 1, colsample_bytree: 0.7, reg_lambda: 1.0}
+    grid:
+      num_leaves: [2, 4, 8]
+      n_estimators: [50, 150, 400]
+      min_child_samples: [100, 400]

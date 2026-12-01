@@ -1,0 +1,86 @@
+"""Construcción del dataset de modelado (features + targets) a partir del panel procesado.
+
+Salida: data/processed/dataset.parquet y reports/feature_catalog.json.
+El dataset contiene TODAS las sesiones (también las últimas, sin target) para poder predecir.
+"""
+from __future__ import annotations
+
+import pandas as pd
+
+from src.features import engineering as fe
+from src.features.catalog import FAMILY_DESCRIPTIONS, catalog
+from src.targets.targets import make_targets, zero_return_stats
+from src.utils.config import get_config, horizons, path
+from src.utils.io import dataframe_hash, read_json, read_parquet, utc_now_str, write_json, write_parquet
+from src.utils.logging_setup import get_logger
+
+log = get_logger(__name__)
+
+TARGET_PREFIXES = ("ret_", "up_", "end_date_")
+
+
+def compute_features(panel: pd.DataFrame, macro: pd.DataFrame | None = None, epu: pd.Series | None = None,
+                     fomc: pd.DatetimeIndex | None = None) -> pd.DataFrame:
+    base = fe.price_trend_oscillators_volatility(panel)
+    parts = [
+        base,
+        fe.implied_vol(panel, base["rv_20"]),
+        fe.rates_fx_indices(panel),
+        fe.commodities_credit_breadth_sectors(panel),
+        fe.calendar_features(panel.index),
+        fe.fomc_features(panel.index, fomc),
+        fe.uncertainty_features(epu, panel.index),
+        fe.macro_features(macro, panel.index),
+    ]
+    feats = pd.concat(parts, axis=1)
+    feats = feats.replace([float("inf"), float("-inf")], float("nan"))
+    return feats
+
+
+def load_processed() -> tuple[pd.DataFrame, pd.DataFrame | None, pd.Series | None, pd.DatetimeIndex | None]:
+    proc = path("data_processed")
+    panel = read_parquet(proc / "market_panel.parquet")
+    macro = read_parquet(proc / "macro_pit.parquet") if (proc / "macro_pit.parquet").exists() else None
+    epu = read_parquet(proc / "epu.parquet")["epu"] if (proc / "epu.parquet").exists() else None
+    fomc = read_parquet(proc / "fomc.parquet").index if (proc / "fomc.parquet").exists() else None
+    return panel, macro, epu, fomc
+
+
+def feature_columns(df: pd.DataFrame) -> list[str]:
+    return [c for c in df.columns if not c.startswith(TARGET_PREFIXES) and c not in ("close",)]
+
+
+def build_dataset() -> dict:
+    cfg = get_config()
+    panel, macro, epu, fomc = load_processed()
+    feats = compute_features(panel, macro, epu, fomc)
+    tg = make_targets(panel["GSPC_close"], horizons(), int(cfg["target"]["zero_return_class"]))
+    data = pd.concat([feats, tg], axis=1)
+    data["close"] = panel["GSPC_close"]
+    start = pd.Timestamp(cfg["data"]["start_date"])
+    data = data[data.index >= start]
+    out = path("data_processed") / "dataset.parquet"
+    write_parquet(data, out)
+    # Instantánea pequeña para la app en despliegues sin el dataset completo (p. ej. Streamlit Cloud).
+    snap_cols = ["close", "vix_level", "rv_20", "dist_sma200", "ret_20d", "ret_60d"]
+    write_parquet(data[snap_cols].tail(400), path("data_processed") / "app_snapshot.parquet")
+
+    feat_cols = feature_columns(data)
+    cat = catalog()
+    coverage = {}
+    for c in feat_cols:
+        s = data[c]
+        fv = s.first_valid_index()
+        coverage[c] = {"first_valid": str(fv.date()) if fv is not None else None,
+                       "missing_pct_since_1991": round(float(s[s.index >= "1991-01-01"].isna().mean() * 100), 2)}
+    catalog_out = {
+        "generated_at_utc": utc_now_str(),
+        "data_version": read_json(path("data_processed") / "last_observation.json", {}).get("data_version"),
+        "dataset_version": dataframe_hash(data)[:12],
+        "families": FAMILY_DESCRIPTIONS,
+        "features": {c: {**cat[c].to_dict(), **coverage[c]} for c in feat_cols if c in cat},
+        "targets": zero_return_stats(tg[tg.index >= start], horizons()),
+    }
+    write_json(catalog_out, path("reports") / "feature_catalog.json")
+    log.info("Dataset: %d filas, %d features, versión %s", len(data), len(feat_cols), catalog_out["dataset_version"])
+    return catalog_out

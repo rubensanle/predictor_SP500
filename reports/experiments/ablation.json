@@ -1,0 +1,1058 @@
+{
+  "generated_at_utc": "2026-12-01T20:00:54Z",
+  "window": [
+    "2010-01-01",
+    "2020-12-31"
+  ],
+  "available_sets": {
+    "core": true,
+    "extended": true,
+    "extended_epu": true,
+    "extended_fomc": true,
+    "extended_macro": false
+  },
+  "n_features": {
+    "core": 50,
+    "extended": 68,
+    "extended_epu": 71,
+    "extended_fomc": 70,
+    "extended_macro": 68
+  },
+  "choice": {
+    "clf|logistic|1": {
+      "feature_set": "core",
+      "val_loss": 0.6887022678803604,
+      "core_loss": 0.6887022678803604,
+      "extended_loss": 0.6890227763208862,
+      "argmin_set": "core"
+    },
+    "clf|xgboost|1": {
+      "feature_set": "core",
+      "val_loss": 0.6885608170942586,
+      "core_loss": 0.6885608170942586,
+      "extended_loss": 0.6882042678475937,
+      "argmin_set": "extended_fomc"
+    },
+    "clf|lightgbm|1": {
+      "feature_set": "core",
+      "val_loss": 0.6885321868537279,
+      "core_loss": 0.6885321868537279,
+      "extended_loss": 0.688041397522125,
+      "argmin_set": "extended"
+    },
+    "reg|linear|1": {
+      "feature_set": "core",
+      "val_loss": 0.00012134879705224157,
+      "core_loss": 0.00012134879705224157,
+      "extended_loss": 0.00012134145877748813,
+      "argmin_set": "extended_fomc"
+    },
+    "reg|xgboost|1": {
+      "feature_set": "core",
+      "val_loss": 0.00012130855360782561,
+      "core_loss": 0.00012130855360782561,
+      "extended_loss": 0.00012119643811809268,
+      "argmin_set": "extended"
+    },
+    "reg|lightgbm|1": {
+      "feature_set": "core",
+      "val_loss": 0.00012128748442456491,
+      "core_loss": 0.00012128748442456491,
+      "extended_loss": 0.00012123517255429774,
+      "argmin_set": "extended"
+    },
+    "clf|logistic|5": {
+      "feature_set": "core",
+      "val_loss": 0.6737273235399516,
+      "core_loss": 0.6737273235399516,
+      "extended_loss": 0.6738157278445702,
+      "argmin_set": "extended_fomc"
+    },
+    "clf|xgboost|5": {
+      "feature_set": "core",
+      "val_loss": 0.6737855564725671,
+      "core_loss": 0.6737855564725671,
+      "extended_loss": 0.6737270150395878,
+      "argmin_set": "extended_epu"
+    },
+    "clf|lightgbm|5": {
+      "feature_set": "core",
+      "val_loss": 0.6739543233606221,
+      "core_loss": 0.6739543233606221,
+      "extended_loss": 0.673656409848965,
+      "argmin_set": "extended_epu"
+    },
+    "reg|linear|5": {
+      "feature_set": "core",
+      "val_loss": 0.0005041529001049392,
+      "core_loss": 0.0005041529001049392,
+      "extended_loss": 0.0005041898543341236,
+      "argmin_set": "extended_fomc"
+    },
+    "reg|xgboost|5": {
+      "feature_set": "core",
+      "val_loss": 0.0005031540873385968,
+      "core_loss": 0.0005031540873385968,
+      "extended_loss": 0.0005046030514951034,
+      "argmin_set": "core"
+    },
+    "reg|lightgbm|5": {
+      "feature_set": "core",
+      "val_loss": 0.0005053120041874446,
+      "core_loss": 0.0005053120041874446,
+      "extended_loss": 0.0005059489377236025,
+      "argmin_set": "core"
+    },
+    "clf|logistic|20": {
+      "feature_set": "core",
+      "val_loss": 0.6392814907097694,
+      "core_loss": 0.6392814907097694,
+      "extended_loss": 0.6391524865144785,
+      "argmin_set": "extended_epu"
+    },
+    "clf|xgboost|20": {
+      "feature_set": "core",
+      "val_loss": 0.6383135370777302,
+      "core_loss": 0.6383135370777302,
+      "extended_loss": 0.6397174211017369,
+      "argmin_set": "core"
+    },
+    "clf|lightgbm|20": {
+      "feature_set": "core",
+      "val_loss": 0.6377775610769096,
+      "core_loss": 0.6377775610769096,
+      "extended_loss": 0.6388086749284223,
+      "argmin_set": "core"
+    },
+    "reg|linear|20": {
+      "feature_set": "core",
+      "val_loss": 0.0017713876039514896,
+      "core_loss": 0.0017713876039514896,
+      "extended_loss": 0.001774613636992562,
+      "argmin_set": "core"
+    },
+    "reg|xgboost|20": {
+      "feature_set": "core",
+      "val_loss": 0.0017647777863492818,
+      "core_loss": 0.0017647777863492818,
+      "extended_loss": 0.0017814041092096627,
+      "argmin_set": "core"
+    },
+    "reg|lightgbm|20": {
+      "feature_set": "core",
+      "val_loss": 0.0017778557046171017,
+      "core_loss": 0.0017778557046171017,
+      "extended_loss": 0.0017819228196829838,
+      "argmin_set": "core"
+    },
+    "clf|logistic|60": {
+      "feature_set": "core",
+      "val_loss": 0.5874817198691868,
+      "core_loss": 0.5874817198691868,
+      "extended_loss": 0.589014900367821,
+      "argmin_set": "extended_epu"
+    },
+    "clf|xgboost|60": {
+      "feature_set": "core",
+      "val_loss": 0.581952367441233,
+      "core_loss": 0.581952367441233,
+      "extended_loss": 0.5896559922503032,
+      "argmin_set": "core"
+    },
+    "clf|lightgbm|60": {
+      "feature_set": "core",
+      "val_loss": 0.5829963395152999,
+      "core_loss": 0.5829963395152999,
+      "extended_loss": 0.5880350331994003,
+      "argmin_set": "core"
+    },
+    "reg|linear|60": {
+      "feature_set": "core",
+      "val_loss": 0.004295194338147155,
+      "core_loss": 0.004295194338147155,
+      "extended_loss": 0.004346176576209906,
+      "argmin_set": "core"
+    },
+    "reg|xgboost|60": {
+      "feature_set": "core",
+      "val_loss": 0.0042539612266968944,
+      "core_loss": 0.0042539612266968944,
+      "extended_loss": 0.004462988974046926,
+      "argmin_set": "core"
+    },
+    "reg|lightgbm|60": {
+      "feature_set": "core",
+      "val_loss": 0.004168529863641121,
+      "core_loss": 0.004168529863641121,
+      "extended_loss": 0.004352570980431558,
+      "argmin_set": "core"
+    }
+  },
+  "all": [
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.6887022678803604,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.6890227763208862,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.6890641095302434,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.6888932464217131,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.6885608170942586,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.6882042678475937,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.6882246833041822,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.688190802288143,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.6885321868537279,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.688041397522125,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.6881756114655968,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.6880469575233286,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.00012134879705224157,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.00012134145877748813,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.00012135041490985304,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.00012130550746268856,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.00012130855360782561,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.00012119643811809268,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.00012128217775218871,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.00012123356498936636,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.00012128748442456491,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.00012123517255429774,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.00012133341974982951,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.00012129049650585071,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.6737273235399516,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.6738157278445702,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.6736370068228758,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.673584115462937,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.6737855564725671,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.6737270150395878,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.6731143315119882,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.6733665531682822,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.6739543233606221,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.673656409848965,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.673263925269632,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.6735874268864622,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.0005041529001049392,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.0005041898543341236,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.000504365387253547,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.0005038949186130911,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.0005031540873385968,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.0005046030514951034,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.0005075168335981428,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.0005043464694056987,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.0005053120041874446,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.0005059489377236025,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.0005058486367739552,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.000506474302402117,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.6392814907097694,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.6391524865144785,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.6378126193110467,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.6393877875219692,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.6383135370777302,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.6397174211017369,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.6391986375256865,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.6392584372616544,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.6377775610769096,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.6388086749284223,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.6389993988019296,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.6385197813515051,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.0017713876039514896,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.001774613636992562,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.001771933641060557,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.0017749494408362172,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.0017647777863492818,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.0017814041092096627,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.001781026957891186,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.0017830932490924167,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.0017778557046171017,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.0017819228196829838,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.00178112512211292,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.0017792099330171645,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.5874817198691868,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.589014900367821,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.5869406249658641,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.5888406178371519,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.581952367441233,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.5896559922503032,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.5887486552342996,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.5893749665101854,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.5829963395152999,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.5880350331994003,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.5887431777815404,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.5899141550074197,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.004295194338147155,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.004346176576209906,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.0043157507095430364,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.0043468524223384,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.0042539612266968944,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.004462988974046926,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.004426310298602006,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.004469890200843318,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core",
+      "n_features": 50,
+      "val_loss": 0.004168529863641121,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "extended",
+      "n_features": 68,
+      "val_loss": 0.004352570980431558,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "extended_epu",
+      "n_features": 71,
+      "val_loss": 0.004331600503037003,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "extended_fomc",
+      "n_features": 70,
+      "val_loss": 0.004360705682504043,
+      "n": 2769
+    }
+  ],
+  "rule": "Se usa 'core' salvo que un conjunto más rico reduzca la pérdida de validación más de un 0.25 % relativo (parsimonia: no añadir fuentes sin mejora demostrada)"
+}

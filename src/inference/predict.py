@@ -1,0 +1,109 @@
+"""Generación de predicciones para la última sesión cerrada.
+
+Contrato de salida estable (independiente del algoritmo), por horizonte:
+  prob_up, prob_down (= 1 - prob_up), expected_return, return_low/high (rango empírico 80 %),
+  reference_price, as_of_date, target_date, model_version, data_version, top_factors, confidence_level.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from src.explainability.explain import top_factors
+from src.inference.registry import PredictionRegistry
+from src.models.experiments import load_dataset
+from src.models.production import load_production
+from src.utils.config import horizons, path
+from src.utils.io import read_json, utc_now_str
+from src.utils.logging_setup import get_logger
+from src.utils.market_calendar import add_sessions
+
+log = get_logger(__name__)
+
+
+def _predict_one(part: dict, x: pd.DataFrame, task: str) -> float:
+    if part["model"] == "zero":
+        return 0.5 if task == "clf" else 0.0
+    if part["model"] == "hist_mean":
+        return float(part["hist_mean_value"])
+    return float(part["adapter"].predict(x[part["features"]])[0])
+
+
+def _prob(art_clf: dict, cal, x: pd.DataFrame) -> float:
+    p = _predict_one(art_clf, x, "clf")
+    if cal is not None:
+        p = float(cal.transform(np.array([p]))[0])
+    return float(np.clip(p, 1e-3, 1 - 1e-3))
+
+
+def make_predictions(health: dict | None = None, now_utc: str | None = None) -> list[dict]:
+    """Calcula las predicciones de los 4 horizontes para la última fila del dataset."""
+    data = load_dataset()
+    meta, arts = load_production()
+    t = data.index.max()
+    x = data.loc[[t]]
+    ref_price = float(data.loc[t, "close"])
+    health = health or {}
+    allowed = health.get("predictions_allowed", True)
+    warnings = [c["message"] for c in health.get("checks", []) if c.get("status") in ("warning", "critical")]
+    out = []
+    for h in horizons():
+        art, hm = arts[h], meta["horizons"][str(h)]
+        rec = {"created_at_utc": now_utc or utc_now_str(), "as_of_date": str(t.date()), "horizon": h,
+               "target_date": str(add_sessions(t, h).date()), "reference_price": ref_price,
+               "clf_model": art["clf"]["model"], "calibration": art["calibration"], "reg_model": art["reg"]["model"],
+               "model_version": meta["version"], "data_version": meta.get("data_version"),
+               "dataset_version": meta.get("dataset_version"), "training_end": art["clf"]["train_end"],
+               "confidence_level": (hm.get("confidence") or {}).get("level"), "warnings": warnings}
+        if not allowed:
+            rec.update({"status": "invalid", "invalid_reason": "Datos no fiables según la monitorización: "
+                        + "; ".join(warnings)[:500]})
+            out.append(rec)
+            continue
+        try:
+            p_up = _prob(art["clf"], art["calibrator"], x)
+            exp_ret = _predict_one(art["reg"], x, "reg")
+            q = hm.get("residual_q10_q90") or [np.nan, np.nan]
+            factors = top_factors(art["clf"]["adapter"], x) if art["clf"]["adapter"] is not None else []
+            rec.update({"prob_up": p_up, "prob_down": 1.0 - p_up, "expected_return": exp_ret,
+                        "return_low": exp_ret + q[0], "return_high": exp_ret + q[1],
+                        "top_factors": {"selected": factors, "challenger": []}, "status": "pending"})
+            ch = art.get("challenger")
+            if ch is not None:
+                rec["challenger_model"] = f"{ch['clf']['model']}+{ch['calibration']}"
+                rec["challenger_prob_up"] = _prob(ch["clf"], ch["calibrator"], x)
+                rec["challenger_expected_return"] = _predict_one(ch["reg"], x, "reg")
+                rec["top_factors"] = {"selected": factors,
+                                      "challenger": top_factors(ch["clf"]["adapter"], x)}
+        except Exception as exc:  # noqa: BLE001 - una predicción fallida se registra como inválida
+            log.exception("Predicción h=%d fallida", h)
+            rec.update({"status": "invalid", "invalid_reason": f"Error de predicción: {exc}"[:500]})
+        out.append(rec)
+    return out
+
+
+def predict_and_register(health: dict | None = None) -> list[dict]:
+    reg = PredictionRegistry()
+    recs = make_predictions(health)
+    for r in recs:
+        rid, created = reg.insert(r)
+        r["id"], r["created"] = rid, created
+        log.info("Predicción h=%d as_of=%s status=%s p_up=%s nueva=%s", r["horizon"], r["as_of_date"], r["status"],
+                 None if r.get("prob_up") is None else round(r["prob_up"], 4), created)
+    return recs
+
+
+def latest_predictions() -> pd.DataFrame:
+    """Última predicción registrada por horizonte (para la app y la API)."""
+    df = PredictionRegistry().frame()
+    if df.empty:
+        return df
+    df = df.sort_values(["as_of_date", "created_at_utc"])
+    return df.groupby("horizon").tail(1).set_index("horizon").sort_index()
+
+
+def model_metadata() -> dict:
+    prod = read_json(path("models") / "production.json")
+    if not prod:
+        return {}
+    return read_json(path("models") / prod["version"] / "metadata.json", {})
