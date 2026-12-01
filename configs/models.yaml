@@ -21,6 +21,15 @@ feature_sets:
                      positioning]
   core_macro_positioning: [price, trend, oscillators, volatility, volume, implied_vol_core, rates, fx, indices,
                            calendar, macro, credit_fred, positioning]
+  # Ronda 3: sesión asiática posterior al cierre (nowcast) y opiniones (AAII, Livingston).
+  core_asia: [price, trend, oscillators, volatility, volume, implied_vol_core, rates, fx, indices, calendar,
+              asia_overnight]
+  core_sentiment: [price, trend, oscillators, volatility, volume, implied_vol_core, rates, fx, indices, calendar,
+                   sentiment]
+  core_asia_sentiment: [price, trend, oscillators, volatility, volume, implied_vol_core, rates, fx, indices,
+                        calendar, asia_overnight, sentiment]
+  core_macro_asia_sentiment: [price, trend, oscillators, volatility, volume, implied_vol_core, rates, fx, indices,
+                              calendar, macro, credit_fred, positioning, asia_overnight, sentiment]
   # Bloque B: conjunto parsimonioso definido A PRIORI por la literatura (no por resultados):
   # momentum de series temporales y tendencia (Moskowitz-Ooi-Pedersen 2012), prima de varianza
   # (Bollerslev-Tauchen-Zhou 2009), pendiente de la curva y spread de crédito (Fama-French 1989).
@@ -33,7 +42,7 @@ tuning_feature_set: extended
 
 ablation:
   sets: [core, extended, extended_epu, extended_fomc, extended_macro, core_macro, core_positioning,
-         core_macro_positioning]
+         core_macro_positioning, core_asia, core_sentiment, core_asia_sentiment, core_macro_asia_sentiment]
   # Un conjunto de variables más rico que 'core' solo se acepta si reduce la pérdida de validación
   # (log loss / MSE) más de este porcentaje relativo. Evita añadir fuentes por diferencias de ruido.
   min_relative_improvement: 0.0025
@@ -93,3 +102,14 @@ block_a:
   logistic_grid: {C: [0.001, 0.01, 0.1, 1.0]}
   xgboost_fixed: {learning_rate: 0.03, subsample: 0.8, colsample_bytree: 0.7, reg_lambda: 1.0, tree_method: hist}
   xgboost_grid: {max_depth: [2, 3], n_estimators: [100, 300], min_child_weight: [20, 100]}
+
+# Ronda 3 (dirección): modelos solo-Asia, distribucional y stacking.
+block_c:
+  logistic_grid: {C: [0.001, 0.01, 0.1, 1.0, 10.0]}
+  linear_grid: {alpha: [0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0]}
+  stack_min_samples: 750
+  stack_C: 1.0
+  stack_alpha: 10.0
+  stack_inputs:
+    clf: [hist_mean, logistic, xgboost, lightgbm, asia_logistic, combo, dist]
+    reg: [hist_mean, linear, xgboost, lightgbm, asia_linear, combo]

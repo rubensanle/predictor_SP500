@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-01T22:49:06Z",
-  "data_version": "e23ca0f1e507",
-  "dataset_version": "091a91296ab5",
+  "generated_at_utc": "2026-12-01T22:56:00Z",
+  "data_version": "19978d36e1c3",
+  "dataset_version": "a7d0caa16433",
   "families": {
     "price": "Retornos pasados y momentum del S&P 500: persistencia (momentum) o reversión de tendencias.",
     "trend": "Medias móviles, cruces, pendientes y posición del precio en su rango anual: régimen de tendencia.",
@@ -22,7 +22,9 @@
     "uncertainty": "Índice diario de incertidumbre de política económica (EPU), basado en prensa.",
     "macro": "Macro point-in-time (primera publicación ALFRED): inflación, empleo, actividad, condiciones financieras.",
     "credit_fred": "Spread Baa-Tesoro y breakeven de inflación (FRED, series diarias no revisadas).",
-    "positioning": "Posicionamiento: especuladores en futuros del S&P 500 (CFTC COT) y deuda en margen (FINRA)."
+    "positioning": "Posicionamiento: especuladores en futuros del S&P 500 (CFTC COT) y deuda en margen (FINRA).",
+    "asia_overnight": "Sesión asiática (Nikkei, ASX, Kospi) posterior al cierre de EE. UU.: disponible al ejecutar el flujo antes de la apertura de Nueva York (nowcast).",
+    "sentiment": "Opiniones: sentimiento de inversores particulares (AAII) y previsiones del S&P 500 de economistas (Livingston)."
   },
   "features": {
     "mom_12_1": {
@@ -1181,6 +1183,149 @@
       "label_es": "Crecimiento trimestral de la deuda en margen",
       "first_valid": "1997-06-20",
       "missing_pct_since_1991": 18.09
+    },
+    "asia_n225_ret": {
+      "name": "asia_n225_ret",
+      "family": "asia_overnight",
+      "source": "Yahoo (índices asiáticos)",
+      "frequency": "diaria",
+      "definition": "log-retorno de Nikkei 225 en su primera sesión posterior al cierre de EE. UU. en t",
+      "window": "1 sesión",
+      "availability": "siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t)",
+      "missing": "NaN si esa sesión no había cerrado a la hora de ejecución (festivos)",
+      "label_es": "Sesión asiática posterior al cierre (Nikkei 225)",
+      "first_valid": "1965-01-05",
+      "missing_pct_since_1991": 5.87
+    },
+    "asia_asx_ret": {
+      "name": "asia_asx_ret",
+      "family": "asia_overnight",
+      "source": "Yahoo (índices asiáticos)",
+      "frequency": "diaria",
+      "definition": "log-retorno de S&P/ASX 200 en su primera sesión posterior al cierre de EE. UU. en t",
+      "window": "1 sesión",
+      "availability": "siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t)",
+      "missing": "NaN si esa sesión no había cerrado a la hora de ejecución (festivos)",
+      "label_es": "Sesión asiática posterior al cierre (S&P/ASX 200)",
+      "first_valid": "1992-11-23",
+      "missing_pct_since_1991": 7.62
+    },
+    "asia_ks11_ret": {
+      "name": "asia_ks11_ret",
+      "family": "asia_overnight",
+      "source": "Yahoo (índices asiáticos)",
+      "frequency": "diaria",
+      "definition": "log-retorno de KOSPI en su primera sesión posterior al cierre de EE. UU. en t",
+      "window": "1 sesión",
+      "availability": "siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t)",
+      "missing": "NaN si esa sesión no había cerrado a la hora de ejecución (festivos)",
+      "label_es": "Sesión asiática posterior al cierre (KOSPI)",
+      "first_valid": "1996-12-11",
+      "missing_pct_since_1991": 21.49
+    },
+    "asia_mean_ret": {
+      "name": "asia_mean_ret",
+      "family": "asia_overnight",
+      "source": "Yahoo (índices asiáticos)",
+      "frequency": "diaria",
+      "definition": "log-retorno de media de los mercados asiáticos en su primera sesión posterior al cierre de EE. UU. en t",
+      "window": "1 sesión",
+      "availability": "siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t)",
+      "missing": "NaN si esa sesión no había cerrado a la hora de ejecución (festivos)",
+      "label_es": "Sesión asiática posterior al cierre (media de los mercados asiáticos)",
+      "first_valid": "1965-01-05",
+      "missing_pct_since_1991": 0.61
+    },
+    "aaii_bull_bear": {
+      "name": "aaii_bull_bear",
+      "family": "sentiment",
+      "source": "AAII",
+      "frequency": "semanal",
+      "definition": "% alcistas - % bajistas",
+      "window": "semanal",
+      "availability": "viernes tras la publicación del jueves",
+      "missing": "NaN antes de 1987 (AAII) / 1990 (Livingston)",
+      "label_es": "Sentimiento de inversores (alcistas - bajistas)",
+      "first_valid": "1987-07-27",
+      "missing_pct_since_1991": 0.0
+    },
+    "aaii_bull_bear_ma8": {
+      "name": "aaii_bull_bear_ma8",
+      "family": "sentiment",
+      "source": "AAII",
+      "frequency": "semanal",
+      "definition": "media de 8 semanas de alcistas - bajistas",
+      "window": "8 semanas",
+      "availability": "viernes tras la publicación del jueves",
+      "missing": "NaN antes de 1987 (AAII) / 1990 (Livingston)",
+      "label_es": "Sentimiento medio de 8 semanas",
+      "first_valid": "1987-08-31",
+      "missing_pct_since_1991": 0.0
+    },
+    "aaii_bullish": {
+      "name": "aaii_bullish",
+      "family": "sentiment",
+      "source": "AAII",
+      "frequency": "semanal",
+      "definition": "% de inversores alcistas",
+      "window": "semanal",
+      "availability": "viernes tras la publicación del jueves",
+      "missing": "NaN antes de 1987 (AAII) / 1990 (Livingston)",
+      "label_es": "Porcentaje de inversores alcistas",
+      "first_valid": "1987-07-27",
+      "missing_pct_since_1991": 0.0
+    },
+    "aaii_bull_bear_z52": {
+      "name": "aaii_bull_bear_z52",
+      "family": "sentiment",
+      "source": "AAII",
+      "frequency": "semanal",
+      "definition": "z-score de 52 semanas de alcistas - bajistas",
+      "window": "52 semanas",
+      "availability": "viernes tras la publicación del jueves",
+      "missing": "NaN antes de 1987 (AAII) / 1990 (Livingston)",
+      "label_es": "Sentimiento frente a su media anual",
+      "first_valid": "1988-04-25",
+      "missing_pct_since_1991": 0.0
+    },
+    "liv_exp_12m": {
+      "name": "liv_exp_12m",
+      "family": "sentiment",
+      "source": "Livingston (Fed Filadelfia)",
+      "frequency": "semestral",
+      "definition": "previsión mediana a 12 meses / nivel base - 1",
+      "window": "semestral",
+      "availability": "desde el fin del mes de la encuesta (junio/diciembre)",
+      "missing": "NaN antes de 1987 (AAII) / 1990 (Livingston)",
+      "label_es": "Subida esperada por economistas (12 meses)",
+      "first_valid": "1991-01-02",
+      "missing_pct_since_1991": 0.0
+    },
+    "liv_exp_6m": {
+      "name": "liv_exp_6m",
+      "family": "sentiment",
+      "source": "Livingston (Fed Filadelfia)",
+      "frequency": "semestral",
+      "definition": "previsión mediana a 6 meses / nivel base - 1",
+      "window": "semestral",
+      "availability": "desde el fin del mes de la encuesta (junio/diciembre)",
+      "missing": "NaN antes de 1987 (AAII) / 1990 (Livingston)",
+      "label_es": "Subida esperada por economistas (6 meses)",
+      "first_valid": "1991-01-02",
+      "missing_pct_since_1991": 0.0
+    },
+    "liv_target_gap_12m": {
+      "name": "liv_target_gap_12m",
+      "family": "sentiment",
+      "source": "Livingston (Fed Filadelfia)",
+      "frequency": "semestral",
+      "definition": "previsión a 12 meses / cierre actual - 1",
+      "window": "semestral",
+      "availability": "desde el fin del mes de la encuesta (junio/diciembre)",
+      "missing": "NaN antes de 1987 (AAII) / 1990 (Livingston)",
+      "label_es": "Distancia al objetivo de los economistas",
+      "first_valid": "1991-01-02",
+      "missing_pct_since_1991": 0.0
     }
   },
   "targets": {

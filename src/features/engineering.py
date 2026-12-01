@@ -339,3 +339,44 @@ def positioning_features(pos: pd.DataFrame | None, index: pd.DatetimeIndex) -> p
                  missing="NaN antes de 1987 (COT) / 1998 (FINRA)")
         f[name] = pos[name].reindex(index) if pos is not None and name in pos.columns else np.nan
     return f
+
+
+def asia_features(asia: pd.DataFrame | None, index: pd.DatetimeIndex) -> pd.DataFrame:
+    f = pd.DataFrame(index=index)
+    specs = [("asia_n225_ret", "Nikkei 225"), ("asia_asx_ret", "S&P/ASX 200"), ("asia_ks11_ret", "KOSPI"),
+             ("asia_mean_ret", "media de los mercados asiáticos")]
+    for name, lab in specs:
+        register(name, "asia_overnight", "Yahoo (índices asiáticos)",
+                 f"log-retorno de {lab} en su primera sesión posterior al cierre de EE. UU. en t", "1 sesión",
+                 f"Sesión asiática posterior al cierre ({lab})",
+                 availability="siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t)",
+                 missing="NaN si esa sesión no había cerrado a la hora de ejecución (festivos)")
+        f[name] = asia[name].reindex(index) if asia is not None and name in asia.columns else np.nan
+    return f
+
+
+SENTIMENT_SPECS = [
+    ("aaii_bull_bear", "AAII", "% alcistas - % bajistas", "semanal", "Sentimiento de inversores (alcistas - bajistas)"),
+    ("aaii_bull_bear_ma8", "AAII", "media de 8 semanas de alcistas - bajistas", "8 semanas", "Sentimiento medio de 8 semanas"),
+    ("aaii_bullish", "AAII", "% de inversores alcistas", "semanal", "Porcentaje de inversores alcistas"),
+    ("aaii_bull_bear_z52", "AAII", "z-score de 52 semanas de alcistas - bajistas", "52 semanas", "Sentimiento frente a su media anual"),
+    ("liv_exp_12m", "Livingston (Fed Filadelfia)", "previsión mediana a 12 meses / nivel base - 1", "semestral", "Subida esperada por economistas (12 meses)"),
+    ("liv_exp_6m", "Livingston (Fed Filadelfia)", "previsión mediana a 6 meses / nivel base - 1", "semestral", "Subida esperada por economistas (6 meses)"),
+    ("liv_target_gap_12m", "Livingston (Fed Filadelfia)", "previsión a 12 meses / cierre actual - 1", "semestral", "Distancia al objetivo de los economistas"),
+]
+
+
+def sentiment_features(sent: pd.DataFrame | None, close: pd.Series, index: pd.DatetimeIndex) -> pd.DataFrame:
+    f = pd.DataFrame(index=index)
+    for name, src, definition, window, lab in SENTIMENT_SPECS:
+        avail = ("viernes tras la publicación del jueves" if src == "AAII"
+                 else "desde el fin del mes de la encuesta (junio/diciembre)")
+        register(name, "sentiment", src, definition, window, lab, frequency="semanal" if src == "AAII" else "semestral",
+                 availability=avail, missing="NaN antes de 1987 (AAII) / 1990 (Livingston)")
+        if sent is None:
+            f[name] = np.nan
+        elif name == "liv_target_gap_12m":
+            f[name] = sent["liv_fcst_12m"].reindex(index) / close.reindex(index) - 1
+        else:
+            f[name] = sent[name].reindex(index) if name in sent.columns else np.nan
+    return f

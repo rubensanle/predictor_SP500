@@ -212,7 +212,13 @@ with tab_dash:
         m4.metric("Volatilidad 20 sesiones", ui.pct(prices["rv_20"].iloc[-1], 1),
                   help="Volatilidad realizada anualizada de las últimas 20 sesiones.")
     else:
-        st.warning("No hay datos de mercado procesados. Ejecute `python -m scripts.run_daily`.")
+        # Versión pública: no se publican series de precios de terceros (licencias de Yahoo/Cboe).
+        ref = next((v["latest_valid"] for v in D["latest"].values() if v.get("latest_valid")), None)
+        if ref:
+            st.metric("Cierre de referencia del S&P 500", ui.num(ref["reference_price"]),
+                      help=f"Cierre del {ref['as_of_date']} usado como precio de referencia de las predicciones.")
+        st.caption("Por las licencias de los proveedores de datos, la versión pública no muestra series históricas "
+                   "de precios ni de volatilidad; la versión local del proyecto sí.")
 
     if not prices.empty:
         st.markdown("#### Evolución reciente del índice")
@@ -257,7 +263,19 @@ with tab_hist:
                       key="bt_h")
     bt = service.backtest_series(hb)
     if bt.empty:
-        st.info("No hay resultados de backtest disponibles.")
+        # Versión pública: resumen anual agregado (sin series diarias de terceros).
+        by_year = metrics.get("horizons", {}).get(str(hb), {}).get("by_year_full_clf", {})
+        if by_year:
+            sel_c = metrics["selection"][str(hb)]["clf_candidate"]
+            yb = pd.DataFrame(by_year).T
+            cols = {f"{sel_c}|accuracy": "Acierto (seleccionado)", f"{sel_c}|log_loss": "Log loss (seleccionado)",
+                    "hist_mean|log_loss": "Log loss (frecuencia histórica)", "n": "Sesiones"}
+            yb = yb[[c for c in cols if c in yb.columns]].rename(columns=cols)
+            st.caption("Resumen anual del backtest (la serie diaria solo está en la versión local).")
+            st.dataframe(yb, column_config={"Acierto (seleccionado)": st.column_config.NumberColumn(format="percent"),
+                                            "Sesiones": st.column_config.NumberColumn(format="%d")})
+        else:
+            st.info("No hay resultados de backtest disponibles.")
     else:
         cand = metrics.get("selection", {}).get(str(hb), {}).get("clf_candidate")
         st.plotly_chart(ui.backtest_chart(bt, f"Modelo seleccionado: {model_label(cand)}"),

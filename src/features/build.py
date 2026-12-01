@@ -20,7 +20,8 @@ TARGET_PREFIXES = ("ret_", "up_", "end_date_")
 
 
 def compute_features(panel: pd.DataFrame, macro: pd.DataFrame | None = None, epu: pd.Series | None = None,
-                     fomc: pd.DatetimeIndex | None = None, positioning: pd.DataFrame | None = None) -> pd.DataFrame:
+                     fomc: pd.DatetimeIndex | None = None, positioning: pd.DataFrame | None = None,
+                     asia: pd.DataFrame | None = None, sentiment: pd.DataFrame | None = None) -> pd.DataFrame:
     base = fe.price_trend_oscillators_volatility(panel)
     parts = [
         base,
@@ -32,6 +33,8 @@ def compute_features(panel: pd.DataFrame, macro: pd.DataFrame | None = None, epu
         fe.uncertainty_features(epu, panel.index),
         fe.macro_features(macro, panel.index),
         fe.positioning_features(positioning, panel.index),
+        fe.asia_features(asia, panel.index),
+        fe.sentiment_features(sentiment, panel["GSPC_close"], panel.index),
     ]
     feats = pd.concat(parts, axis=1)
     feats = feats.replace([float("inf"), float("-inf")], float("nan"))
@@ -45,7 +48,9 @@ def load_processed() -> tuple:
     epu = read_parquet(proc / "epu.parquet")["epu"] if (proc / "epu.parquet").exists() else None
     fomc = read_parquet(proc / "fomc.parquet").index if (proc / "fomc.parquet").exists() else None
     pos = read_parquet(proc / "positioning.parquet") if (proc / "positioning.parquet").exists() else None
-    return panel, macro, epu, fomc, pos
+    asia = read_parquet(proc / "asia_overnight.parquet") if (proc / "asia_overnight.parquet").exists() else None
+    sent = read_parquet(proc / "sentiment.parquet") if (proc / "sentiment.parquet").exists() else None
+    return panel, macro, epu, fomc, pos, asia, sent
 
 
 def feature_columns(df: pd.DataFrame) -> list[str]:
@@ -54,8 +59,8 @@ def feature_columns(df: pd.DataFrame) -> list[str]:
 
 def build_dataset() -> dict:
     cfg = get_config()
-    panel, macro, epu, fomc, pos = load_processed()
-    feats = compute_features(panel, macro, epu, fomc, pos)
+    panel, macro, epu, fomc, pos, asia, sent = load_processed()
+    feats = compute_features(panel, macro, epu, fomc, pos, asia, sent)
     tg = make_targets(panel["GSPC_close"], horizons(), int(cfg["target"]["zero_return_class"]))
     data = pd.concat([feats, tg], axis=1)
     data["close"] = panel["GSPC_close"]

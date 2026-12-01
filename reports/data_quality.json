@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T22:49:03Z",
+  "generated_at_utc": "2026-12-01T22:55:57Z",
   "last_completed_session": "2026-12-01",
   "series": {
     "GSPC": {
@@ -1747,6 +1747,11 @@
     }
   },
   "yield_units_check": {
+    "TYX": {
+      "min": 0.937,
+      "max": 9.18,
+      "out_of_range_rows": 0
+    },
     "FVX": {
       "min": 0.195,
       "max": 9.1,
@@ -1755,11 +1760,6 @@
     "TNX": {
       "min": 0.499,
       "max": 9.09,
-      "out_of_range_rows": 0
-    },
-    "TYX": {
-      "min": 0.937,
-      "max": 9.18,
       "out_of_range_rows": 0
     },
     "IRX": {
@@ -1889,9 +1889,9 @@
     },
     "ASX": {
       "status": "ok",
-      "rows": 8602,
+      "rows": 8603,
       "first": "1992-11-23",
-      "last": "2026-11-30"
+      "last": "2026-12-01"
     },
     "HSI": {
       "status": "ok",
@@ -1904,9 +1904,43 @@
       "rows": 9055,
       "first": "1990-11-09",
       "last": "2026-11-30"
+    },
+    "KS11": {
+      "status": "ok",
+      "rows": 7376,
+      "first": "1996-12-11",
+      "last": "2026-11-30"
     }
   },
-  "data_version": "e23ca0f1e507",
+  "asia_overnight": {
+    "N225": {
+      "status": "ok",
+      "coverage_since_1991": 0.941
+    },
+    "ASX": {
+      "status": "ok",
+      "coverage_since_1991": 0.924
+    },
+    "KS11": {
+      "status": "ok",
+      "coverage_since_1991": 0.785
+    }
+  },
+  "sentiment": {
+    "AAII": {
+      "status": "ok",
+      "surveys": 2050,
+      "first": "1987-07-24",
+      "last": "2026-11-19"
+    },
+    "LIVINGSTON": {
+      "status": "ok",
+      "surveys": 72,
+      "first": "1990-12-01",
+      "last": "2026-06-01"
+    }
+  },
+  "data_version": "19978d36e1c3",
   "panel": {
     "rows": 19351,
     "columns": 51,

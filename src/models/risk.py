@@ -61,15 +61,16 @@ def add_risk_columns(data: pd.DataFrame) -> pd.DataFrame:
 
 def _grid(kind: str) -> list[dict]:
     c = acfg()
-    g = {"har": c["har_grid"], "logit_vol": c["logistic_grid"], "xgboost": c["xgboost_grid"]}[kind]
-    fixed = c["xgboost_fixed"] if kind == "xgboost" else {}
+    g = {"har": c["har_grid"], "logit_vol": c["logistic_grid"], "xgboost": c["xgboost_grid"],
+         "xgboost_asia": c["xgboost_grid"]}[kind]
+    fixed = c["xgboost_fixed"] if kind.startswith("xgboost") else {}
     keys = list(g)
     return [{**fixed, **dict(zip(keys, v))} for v in itertools.product(*(g[k] for k in keys))]
 
 
-def _core(d: pd.DataFrame) -> list[str]:
+def _core(d: pd.DataFrame, name: str = "core") -> list[str]:
     from src.models.experiments import feature_set
-    return feature_set(d, "core")
+    return feature_set(d, name)
 
 
 def _candidate_run(d, h, target, model, params, folds) -> pd.DataFrame:
@@ -88,6 +89,8 @@ def _candidate_run(d, h, target, model, params, folds) -> pd.DataFrame:
         feats, base = acfg()["har_features"], "linear"
     elif model == "logit_vol":
         feats, base = acfg()["crash_logit_features"], "logistic"
+    elif model == "xgboost_asia":
+        feats, base = _core(d, "core_asia"), "xgboost"
     else:
         feats, base = _core(d), "xgboost"
     return run_walk_forward(d, feats, h, task, base, params, folds, target_col=ycol)
@@ -154,11 +157,11 @@ def stage_risk(data: pd.DataFrame) -> dict:
     folds = yearly_folds(d.index, v["oos_start"])
     tuning, parts, rng_parts = {}, [], []
     for h in horizons():
-        for target, models in (("vol", ["hist_mean", "persistence", "har", "xgboost"]),
-                               ("crash", ["hist_mean", "logit_vol", "xgboost"])):
+        for target, models in (("vol", ["hist_mean", "persistence", "har", "xgboost", "xgboost_asia"]),
+                               ("crash", ["hist_mean", "logit_vol", "xgboost", "xgboost_asia"])):
             for model in models:
                 params = {}
-                if model in ("har", "logit_vol", "xgboost"):
+                if model in ("har", "logit_vol", "xgboost", "xgboost_asia"):
                     scores = [(_loss(_candidate_run(d, h, target, model, p, tune_folds), target), p)
                               for p in _grid(model)]
                     sc, params = min(scores, key=lambda x: x[0])
@@ -358,6 +361,8 @@ def _train_part(d: pd.DataFrame, target: str, model: str, h: int) -> dict:
         feats, base = acfg()["har_features"], "linear"
     elif model == "logit_vol":
         feats, base = acfg()["crash_logit_features"], "logistic"
+    elif model == "xgboost_asia":
+        feats, base = _core(d, "core_asia"), "xgboost"
     else:
         feats, base = _core(d), "xgboost"
     task = "reg" if target == "vol" else "clf"

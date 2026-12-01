@@ -46,6 +46,7 @@ yahoo:
     ASX:  {symbol: "^AXJO",   description: "S&P/ASX 200 (Australia)"}
     HSI:  {symbol: "^HSI",    description: "Hang Seng (Hong Kong)"}
     SMI:  {symbol: "^SSMI",   description: "SMI (Suiza)"}
+    KS11: {symbol: "^KS11",   description: "KOSPI (Corea del Sur)"}
 
 cboe:
   # Ficheros CSV de histórico diario publicados por Cboe (cdn.cboe.com). Uso interno; no redistribuir.
@@ -108,6 +109,26 @@ finra:
   tier: experimental
   max_retries: 3
   backoff_seconds: 5
+
+aaii:
+  url: "https://www.aaii.com/files/surveys/sentiment.xls"
+  family: sentiment
+  tier: experimental
+  max_retries: 3
+  backoff_seconds: 5
+
+livingston:
+  url: "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/livingston-survey/historical-data/medians.xlsx"
+  family: sentiment
+  tier: experimental
+  max_retries: 3
+  backoff_seconds: 5
+
+# Mercados asiáticos que cierran ANTES de la ejecución del flujo diario (09:00 de Madrid, antes de la apertura
+# de Nueva York): su sesión posterior al cierre de EE. UU. es información disponible en el momento de predecir.
+asia_overnight:
+  markets: {N225: "06:30", ASX: "06:10", KS11: "06:40"}   # hora de cierre en UTC (aprox., sin DST relevante)
+  run_time_utc: "07:00"                                    # 09:00 Madrid en verano; en invierno 08:00 UTC
 
 fomc:
   # Calendario de reuniones programadas del FOMC (federalreserve.gov). Fechas conocidas de antemano.

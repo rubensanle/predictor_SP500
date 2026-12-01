@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T22:09:33Z",
+  "generated_at_utc": "2026-12-01T23:01:49Z",
   "window": [
     "2010-01-01",
     "2020-12-31"
@@ -13,7 +13,11 @@
     "extended_macro": true,
     "core_macro": true,
     "core_positioning": true,
-    "core_macro_positioning": true
+    "core_macro_positioning": true,
+    "core_asia": true,
+    "core_sentiment": true,
+    "core_asia_sentiment": true,
+    "core_macro_asia_sentiment": true
   },
   "n_features": {
     "core": 50,
@@ -23,57 +27,61 @@
     "extended_macro": 79,
     "core_macro": 61,
     "core_positioning": 55,
-    "core_macro_positioning": 66
+    "core_macro_positioning": 66,
+    "core_asia": 54,
+    "core_sentiment": 57,
+    "core_asia_sentiment": 61,
+    "core_macro_asia_sentiment": 77
   },
   "choice": {
     "clf|logistic|1": {
-      "feature_set": "core",
-      "val_loss": 0.6887022678803604,
+      "feature_set": "core_asia_sentiment",
+      "val_loss": 0.6851551434703375,
       "core_loss": 0.6887022678803604,
       "extended_loss": 0.6890227909925288,
-      "argmin_set": "core_positioning"
+      "argmin_set": "core_asia_sentiment"
     },
     "clf|xgboost|1": {
-      "feature_set": "core",
-      "val_loss": 0.6885608170942586,
+      "feature_set": "core_macro_asia_sentiment",
+      "val_loss": 0.6818831099135096,
       "core_loss": 0.6885608170942586,
       "extended_loss": 0.6882042745769682,
-      "argmin_set": "extended_fomc"
+      "argmin_set": "core_macro_asia_sentiment"
     },
     "clf|lightgbm|1": {
-      "feature_set": "core",
-      "val_loss": 0.6885321868537279,
+      "feature_set": "core_macro_asia_sentiment",
+      "val_loss": 0.6820006139400122,
       "core_loss": 0.6885321868537279,
       "extended_loss": 0.6880413891232321,
-      "argmin_set": "extended"
+      "argmin_set": "core_macro_asia_sentiment"
     },
     "reg|linear|1": {
-      "feature_set": "core",
-      "val_loss": 0.00012134879705224157,
+      "feature_set": "core_macro_asia_sentiment",
+      "val_loss": 0.00011958685655179923,
       "core_loss": 0.00012134879705224157,
       "extended_loss": 0.00012134145927902145,
-      "argmin_set": "extended_macro"
+      "argmin_set": "core_macro_asia_sentiment"
     },
     "reg|xgboost|1": {
-      "feature_set": "core",
-      "val_loss": 0.00012130855360782561,
+      "feature_set": "core_macro_asia_sentiment",
+      "val_loss": 0.00011854417279578158,
       "core_loss": 0.00012130855360782561,
       "extended_loss": 0.00012119643811809268,
-      "argmin_set": "extended"
+      "argmin_set": "core_macro_asia_sentiment"
     },
     "reg|lightgbm|1": {
-      "feature_set": "core",
-      "val_loss": 0.00012128748442456491,
+      "feature_set": "core_asia_sentiment",
+      "val_loss": 0.00011868384548241444,
       "core_loss": 0.00012128748442456491,
       "extended_loss": 0.00012123517255429774,
-      "argmin_set": "core_macro_positioning"
+      "argmin_set": "core_asia_sentiment"
     },
     "clf|logistic|5": {
       "feature_set": "core",
       "val_loss": 0.6737273235399516,
       "core_loss": 0.6737273235399516,
       "extended_loss": 0.6738157264998199,
-      "argmin_set": "extended_fomc"
+      "argmin_set": "core_asia_sentiment"
     },
     "clf|xgboost|5": {
       "feature_set": "core",
@@ -87,35 +95,35 @@
       "val_loss": 0.6739543233606221,
       "core_loss": 0.6739543233606221,
       "extended_loss": 0.6736576128399328,
-      "argmin_set": "core_positioning"
+      "argmin_set": "core_macro_asia_sentiment"
     },
     "reg|linear|5": {
       "feature_set": "core",
       "val_loss": 0.0005041529001049392,
       "core_loss": 0.0005041529001049392,
       "extended_loss": 0.0005041898458552188,
-      "argmin_set": "extended_fomc"
+      "argmin_set": "core_asia_sentiment"
     },
     "reg|xgboost|5": {
-      "feature_set": "core",
-      "val_loss": 0.0005031540873385968,
+      "feature_set": "core_macro_asia_sentiment",
+      "val_loss": 0.0005017396665106009,
       "core_loss": 0.0005031540873385968,
       "extended_loss": 0.0005046030514951034,
-      "argmin_set": "core_macro_positioning"
+      "argmin_set": "core_macro_asia_sentiment"
     },
     "reg|lightgbm|5": {
-      "feature_set": "core",
-      "val_loss": 0.0005053120041874446,
+      "feature_set": "core_macro_asia_sentiment",
+      "val_loss": 0.0005038538666582215,
       "core_loss": 0.0005053120041874446,
       "extended_loss": 0.0005059489377236025,
-      "argmin_set": "core_macro_positioning"
+      "argmin_set": "core_macro_asia_sentiment"
     },
     "clf|logistic|20": {
-      "feature_set": "extended_macro",
-      "val_loss": 0.6347833658886929,
+      "feature_set": "core_macro_asia_sentiment",
+      "val_loss": 0.6344030522276863,
       "core_loss": 0.6392814907097695,
       "extended_loss": 0.639152490595151,
-      "argmin_set": "extended_macro"
+      "argmin_set": "core_macro_asia_sentiment"
     },
     "clf|xgboost|20": {
       "feature_set": "core_positioning",
@@ -132,32 +140,32 @@
       "argmin_set": "core_positioning"
     },
     "reg|linear|20": {
-      "feature_set": "core_macro_positioning",
-      "val_loss": 0.0017602145150702085,
+      "feature_set": "core_macro_asia_sentiment",
+      "val_loss": 0.0017577962999954727,
       "core_loss": 0.0017713876039514896,
       "extended_loss": 0.0017746136723447124,
-      "argmin_set": "core_macro_positioning"
+      "argmin_set": "core_macro_asia_sentiment"
     },
     "reg|xgboost|20": {
       "feature_set": "core",
       "val_loss": 0.0017647777863492818,
       "core_loss": 0.0017647777863492818,
       "extended_loss": 0.0017814041092096627,
-      "argmin_set": "core"
+      "argmin_set": "core_sentiment"
     },
     "reg|lightgbm|20": {
       "feature_set": "core",
       "val_loss": 0.0017778557046171017,
       "core_loss": 0.0017778557046171017,
       "extended_loss": 0.0017819228196829838,
-      "argmin_set": "core"
+      "argmin_set": "core_sentiment"
     },
     "clf|logistic|60": {
-      "feature_set": "core_macro",
-      "val_loss": 0.5754439313492256,
+      "feature_set": "core_macro_asia_sentiment",
+      "val_loss": 0.574349910727627,
       "core_loss": 0.5874817198691868,
       "extended_loss": 0.5890149533397758,
-      "argmin_set": "core_macro"
+      "argmin_set": "core_macro_asia_sentiment"
     },
     "clf|xgboost|60": {
       "feature_set": "core_positioning",
@@ -174,18 +182,18 @@
       "argmin_set": "core_positioning"
     },
     "reg|linear|60": {
-      "feature_set": "core_macro",
-      "val_loss": 0.004058545335842409,
+      "feature_set": "core_macro_asia_sentiment",
+      "val_loss": 0.0040461807506269,
       "core_loss": 0.004295194338147155,
       "extended_loss": 0.004346176760934127,
-      "argmin_set": "core_macro"
+      "argmin_set": "core_macro_asia_sentiment"
     },
     "reg|xgboost|60": {
-      "feature_set": "core",
-      "val_loss": 0.0042539612266968944,
+      "feature_set": "core_asia_sentiment",
+      "val_loss": 0.004202545292943714,
       "core_loss": 0.0042539612266968944,
       "extended_loss": 0.004462988974046926,
-      "argmin_set": "core"
+      "argmin_set": "core_asia_sentiment"
     },
     "reg|lightgbm|60": {
       "feature_set": "core",
@@ -271,6 +279,42 @@
     {
       "horizon": 1,
       "task": "clf",
+      "model": "logistic",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.6852322923085502,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.6886255465330603,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.6851551434703375,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.6935847924836044,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
       "model": "xgboost",
       "feature_set": "core",
       "n_features": 50,
@@ -343,6 +387,42 @@
     {
       "horizon": 1,
       "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.6822439303855147,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.6884209552159595,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.6819344532560223,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.6818831099135096,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
       "model": "lightgbm",
       "feature_set": "core",
       "n_features": 50,
@@ -410,6 +490,42 @@
       "feature_set": "core_macro_positioning",
       "n_features": 66,
       "val_loss": 0.688603165421246,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.6820822122751053,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.6884922691187877,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.6823705842018256,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.6820006139400122,
       "n": 2769
     },
     {
@@ -487,6 +603,42 @@
     {
       "horizon": 1,
       "task": "reg",
+      "model": "linear",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.00011987831672644963,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.00012133696559955118,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.00011986622943155528,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.00011958685655179923,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
       "model": "xgboost",
       "feature_set": "core",
       "n_features": 50,
@@ -559,6 +711,42 @@
     {
       "horizon": 1,
       "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.00011855553860597776,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.0001212539659491061,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.00011855696990693146,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.00011854417279578158,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
       "model": "lightgbm",
       "feature_set": "core",
       "n_features": 50,
@@ -626,6 +814,42 @@
       "feature_set": "core_macro_positioning",
       "n_features": 66,
       "val_loss": 0.00012119052316363539,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.00011873624720719231,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.0001212350938963725,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.00011868384548241444,
+      "n": 2769
+    },
+    {
+      "horizon": 1,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.0001186902875272334,
       "n": 2769
     },
     {
@@ -703,6 +927,42 @@
     {
       "horizon": 5,
       "task": "clf",
+      "model": "logistic",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.6731543371300002,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.6730001879185977,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.6724271255441259,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.6744064153641509,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
       "model": "xgboost",
       "feature_set": "core",
       "n_features": 50,
@@ -775,6 +1035,42 @@
     {
       "horizon": 5,
       "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.6733196834201128,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.6738689485213397,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.6733636698587003,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.672306694468376,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
       "model": "lightgbm",
       "feature_set": "core",
       "n_features": 50,
@@ -842,6 +1138,42 @@
       "feature_set": "core_macro_positioning",
       "n_features": 66,
       "val_loss": 0.6728739395696032,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.6737555412999907,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.673784082389752,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.673828824129927,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.6724946266147932,
       "n": 2769
     },
     {
@@ -919,6 +1251,42 @@
     {
       "horizon": 5,
       "task": "reg",
+      "model": "linear",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.0005033949207717982,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.00050397818152433,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.0005032204033032994,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.0005057733167680904,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
       "model": "xgboost",
       "feature_set": "core",
       "n_features": 50,
@@ -991,6 +1359,42 @@
     {
       "horizon": 5,
       "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.0005025586249938375,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.000503046454598407,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.0005023386866661399,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.0005017396665106009,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
       "model": "lightgbm",
       "feature_set": "core",
       "n_features": 50,
@@ -1058,6 +1462,42 @@
       "feature_set": "core_macro_positioning",
       "n_features": 66,
       "val_loss": 0.0005041357960500787,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.0005040893597788332,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.0005048077605043739,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.0005039577677318842,
+      "n": 2769
+    },
+    {
+      "horizon": 5,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.0005038538666582215,
       "n": 2769
     },
     {
@@ -1135,6 +1575,42 @@
     {
       "horizon": 20,
       "task": "clf",
+      "model": "logistic",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.6388558085000898,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.6372949028735252,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.6368812056896324,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.6344030522276863,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
       "model": "xgboost",
       "feature_set": "core",
       "n_features": 50,
@@ -1207,6 +1683,42 @@
     {
       "horizon": 20,
       "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.638297708975718,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.6384622036143855,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.6383507143656222,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.6378201255849549,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
       "model": "lightgbm",
       "feature_set": "core",
       "n_features": 50,
@@ -1274,6 +1786,42 @@
       "feature_set": "core_macro_positioning",
       "n_features": 66,
       "val_loss": 0.6365186923745156,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.6374236514566217,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.638690656962831,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.6376359329528032,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.6371822292642714,
       "n": 2769
     },
     {
@@ -1351,6 +1899,42 @@
     {
       "horizon": 20,
       "task": "reg",
+      "model": "linear",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.0017700886737361849,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.0017668534326179903,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.0017655755036523075,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.0017577962999954727,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
       "model": "xgboost",
       "feature_set": "core",
       "n_features": 50,
@@ -1423,6 +2007,42 @@
     {
       "horizon": 20,
       "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.0017620112096979814,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.0017616806813020905,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.0017641920144566157,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.001768146550138646,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
       "model": "lightgbm",
       "feature_set": "core",
       "n_features": 50,
@@ -1490,6 +2110,42 @@
       "feature_set": "core_macro_positioning",
       "n_features": 66,
       "val_loss": 0.0017837020301114715,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.0017791108255197773,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.0017759187951941324,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.0017805791955014427,
+      "n": 2769
+    },
+    {
+      "horizon": 20,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.001785689066388183,
       "n": 2769
     },
     {
@@ -1567,6 +2223,42 @@
     {
       "horizon": 60,
       "task": "clf",
+      "model": "logistic",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.587334254429724,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.5832912214161327,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.5831644651371077,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "logistic",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.574349910727627,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
       "model": "xgboost",
       "feature_set": "core",
       "n_features": 50,
@@ -1639,6 +2331,42 @@
     {
       "horizon": 60,
       "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.582016815461091,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.5792947086940547,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.5789296350279419,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "xgboost",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.5789399644077488,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
       "model": "lightgbm",
       "feature_set": "core",
       "n_features": 50,
@@ -1706,6 +2434,42 @@
       "feature_set": "core_macro_positioning",
       "n_features": 66,
       "val_loss": 0.5849663407386845,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.5824044106209427,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.5817691913245867,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.5813082724757537,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "clf",
+      "model": "lightgbm",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.5811981201121619,
       "n": 2769
     },
     {
@@ -1783,6 +2547,42 @@
     {
       "horizon": 60,
       "task": "reg",
+      "model": "linear",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.004294408482508216,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.004263466033796243,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.004262722143382553,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "linear",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.0040461807506269,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
       "model": "xgboost",
       "feature_set": "core",
       "n_features": 50,
@@ -1855,6 +2655,42 @@
     {
       "horizon": 60,
       "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.004250092274058949,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.004220926021521709,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.004202545292943714,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "xgboost",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.004228299430492745,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
       "model": "lightgbm",
       "feature_set": "core",
       "n_features": 50,
@@ -1922,6 +2758,42 @@
       "feature_set": "core_macro_positioning",
       "n_features": 66,
       "val_loss": 0.0044177780543614405,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core_asia",
+      "n_features": 54,
+      "val_loss": 0.004179963802416265,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core_sentiment",
+      "n_features": 57,
+      "val_loss": 0.004197961977281357,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
+      "val_loss": 0.004216300538980153,
+      "n": 2769
+    },
+    {
+      "horizon": 60,
+      "task": "reg",
+      "model": "lightgbm",
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
+      "val_loss": 0.004240741853770215,
       "n": 2769
     }
   ]

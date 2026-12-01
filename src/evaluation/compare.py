@@ -192,6 +192,17 @@ def grouped_metric(w: pd.DataFrame, groups: pd.Series, task: str, cands: list[st
     return pd.DataFrame(rows).set_index("group").sort_index() if rows else pd.DataFrame()
 
 
+def holm_adjusted(pvals: dict[str, float]) -> dict[str, float]:
+    """p-valores ajustados por Holm-Bonferroni (control del error por comparaciones múltiples)."""
+    items = sorted(((k, (1.0 if v is None or np.isnan(v) else float(v))) for k, v in pvals.items()),
+                   key=lambda kv: kv[1])
+    m, out, running = len(items), {}, 0.0
+    for i, (k, p) in enumerate(items):
+        running = max(running, min(1.0, (m - i) * p))
+        out[k] = running
+    return out
+
+
 def select_production(long: pd.DataFrame) -> dict:
     """Selección por horizonte usando SOLO la ventana de validación.
 
@@ -208,19 +219,20 @@ def select_production(long: pd.DataFrame) -> dict:
         ll_vec = {c: _logloss_vec(wc[c].values, y) for c in candidates(wc)}
         ref_c = best_baseline(wc, "clf")
         clf, clf_p = ref_c, np.nan
+        adj_c = holm_adjusted({c: diebold_mariano(ll_vec[c], ll_vec[ref_c], h)["p_value"]
+                               for c in ll_vec if not is_baseline(c)})
         for c in sorted((c for c in ll_vec if not is_baseline(c)), key=lambda c: ll_vec[c].mean()):
-            dm = diebold_mariano(ll_vec[c], ll_vec[ref_c], h)
-            if ll_vec[c].mean() < ll_vec[ref_c].mean() and dm["p_value"] < max_p:
-                clf, clf_p = c, dm["p_value"]
+            if ll_vec[c].mean() < ll_vec[ref_c].mean() and adj_c[c] < max_p:
+                clf, clf_p = c, adj_c[c]
                 break
         wr = wide(long, h, "reg", vs, ve)
         se = {c: (wr["y"].values - wr[c].values) ** 2 for c in candidates(wr)}
         ref_r = best_baseline(wr, "reg")
         reg, reg_p = ref_r, np.nan
+        adj_r = holm_adjusted({c: diebold_mariano(se[c], se[ref_r], h)["p_value"] for c in se if not is_baseline(c)})
         for c in sorted((c for c in se if not is_baseline(c)), key=lambda c: se[c].mean()):
-            dm = diebold_mariano(se[c], se[ref_r], h)
-            if se[c].mean() < se[ref_r].mean() and dm["p_value"] < max_p:
-                reg, reg_p = c, dm["p_value"]
+            if se[c].mean() < se[ref_r].mean() and adj_r[c] < max_p:
+                reg, reg_p = c, adj_r[c]
                 break
         best_adv_c = min((c for c in ll_vec if not is_baseline(c)), key=lambda c: ll_vec[c].mean())
         best_adv_r = min((c for c in se if not is_baseline(c)), key=lambda c: se[c].mean())
@@ -232,7 +244,9 @@ def select_production(long: pd.DataFrame) -> dict:
                   "reg_model": reg, "reg_val_mse": float(se[reg].mean()), "reg_best_baseline": ref_r,
                   "reg_dm_p_vs_baseline": reg_p, "reg_best_advanced": best_adv_r,
                   "clf_is_baseline": is_baseline(clf), "reg_is_baseline": is_baseline(reg),
-                  "rule": f"mejor baseline salvo mejora significativa de un avanzado (DM p < {max_p})"}
+                  "n_candidates_clf": len(adj_c), "n_candidates_reg": len(adj_r),
+                  "rule": (f"mejor baseline salvo mejora significativa de un avanzado (DM p ajustado por Holm "
+                           f"< {max_p} sobre todos los candidatos avanzados)")}
     return sel
 
 

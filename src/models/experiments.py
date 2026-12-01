@@ -229,8 +229,14 @@ def stage_final(data: pd.DataFrame | None = None) -> pd.DataFrame:
     b_parts, b_meta = blockb.final_candidates(data, folds)
     parts += b_parts
     meta.update(b_meta)
+    from src.models import blockc
+    c_parts, c_meta = blockc.final_candidates(data, folds)
+    parts += c_parts
+    meta.update(c_meta)
     long = pd.concat(parts, ignore_index=True)
     long = pd.concat([long] + blockb.combination_candidates(long), ignore_index=True)
+    long = pd.concat([long] + blockc.dist_candidates(long), ignore_index=True)
+    long = pd.concat([long] + blockc.stack_candidates(long), ignore_index=True)
     bt_dir = path("data_processed") / "backtest"
     bt_dir.mkdir(parents=True, exist_ok=True)
     write_parquet(long, bt_dir / "oos_predictions.parquet")

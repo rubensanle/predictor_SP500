@@ -219,6 +219,73 @@ def _positioning_pit(panel_index: pd.DatetimeIndex) -> tuple[pd.DataFrame | None
     return pd.DataFrame(out, index=panel_index), rep
 
 
+def _asia_overnight(panel_index: pd.DatetimeIndex, intl_dir) -> tuple[pd.DataFrame | None, dict]:
+    """Retorno de cada mercado asiático en su primera sesión POSTERIOR al cierre de EE. UU. en t.
+
+    Solo se usa si esa sesión cerró antes de la ejecución del flujo diario (siguiente día laborable a las
+    09:00 de Madrid): el dato está disponible en el momento de predecir, pero NO al cierre de t. Las
+    predicciones que lo usan son, por tanto, estimaciones hechas antes de la apertura de Nueva York.
+    """
+    markets = get_sources().get("asia_overnight", {}).get("markets", {})
+    out, rep = {}, {}
+    run_date = (pd.Series(panel_index, index=panel_index) + pd.offsets.BDay(1)).values
+    for m in markets:
+        p = intl_dir / f"{m}.parquet"
+        if not p.exists():
+            rep[m] = {"status": "missing"}
+            continue
+        close = read_parquet(p)["close"].sort_index()
+        dates = close.index.values
+        prev_pos = np.searchsorted(dates, panel_index.values, side="right") - 1
+        next_pos = prev_pos + 1
+        valid = (prev_pos >= 0) & (next_pos < len(dates))
+        nxt = dates[np.minimum(next_pos, len(dates) - 1)]
+        ok = valid & (nxt <= run_date)
+        ret = np.full(len(panel_index), np.nan)
+        ret[ok] = np.log(close.values[next_pos[ok]] / close.values[prev_pos[ok]])
+        out[f"asia_{m.lower()}_ret"] = ret
+        since = panel_index >= pd.Timestamp("1991-01-01")
+        rep[m] = {"status": "ok", "coverage_since_1991": round(float(np.isfinite(ret[since]).mean()), 3)}
+    if not out:
+        return None, rep
+    df = pd.DataFrame(out, index=panel_index)
+    df["asia_mean_ret"] = df.mean(axis=1, skipna=True)
+    return df, rep
+
+
+def _sentiment_pit(panel_index: pd.DatetimeIndex) -> tuple[pd.DataFrame | None, dict]:
+    """AAII (inversores particulares) y Livingston (economistas), alineados point-in-time."""
+    out, rep = {}, {}
+    p = interim_path("aaii", "AAII_SENTIMENT")
+    if p.exists():
+        a = read_parquet(p).sort_index()
+        bb = a["bullish"] - a["bearish"]
+        vals = pd.DataFrame({"bull_bear": bb, "bull_bear_ma8": bb.rolling(8, min_periods=6).mean(),
+                             "bullish": a["bullish"],
+                             "bull_bear_z52": (bb - bb.rolling(52, min_periods=40).mean()) /
+                             bb.rolling(52, min_periods=40).std()}, index=a.index)
+        al = pit_align(vals, pd.Series(a.index), panel_index)  # publicado el jueves: utilizable el viernes
+        for c in vals.columns:
+            out[f"aaii_{c}"] = al[c]
+        rep["AAII"] = {"status": "ok", "surveys": int(len(a)), "first": str(a.index.min().date()),
+                       "last": str(a.index.max().date())}
+    p = interim_path("livingston", "LIVINGSTON_SP500")
+    if p.exists():
+        lv = read_parquet(p).sort_index()
+        vals = pd.DataFrame({"exp_12m": lv["fcst_12m"] / lv["base_level"] - 1,
+                             "exp_6m": lv["fcst_6m"] / lv["base_level"] - 1, "fcst_12m": lv["fcst_12m"]},
+                            index=lv.index)
+        available = pd.Series(lv.index + pd.offsets.MonthEnd(0))  # resultados publicados durante el mes
+        al = pit_align(vals, available, panel_index)
+        for c in vals.columns:
+            out[f"liv_{c}"] = al[c]
+        rep["LIVINGSTON"] = {"status": "ok", "surveys": int(len(lv)), "first": str(lv.index.min().date()),
+                             "last": str(lv.index.max().date())}
+    if not out:
+        return None, rep
+    return pd.DataFrame(out, index=panel_index), rep
+
+
 def build_processed(now_utc: pd.Timestamp | None = None) -> dict:
     cfg = get_config()
     sources = get_sources()
@@ -328,14 +395,27 @@ def build_processed(now_utc: pd.Timestamp | None = None) -> dict:
             reports["intl"][sid] = {"status": "missing"}
             continue
         raw = read_parquet(p)
-        # Calendario propio: se eliminan solo fechas futuras (no se aplica el calendario NYSE).
-        today = pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
-        raw = raw[raw.index < today]
+        # Calendario propio: se eliminan fechas futuras y la sesión de hoy solo se conserva si ya cerró
+        # (los mercados asiáticos cierran antes de las 07:00 UTC; el resto no se usa en tiempo real).
+        now = pd.Timestamp.now(tz="UTC").tz_localize(None) if now_utc is None else \
+            pd.Timestamp(now_utc).tz_convert("UTC").tz_localize(None)
+        asia_set = set(sources.get("asia_overnight", {}).get("markets", {}))
+        extra = pd.Timedelta(days=1) if (sid in asia_set and now.hour >= 7) else pd.Timedelta(0)
+        raw = raw[raw.index < now.normalize() + extra]
         raw = raw[~raw.index.duplicated(keep="last")].sort_index()
         raw = raw[raw["close"] > 0]
         write_parquet(raw[["close"]], intl_dir / f"{sid}.parquet")
         reports["intl"][sid] = {"status": "ok", "rows": int(len(raw)), "first": str(raw.index.min().date()),
                                 "last": str(raw.index.max().date())}
+
+    asia, asia_rep = _asia_overnight(panel_index, intl_dir)
+    reports["asia_overnight"] = asia_rep
+    if asia is not None:
+        write_parquet(asia, proc / "asia_overnight.parquet")
+    sent, sent_rep = _sentiment_pit(panel_index)
+    reports["sentiment"] = sent_rep
+    if sent is not None:
+        write_parquet(sent, proc / "sentiment.parquet")
 
     data_version = dataframe_hash(panel)[:12]
     reports["data_version"] = data_version

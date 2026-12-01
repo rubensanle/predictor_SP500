@@ -1,0 +1,59 @@
+{
+  "generated_at_utc": "2026-12-01T22:58:41Z",
+  "best": {
+    "clf|asia_logistic|1": {
+      "params": {
+        "C": 0.01
+      },
+      "tuning_loss": 0.6884233625326837
+    },
+    "reg|asia_linear|1": {
+      "params": {
+        "alpha": 0.1
+      },
+      "tuning_loss": 0.00019281327450398978
+    },
+    "clf|asia_logistic|5": {
+      "params": {
+        "C": 0.001
+      },
+      "tuning_loss": 0.6992169453814626
+    },
+    "reg|asia_linear|5": {
+      "params": {
+        "alpha": 10000.0
+      },
+      "tuning_loss": 0.0007753029429220028
+    },
+    "clf|asia_logistic|20": {
+      "params": {
+        "C": 0.001
+      },
+      "tuning_loss": 0.7007696451582972
+    },
+    "reg|asia_linear|20": {
+      "params": {
+        "alpha": 10000.0
+      },
+      "tuning_loss": 0.002797704557760736
+    },
+    "clf|asia_logistic|60": {
+      "params": {
+        "C": 0.001
+      },
+      "tuning_loss": 0.7768115998150898
+    },
+    "reg|asia_linear|60": {
+      "params": {
+        "alpha": 10000.0
+      },
+      "tuning_loss": 0.008530025533478473
+    }
+  },
+  "features": [
+    "asia_mean_ret",
+    "asia_n225_ret",
+    "asia_asx_ret",
+    "asia_ks11_ret"
+  ]
+}

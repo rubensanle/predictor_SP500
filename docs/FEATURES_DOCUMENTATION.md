@@ -2,8 +2,8 @@
 
 > Generado automáticamente por `python -m scripts.build_dataset` (fuente: `reports/feature_catalog.json` y `src/features/engineering.py`).
 
-- Versión del dataset: **`091a91296ab5`** (datos `e23ca0f1e507`)
-- Número de variables: **89**
+- Versión del dataset: **`a7d0caa16433`** (datos `19978d36e1c3`)
+- Número de variables: **100**
 
 ## Principios
 
@@ -37,6 +37,8 @@
 | `macro` | Macro point-in-time (primera publicación ALFRED): inflación, empleo, actividad, condiciones financieras. |
 | `credit_fred` | Spread Baa-Tesoro y breakeven de inflación (FRED, series diarias no revisadas). |
 | `positioning` | Posicionamiento: especuladores en futuros del S&P 500 (CFTC COT) y deuda en margen (FINRA). |
+| `asia_overnight` | Sesión asiática (Nikkei, ASX, Kospi) posterior al cierre de EE. UU.: disponible al ejecutar el flujo antes de la apertura de Nueva York (nowcast). |
+| `sentiment` | Opiniones: sentimiento de inversores particulares (AAII) y previsiones del S&P 500 de economistas (Livingston). |
 
 ## Catálogo de variables
 
@@ -131,6 +133,17 @@
 | `cot_nc_net_chg_4w` | positioning | CFTC COT | semanal | cambio de la posición neta en 4 semanas | 4 semanas | sesión siguiente a la publicación (viernes tras el martes del dato) | 1986-03-18 | 0.0 | NaN antes de 1987 (COT) / 1998 (FINRA) |
 | `margin_debt_yoy` | positioning | FINRA | mensual | Δ12 meses de log(deuda en margen) | 12 meses | fin de mes + 50 días (conservador) | 1998-03-23 | 20.18 | NaN antes de 1987 (COT) / 1998 (FINRA) |
 | `margin_debt_chg_3m` | positioning | FINRA | mensual | Δ3 meses de log(deuda en margen) | 3 meses | fin de mes + 50 días (conservador) | 1997-06-20 | 18.09 | NaN antes de 1987 (COT) / 1998 (FINRA) |
+| `asia_n225_ret` | asia_overnight | Yahoo (índices asiáticos) | diaria | log-retorno de Nikkei 225 en su primera sesión posterior al cierre de EE. UU. en t | 1 sesión | siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t) | 1965-01-05 | 5.87 | NaN si esa sesión no había cerrado a la hora de ejecución (festivos) |
+| `asia_asx_ret` | asia_overnight | Yahoo (índices asiáticos) | diaria | log-retorno de S&P/ASX 200 en su primera sesión posterior al cierre de EE. UU. en t | 1 sesión | siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t) | 1992-11-23 | 7.62 | NaN si esa sesión no había cerrado a la hora de ejecución (festivos) |
+| `asia_ks11_ret` | asia_overnight | Yahoo (índices asiáticos) | diaria | log-retorno de KOSPI en su primera sesión posterior al cierre de EE. UU. en t | 1 sesión | siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t) | 1996-12-11 | 21.49 | NaN si esa sesión no había cerrado a la hora de ejecución (festivos) |
+| `asia_mean_ret` | asia_overnight | Yahoo (índices asiáticos) | diaria | log-retorno de media de los mercados asiáticos en su primera sesión posterior al cierre de EE. UU. en t | 1 sesión | siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t) | 1965-01-05 | 0.61 | NaN si esa sesión no había cerrado a la hora de ejecución (festivos) |
+| `aaii_bull_bear` | sentiment | AAII | semanal | % alcistas - % bajistas | semanal | viernes tras la publicación del jueves | 1987-07-27 | 0.0 | NaN antes de 1987 (AAII) / 1990 (Livingston) |
+| `aaii_bull_bear_ma8` | sentiment | AAII | semanal | media de 8 semanas de alcistas - bajistas | 8 semanas | viernes tras la publicación del jueves | 1987-08-31 | 0.0 | NaN antes de 1987 (AAII) / 1990 (Livingston) |
+| `aaii_bullish` | sentiment | AAII | semanal | % de inversores alcistas | semanal | viernes tras la publicación del jueves | 1987-07-27 | 0.0 | NaN antes de 1987 (AAII) / 1990 (Livingston) |
+| `aaii_bull_bear_z52` | sentiment | AAII | semanal | z-score de 52 semanas de alcistas - bajistas | 52 semanas | viernes tras la publicación del jueves | 1988-04-25 | 0.0 | NaN antes de 1987 (AAII) / 1990 (Livingston) |
+| `liv_exp_12m` | sentiment | Livingston (Fed Filadelfia) | semestral | previsión mediana a 12 meses / nivel base - 1 | semestral | desde el fin del mes de la encuesta (junio/diciembre) | 1991-01-02 | 0.0 | NaN antes de 1987 (AAII) / 1990 (Livingston) |
+| `liv_exp_6m` | sentiment | Livingston (Fed Filadelfia) | semestral | previsión mediana a 6 meses / nivel base - 1 | semestral | desde el fin del mes de la encuesta (junio/diciembre) | 1991-01-02 | 0.0 | NaN antes de 1987 (AAII) / 1990 (Livingston) |
+| `liv_target_gap_12m` | sentiment | Livingston (Fed Filadelfia) | semestral | previsión a 12 meses / cierre actual - 1 | semestral | desde el fin del mes de la encuesta (junio/diciembre) | 1991-01-02 | 0.0 | NaN antes de 1987 (AAII) / 1990 (Livingston) |
 
 ## Estadísticas de los objetivos
 

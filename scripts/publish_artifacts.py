@@ -1,7 +1,9 @@
 """Publica en el repositorio remoto SOLO los artefactos derivados que necesita la app desplegada.
 
 Se usa en el despliegue de Streamlit Community Cloud: el cálculo se hace en local (con la clave de FRED en
-.env) y la app en la nube solo lee estos ficheros. Nunca se publican datos brutos de los proveedores.
+.env) y la app en la nube solo lee estos ficheros. El repositorio es PÚBLICO: nunca se publican datos brutos
+ni series históricas de los proveedores (cierres, VIX, retornos diarios del backtest), solo resultados propios
+(predicciones registradas, métricas agregadas, salud y metadatos del modelo).
 
 Requiere: remoto `origin` configurado y SP500_PUBLISH=1 en el entorno o en .env.
 Uso:
@@ -21,9 +23,7 @@ log = get_logger("publish_artifacts")
 
 ARTIFACTS = [
     "data/predictions/predictions.db",
-    "data/processed/app_snapshot.parquet",
     "data/processed/last_observation.json",
-    "data/processed/backtest/oos_predictions.parquet",
     "reports/metrics_summary.json",
     "reports/risk_summary.json",
     "reports/feature_catalog.json",

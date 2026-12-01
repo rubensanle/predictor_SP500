@@ -2,9 +2,9 @@
 
 > Informe generado automáticamente por `python -m scripts.build_dataset` a partir de `reports/data_quality.json`. No editar a mano: se sobrescribe en cada ejecución.
 
-- Generado (UTC): **2026-12-01T22:49:03Z**
+- Generado (UTC): **2026-12-01T22:55:57Z**
 - Última sesión cerrada según calendario NYSE: **2026-12-01**
-- Versión de datos (hash del panel procesado): **`e23ca0f1e507`**
+- Versión de datos (hash del panel procesado): **`19978d36e1c3`**
 - Panel procesado: 19351 sesiones × 51 columnas (1950-01-03 → 2026-12-01)
 
 ## 1. Resumen por serie
@@ -175,9 +175,9 @@ Cada serie auxiliar se reindexa a las sesiones del ^GSPC con relleno hacia delan
 
 ### Comprobación de unidades de los rendimientos del Tesoro (se esperan % entre -1 y 20)
 
+- TYX: mín 0.937, máx 9.18, filas fuera de rango 0
 - FVX: mín 0.195, máx 9.1, filas fuera de rango 0
 - TNX: mín 0.499, máx 9.09, filas fuera de rango 0
-- TYX: mín 0.937, máx 9.18, filas fuera de rango 0
 - IRX: mín -0.105, máx 7.99, filas fuera de rango 0
 
 ## 6. Macro (FRED/ALFRED), EPU, FOMC, posicionamiento e índices internacionales
@@ -194,12 +194,11 @@ Cada serie auxiliar se reindexa a las sesiones del ^GSPC con relleno hacia delan
 - FOMC: status=ok, meetings=272, first=1994-02-04, last=2027-11-17
 - COT: status=ok, reports=1945, first=1986-01-15, last=2026-11-24, lag=sesión siguiente a fecha + 3 días (viernes)
 - MARGIN_DEBT: status=ok, months=358, first=1997-01-31, last=2026-10-31, lag=fin de mes + 50 días (conservador)
-- Índices internacionales (solo experimento de panel; calendario propio, sin alinear): DAX 9843 filas desde 1987-12-30, FTSE 10841 filas desde 1984-01-03, N225 15216 filas desde 1965-01-05, CAC 9335 filas desde 1990-03-01, TSX 11907 filas desde 1979-06-29, ASX 8602 filas desde 1992-11-23, HSI 9851 filas desde 1986-12-31, SMI 9055 filas desde 1990-11-09
+- Índices internacionales (solo experimento de panel; calendario propio, sin alinear): DAX 9843 filas desde 1987-12-30, FTSE 10841 filas desde 1984-01-03, N225 15216 filas desde 1965-01-05, CAC 9335 filas desde 1990-03-01, TSX 11907 filas desde 1979-06-29, ASX 8603 filas desde 1992-11-23, HSI 9851 filas desde 1986-12-31, SMI 9055 filas desde 1990-11-09, KS11 7376 filas desde 1996-12-11
 
 ## 7. Control de cambios en las fuentes
 
-Eventos registrados en `data/raw/source_changes.jsonl`: **46**.
-- 2026-12-01T22:45:46Z yahoo/HYG: value_revision (1 filas 2026-12-01..2026-12-01)
+Eventos registrados en `data/raw/source_changes.jsonl`: **47**.
 - 2026-12-01T22:45:47Z yahoo/LQD: value_revision (1 filas 2026-12-01..2026-12-01)
 - 2026-12-01T22:45:49Z yahoo/IEF: value_revision (1 filas 2026-12-01..2026-12-01)
 - 2026-12-01T22:45:50Z yahoo/TIP: value_revision (1 filas 2026-12-01..2026-12-01)
@@ -214,6 +213,7 @@ Eventos registrados en `data/raw/source_changes.jsonl`: **46**.
 - 2026-12-01T22:46:03Z yahoo/XLB: value_revision (1 filas 2026-12-01..2026-12-01)
 - 2026-12-01T22:46:04Z yahoo/XLU: value_revision (1 filas 2026-12-01..2026-12-01)
 - 2026-12-01T22:46:11Z yahoo/TSX: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T22:53:26Z yahoo/DXY: value_revision (1 filas 2026-12-01..2026-12-01)
 
 ## 8. Tratamiento de cada tipo de problema
 

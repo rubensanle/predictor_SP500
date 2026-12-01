@@ -24,6 +24,8 @@ FAMILY_DESCRIPTIONS = {
     "macro": "Macro point-in-time (primera publicación ALFRED): inflación, empleo, actividad, condiciones financieras.",
     "credit_fred": "Spread Baa-Tesoro y breakeven de inflación (FRED, series diarias no revisadas).",
     "positioning": "Posicionamiento: especuladores en futuros del S&P 500 (CFTC COT) y deuda en margen (FINRA).",
+    "asia_overnight": "Sesión asiática (Nikkei, ASX, Kospi) posterior al cierre de EE. UU.: disponible al ejecutar el flujo antes de la apertura de Nueva York (nowcast).",
+    "sentiment": "Opiniones: sentimiento de inversores particulares (AAII) y previsiones del S&P 500 de economistas (Livingston).",
 }
 
 
