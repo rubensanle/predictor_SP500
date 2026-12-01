@@ -1,6 +1,7 @@
 # Registra la tarea programada de Windows "SP500-Predictor-Daily":
-#   - lunes a viernes a las 08:30 (hora local, Madrid ~ 02:30 en Nueva York): los datos de la sesión anterior
-#     ya están publicados (Cboe publica el VIX después de las 17:30 ET) y aún no ha abierto la siguiente sesión.
+#   - lunes a viernes a las 09:00 (hora local, Madrid ~ 03:00 en Nueva York): los datos de la sesión anterior
+#     ya están publicados (Cboe publica el VIX después de las 17:30 ET), ya han cerrado Tokio, Sídney y Seúl
+#     (sesión asiática usada por el modelo a 1 sesión) y aún no ha abierto la siguiente sesión de Nueva York.
 #     El lunes procesa el cierre del viernes.
 #   - ejecuta el flujo diario y, si SP500_PUBLISH=1 en .env, publica los artefactos para la app desplegada.
 #   - si el equipo está apagado a esa hora, se ejecuta en cuanto esté disponible.
@@ -9,7 +10,7 @@
 $project = Split-Path -Parent $PSScriptRoot
 $python = Join-Path $project ".venv\Scripts\python.exe"
 $action = New-ScheduledTaskAction -Execute $python -Argument "-m scripts.scheduled_daily" -WorkingDirectory $project
-$trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Tuesday, Wednesday, Thursday, Friday -At 08:30
+$trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Tuesday, Wednesday, Thursday, Friday -At 09:00
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 1) `
     -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 Register-ScheduledTask -TaskName "SP500-Predictor-Daily" -Action $action -Trigger $trigger -Settings $settings `

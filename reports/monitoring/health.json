@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-01T22:49:16Z",
+  "generated_at_utc": "2026-12-01T23:33:42Z",
   "status": "warning",
   "predictions_allowed": true,
   "checks": [
     {
       "name": "ingestion",
       "status": "ok",
-      "message": "Última ingesta 2026-12-01T22:49:03Z: 51 series ok",
+      "message": "Última ingesta 2026-12-01T23:33:30Z: 54 series ok",
       "details": {}
     },
     {
@@ -33,9 +33,15 @@
       "details": {}
     },
     {
+      "name": "asia_session",
+      "status": "warning",
+      "message": "La sesión asiática posterior al último cierre aún no está disponible: las estimaciones de h=1,5,20,60 se calculan sin ella (ejecute el flujo después de las 08:00 de Madrid)",
+      "details": {}
+    },
+    {
       "name": "validation_range",
       "status": "ok",
-      "message": "0/79 variables del modelo fuera del rango histórico (p0,5-p99,5)",
+      "message": "0/77 variables del modelo fuera del rango histórico (p0,5-p99,5)",
       "details": {
         "out_of_range": {}
       }
@@ -43,28 +49,28 @@
     {
       "name": "drift",
       "status": "ok",
-      "message": "Deriva de distribución: PSI mediano 2.34 en las últimas 60 sesiones, percentil 17% de su historia (aviso si > 95 %)",
+      "message": "Deriva de distribución: PSI mediano 3.17 en las últimas 60 sesiones, percentil 32% de su historia (aviso si > 95 %)",
       "details": {
         "top_psi": {
           "y3m": 8.27999630270725,
           "cpi_yoy": 8.277645407296603,
+          "liv_exp_6m": 8.223183965569456,
+          "liv_exp_12m": 8.216977049896736,
+          "aaii_bull_bear_ma8": 7.4715620031438075,
           "skew_level": 7.392952832431415,
           "baa10y": 7.2933396822666845,
-          "payems_chg_3m": 6.895349340555608,
-          "unrate": 6.856133605378524,
-          "y10y": 6.802558948428541,
-          "y3m_chg_60": 6.514159436835759
+          "payems_chg_3m": 6.895349340555608
         },
-        "psi_median": 2.341075670484531,
-        "historical_percentile": 0.16981132075471697
+        "psi_median": 3.1734407447726842,
+        "historical_percentile": 0.32075471698113206
       }
     },
     {
       "name": "model",
       "status": "ok",
-      "message": "Modelo v20261201-126ad7dc entrenado con datos hasta 2026-12-01 (0 días)",
+      "message": "Modelo v20261201-38350da5 entrenado con datos hasta 2026-12-01 (1 días)",
       "details": {
-        "version": "v20261201-126ad7dc"
+        "version": "v20261201-38350da5"
       }
     },
     {

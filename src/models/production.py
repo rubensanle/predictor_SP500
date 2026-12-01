@@ -36,7 +36,9 @@ def _version_id(payload: dict) -> str:
 
 def _train(data: pd.DataFrame, model: str, task: str, h: int) -> dict:
     """Entrena un modelo con todos los objetivos vencidos. Devuelve artefacto + metadatos."""
-    from src.models import blockb
+    from src.models import blockb, blockc
+    if model in blockc.C_NAMES:
+        return blockc.train_c_part(data, model, task, h, _train)
     if model in blockb.B_NAMES:
         return blockb.train_b_part(data, model, task, h, _train)
     ycol = f"up_{h}" if task == "clf" else f"ret_{h}"
@@ -59,9 +61,33 @@ def _train(data: pd.DataFrame, model: str, task: str, h: int) -> dict:
             "train_end": str(rows.index.max().date()), "global_importance": global_importance(adapter, sample)}
 
 
+def _meta_clean(obj):
+    """Copia serializable de un artefacto: elimina modelos ajustados y objetos no JSON (recursivo)."""
+    if isinstance(obj, dict):
+        return {k: _meta_clean(v) for k, v in obj.items() if k not in ("adapter", "meta")}
+    if isinstance(obj, (list, tuple)):
+        return [_meta_clean(v) for v in obj]
+    if obj is None or isinstance(obj, (str, int, float, bool)):
+        return obj
+    if isinstance(obj, (np.integer, np.floating)):
+        return obj.item()
+    return str(type(obj).__name__)
+
+
+def uses_asia(part: dict | None) -> bool:
+    """True si el componente (o alguno de sus subcomponentes) usa variables de la sesión asiática."""
+    if not part:
+        return False
+    if any(str(f).startswith("asia_") for f in part.get("features", [])):
+        return True
+    subs = part.get("components", []) + part.get("signals", []) + [part.get("base"), part.get("mu")]
+    return any(uses_asia(sp) for sp in subs if isinstance(sp, dict))
+
+
 def _calibrator(long: pd.DataFrame, model: str, method: str, h: int) -> Calibrator | None:
     if method == "none" or model in ("zero", "hist_mean", "hist_mean_long"):
         return None
+    # Calibrador entrenado con TODAS las predicciones OOS vencidas del candidato (backtest walk-forward).
     df = long[(long["horizon"] == h) & (long["task"] == "clf") & (long["model"] == model) & long["y"].notna()]
     return Calibrator(method).fit(df["pred"].values, df["y"].values)
 
@@ -116,7 +142,7 @@ def train_production() -> dict:
         hs = summary.get("horizons", {}).get(str(h), {})
 
         def _m(d):
-            return {k: v for k, v in d.items() if k != "adapter"}
+            return _meta_clean(d)
 
         meta["horizons"][str(h)] = {
             "clf": _m(clf), "reg": _m(reg), "calibration": s["calibration"],
@@ -126,6 +152,9 @@ def train_production() -> dict:
                 "clf": _m(challenger["clf"]), "reg": _m(challenger["reg"]), "calibration": ch_cal,
                 "val_log_loss": ll[ch_c]},
             "risk": risk_parts[h][1] if h in risk_parts else None,
+            "nowcast": bool(uses_asia(clf) or uses_asia(reg) or
+                            (h in risk_parts and (uses_asia(risk_parts[h][0]["vol"]) or
+                                                  uses_asia(risk_parts[h][0]["crash"])))),
         }
         log.info("Producción h=%d: clf=%s(%s) reg=%s challenger=%s", h, s["clf_model"], s["calibration"],
                  s["reg_model"], ch_c if challenger else "-")

@@ -77,3 +77,56 @@ Se adopta **A + B, tal como lo decide el protocolo automático**:
 
 En la app, cada componente lleva su **propia etiqueta de confianza**, de modo que el usuario ve que el riesgo es
 fiable y la dirección no.
+
+---
+
+## Ronda 3 (2-dic-2026): más datos, opiniones y combinaciones, con control de comparaciones múltiples
+
+### Qué se añadió
+
+| Palanca | Detalle | ¿Disponible con histórico gratuito? |
+|---|---|---|
+| Sesión asiática posterior al cierre (*nowcast*) | Retorno del Nikkei, ASX y Kospi en su primera sesión tras el cierre de Nueva York en t. Solo se usa si esa sesión cerró antes de la ejecución del flujo (siguiente día laborable, 09:00 de Madrid) | Sí (Yahoo, desde 1965-1997) |
+| Opiniones: inversores particulares | AAII Sentiment Survey: % alcistas/bajistas, semanal desde 1987 | Sí (licencia de AAII: uso interno) |
+| Opiniones: economistas profesionales | Livingston Survey (Fed de Filadelfia): previsión mediana del S&P 500 a 6 y 12 meses, semestral | Sí (dominio público) |
+| Opiniones de brokers / gestores | Recomendaciones y precios objetivo de analistas, encuesta de gestores de BofA, NAAIM | **No**: de pago o sin descarga utilizable. No evaluable sin contratar datos |
+| Datos intradía | Hueco nocturno y retorno de sesión a partir del OHLC del ^GSPC | **No fiable**: en 1990-2009 la apertura coincide con el cierre anterior en el 64-77 % de los días |
+| Modelos nuevos | Solo-Asia (logística/Ridge), distribucional (Φ(μ̂/σ̂) con volatilidad HAR) y *stacking* walk-forward | — |
+| Control estadístico | Selección con corrección de **Holm** sobre los 39 candidatos avanzados de cada horizonte | — |
+
+### Resultado: el horizonte de 1 sesión supera al baseline ingenuo, en validación y en test
+
+Comparación con la frecuencia histórica de subidas (log loss; negativo = mejor; p de Diebold-Mariano):
+
+| Modelo a 1 sesión | Validación 2010-2020 | Test 2021-2026 |
+|---|---|---|
+| **Combinación calibrada (seleccionada por el protocolo, p Holm = 0,027 frente al mejor baseline)** | −1,45 % (p < 0,001), AUC 0,581 [0,560-0,605] | **−1,20 % (p = 0,024), AUC 0,580 [0,555-0,608], acierto 57,9 % (tasa de subidas 53,4 %)** |
+| Logística solo con la sesión asiática | −1,08 % (p < 0,001), AUC 0,575 | −1,24 % (p = 0,005), acierto 57,0 % |
+| Logística de referencia con variables asiáticas | −0,84 % (p < 0,001) | −1,04 % (p = 0,038) |
+| XGBoost | −0,99 % (p < 0,001), AUC 0,582 | −1,01 % (p < 0,001), AUC 0,576 |
+
+Retorno esperado a 1 sesión, R² frente a la media histórica:
+- validación: +0,016 a +0,057;
+- test: +0,011 a +0,018. XGBoost es significativo (p < 0,001); el Ridge solo-Asia, que el protocolo selecciona, no lo es (p = 0,49).
+
+**A 5, 20 y 60 sesiones ningún candidato supera al baseline tras la corrección de Holm.**
+- La sesión asiática no aporta a plazos largos.
+- El sentimiento AAII (contrario a 60 sesiones) y la macro mejoran algo la ablación de los modelos lineales, pero no lo suficiente.
+
+En el riesgo, la sesión asiática mejora la probabilidad de caída fuerte a 1 sesión (AUC en test 0,776 [0,69-0,84]) y la volatilidad a 5 sesiones (R² en test +0,364).
+
+### Lectura honesta
+
+- **La mejora es real y robusta.** Es muy significativa en validación, se confirma en un test que no intervino en la decisión y sobrevive a la corrección por 39 comparaciones.
+- **Su origen es la información, no la complejidad del modelo.** Una logística con 4 variables asiáticas logra casi lo mismo que la combinación de modelos.
+- **Es un *nowcast*.** La predicción debe emitirse antes de la apertura de Nueva York, después del cierre asiático. Esa información también está en los futuros del S&P 500, que cotizan por la noche, así que **no es una ineficiencia explotable**: es una estimación mejor informada que la hecha al cierre.
+- **La ventana de test se ha consultado en varias rondas** (sin decidir con ella). La prueba definitiva serán las predicciones registradas en vivo desde hoy.
+
+### Decisión
+
+- **A 1 sesión, dirección:** combinación calibrada (protocolo de validación con Holm).
+- **A 1 sesión, retorno:** Ridge solo-Asia (protocolo); su ventaja en test no es significativa.
+- **A 5, 20 y 60 sesiones:** sin cambios en la dirección.
+- **Riesgo:** caída fuerte a 1 sesión y volatilidad a 5 sesiones con XGBoost más la sesión asiática.
+- **Operación:** el flujo diario pasa a las **09:00 de Madrid**; la app marca las estimaciones que usan la sesión asiática y avisa si no estaba disponible.
+- **Confianza en la dirección a 1 sesión:** sube a **Moderada**. Supera con significación a la frecuencia histórica en validación y test, con el IC95 % del AUC por encima de 0,5. No llega a "Alta" porque frente al mejor baseline (la logística, que ya incluye la sesión asiática) la ventaja adicional en el test no es significativa.

@@ -2,7 +2,12 @@
 
 ## 1. Capacidad predictiva
 
-- **Dirección: no se ha demostrado ventaja predictiva** sobre referencias simples en ningún horizonte, ni
+- **Dirección a 1 sesión: mejora real pero de origen informativo.** Supera a la frecuencia histórica en validación
+  y test porque usa la sesión asiática posterior al cierre de Nueva York (*nowcast*). Solo es válida si la
+  predicción se emite antes de la apertura de EE. UU. Esa información también está en los futuros del S&P 500,
+  así que no es una oportunidad de inversión. Yahoo publica a veces el último cierre del Nikkei con retraso
+  (valor vacío): entonces la media asiática usa solo los mercados disponibles y la salud avisa.
+- **Dirección a 5-60 sesiones: no se ha demostrado ventaja predictiva** sobre referencias simples, ni
   siquiera con combinación de modelos, contracción, modelos parsimoniosos, historia desde 1953, panel de 9 índices,
   macro point-in-time, COT ni margen (ver `IMPROVEMENT_EXPERIMENTS.md`). Las probabilidades mostradas equivalen
   en la práctica a la frecuencia histórica de subidas o a logísticas muy regularizadas.
@@ -28,6 +33,9 @@
 - COT: la regla de publicación (+3 días) supone un pequeño adelanto de información durante los cierres del
   Gobierno de EE. UU. (oct-2013, dic-2018/ene-2019), cuando la CFTC publicó con semanas de retraso.
 - FINRA: no hay fechas de publicación históricas; se asume un retraso conservador de 50 días.
+- La ventana de test se ha consultado en varias rondas (diagnóstico exploratorio y comparación de resultados),
+  aunque nunca para decidir. La selección usa corrección de Holm por los 39 candidatos de cada horizonte.
+- AAII: datos con licencia de la asociación; solo se usan internamente y no se publican en el repositorio.
 - La ventana de test se consultó en un diagnóstico exploratorio antes de los bloques A y B. Las decisiones se
   tomaron solo con la validación, pero la confirmación definitiva serán las predicciones registradas en vivo.
 - Cboe publica el VIX del día después de las 17:30 ET; si el flujo se ejecuta antes, se usa el valor anterior

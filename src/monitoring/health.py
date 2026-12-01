@@ -165,6 +165,20 @@ def check_degradation(validation_log_loss: dict[int, float]) -> list[dict]:
     return out
 
 
+def check_asia(data: pd.DataFrame) -> list[dict]:
+    """Si algún modelo en producción usa la sesión asiática, debe estar disponible para la última sesión."""
+    prod = read_json(path("models") / "production.json")
+    meta = read_json(path("models") / prod["version"] / "metadata.json", {}) if prod else {}
+    nowcast_h = [h for h, m in meta.get("horizons", {}).items() if m.get("nowcast")]
+    if not nowcast_h:
+        return []
+    if "asia_mean_ret" in data and pd.notna(data["asia_mean_ret"].iloc[-1]):
+        return [_check("asia_session", "ok", "Sesión asiática posterior al último cierre disponible")]
+    return [_check("asia_session", "warning",
+                   "La sesión asiática posterior al último cierre aún no está disponible: las estimaciones de "
+                   f"h={','.join(nowcast_h)} se calculan sin ella (ejecute el flujo después de las 08:00 de Madrid)")]
+
+
 def check_model_age() -> list[dict]:
     prod = read_json(path("models") / "production.json")
     if not prod:
@@ -185,6 +199,7 @@ def run_health_checks(now_utc=None, features: list[str] | None = None) -> dict:
     if ds_path.exists():
         data = read_parquet(ds_path)
         checks += check_anomalies(data)
+        checks += check_asia(data)
         if features:
             checks += check_drift(data, features)
     checks += check_model_age()

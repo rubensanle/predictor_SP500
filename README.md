@@ -1,5 +1,7 @@
 # Sistema predictivo del S&P 500 (versión A)
 
+**App en vivo:** <https://predictor-sp500.streamlit.app> · actualización diaria automática (lunes a viernes, 09:00 de Madrid)
+
 Aplicación web **informativa y experimental** que estima, para 1, 5, 20 y 60 sesiones bursátiles, la
 probabilidad de subida/bajada del S&P 500, su retorno esperado y su **riesgo** (volatilidad esperada, rango
 probable del 80 % y probabilidad de caída fuerte), con un registro auditable de cada predicción y una
@@ -12,17 +14,21 @@ evaluación honesta frente a referencias simples.
 Protocolo: walk-forward anual, ajuste 2000-2009, selección 2010-2020, test 2021-2026.
 Detalle en [`docs/IMPROVEMENT_EXPERIMENTS.md`](docs/IMPROVEMENT_EXPERIMENTS.md).
 
-1. **Dirección: sin ventaja demostrada.** Ningún modelo avanzado supera de forma significativa a las referencias
-   simples. Se probaron GBM, combinación, contracción, el modelo parsimonioso, la historia desde 1953, el panel de
-   9 índices, la macro point-in-time, el COT y el margen. La confianza en la dirección es **Baja**.
-2. **Riesgo: predecible y fiable.** Volatilidad, rango del 80 % y caídas fuertes mejoran con claridad y de forma
+1. **Dirección a 1 sesión: supera al baseline.** Usa la sesión asiática posterior al cierre de Nueva York
+   (*nowcast* emitido antes de la apertura). Frente a la frecuencia histórica mejora el log loss un 1,45 % en
+   validación y un 1,20 % en test (p = 0,024), con AUC de 0,58 y un acierto del 57,9 % frente a un 53,4 % de
+   subidas. Confianza **Moderada**.
+2. **Dirección a 5-60 sesiones: sin ventaja demostrada.** Se probaron GBM, combinación, *stacking*, contracción,
+   el modelo parsimonioso, la historia desde 1953, el panel de 9 índices, la macro point-in-time, el COT, el margen,
+   el sentimiento AAII y las previsiones Livingston, todo con corrección por comparaciones múltiples. Confianza **Baja**.
+3. **Riesgo: predecible y fiable.** Volatilidad, rango del 80 % y caídas fuertes mejoran con claridad y de forma
    significativa a sus referencias, en validación y en test. Confianza **Alta** en 8 de 12 salidas.
 
 | h | Dirección: log loss en test (seleccionado / frecuencia histórica) | Volatilidad: R² en test frente a la referencia | Caída fuerte: AUC en test | Rango 80 %: cobertura en test |
 |---:|---|---:|---:|---:|
-| 1 | 0,6904 / 0,6910 | +0,11 | 0,77 | 81 % |
+| 1 | **0,6827 / 0,6910** (p = 0,024) | +0,11 | 0,78 | 81 % |
 | 5 | 0,6797 / 0,6797 | +0,37 | 0,73 | 80 % |
-| 20 | 0,6446 / 0,6473 | +0,41 | no seleccionado | 79 % |
+| 20 | 0,6492 / 0,6473 (peor en test) | +0,41 | no seleccionado | 79 % |
 | 60 | 0,5757 / 0,5757 | no seleccionado | no seleccionado | 79 % |
 
 ## Instalación

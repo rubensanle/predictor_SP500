@@ -1,9 +1,33 @@
 # DEPLOYMENT
 
-> Estado: el proyecto está **preparado** para desplegarse pero **no se ha desplegado** en ningún servicio
-> público: requiere decidir dónde, crear cuentas y, si los datos no deben ser públicos, control de acceso.
-> Verificado: ejecución local completa (pipeline + app + API) en Windows 11 / Python 3.12.
-> No verificado: Docker (no instalado en el equipo de desarrollo) y GitHub Actions (sin repositorio remoto).
+> **Estado (2-dic-2026): desplegado.**
+> - App pública: <https://predictor-sp500.streamlit.app> (Streamlit Community Cloud, Python 3.12, `app/streamlit_app.py`).
+> - Código: <https://github.com/rubensanle/predictor_SP500> (público, para portfolio).
+> - Cálculo diario en local: tarea de Windows `SP500-Predictor-Daily`, de lunes a viernes a las 09:00
+>   (`scripts/scheduled_daily.py`: flujo diario + publicación de artefactos).
+>
+> No verificado: Docker (no instalado en el equipo de desarrollo) y el workflow de GitHub Actions, que no se usa:
+> el cálculo se hace en local.
+
+## 0. Arquitectura del despliegue actual
+
+```
+Windows (tarea 09:00 L-V) ── run_daily (ingesta, features, salud, predicción, evaluación)
+        └── publish_artifacts ── git push (solo artefactos propios) ──► GitHub (público) ──► Streamlit Cloud
+```
+
+**Modo público.** Por las licencias de Yahoo y Cboe, el repositorio NO contiene datos de proveedores ni series
+históricas (cierres, VIX, retornos diarios del backtest). Solo contiene código, documentación, métricas agregadas
+y artefactos propios:
+- `predictions.db`;
+- `metrics_summary.json`;
+- `risk_summary.json`;
+- `health.json`;
+- metadatos del modelo.
+
+La app desplegada detecta la ausencia de series y muestra resúmenes en su lugar. La versión local muestra todo.
+Para cambiar qué se publica, edite `ARTIFACTS` en `scripts/publish_artifacts.py`. `SP500_PUBLISH=1` en `.env`
+activa la publicación.
 
 ## 1. Ejecución local (verificada)
 
@@ -15,11 +39,12 @@ cd C:\Users\34620\Desktop\predictorSP500
 .\.venv\Scripts\python.exe -m uvicorn src.api.main:app --port 8000  # API opcional: http://localhost:8000/docs
 ```
 
-Actualización diaria: `python -m scripts.run_daily` **por la mañana (hora de Madrid), antes de la apertura de
-Nueva York**, cuando ya están publicados todos los datos de la sesión anterior. El VIX de Cboe no estaba
+Actualización diaria: `python -m scripts.scheduled_daily` (o `run_daily` sin publicar) **a las 09:00 de Madrid,
+antes de la apertura de Nueva York y después del cierre de Tokio, Sídney y Seúl** (sesión asiática usada a
+1 sesión), cuando ya están publicados todos los datos de la sesión anterior. El VIX de Cboe no estaba
 disponible a las 17:30 ET del 1-dic-2026. Si se ejecuta antes, el sistema avisa y repite la descarga en la
 siguiente ejecución. Programación en Windows: `scripts/register_windows_task.ps1` (crea una tarea de martes a
-sábado a las 08:30; revisar antes de ejecutar). En Linux: `30 7 * * 2-6 cd /ruta && .venv/bin/python -m scripts.run_daily`.
+viernes a las 09:00; ya registrada). En Linux: `0 8 * * 1-5 cd /ruta && .venv/bin/python -m scripts.scheduled_daily`.
 
 ## 2. Variables de entorno y secretos
 

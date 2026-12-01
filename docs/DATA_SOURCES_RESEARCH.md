@@ -27,7 +27,12 @@ Fecha de la investigación: 1 de diciembre de 2026. Todas las comprobaciones de 
 | FRED API (api.stlouisfed.org) | series/observations | **OK con FRED_API_KEY** (configurada el 1-dic-2026): 8 series, primeras publicaciones ALFRED |
 | CFTC COT (informe legacy) | deacot1986_2016.zip + deacot{año}.zip | OK: S&P 500 (138741, desde 1986) + E-mini (13874A, desde 1997), 1.945 informes semanales |
 | FINRA margin statistics | margin-statistics.xlsx | OK: deuda en margen mensual desde ene-1997 |
-| Índices internacionales (Yahoo) | ^GDAXI, ^FTSE, ^N225, ^FCHI, ^GSPTSE, ^AXJO, ^HSI, ^SSMI | OK: desde 1965-1992 según el índice |
+| Índices internacionales (Yahoo) | ^GDAXI, ^FTSE, ^N225, ^FCHI, ^GSPTSE, ^AXJO, ^HSI, ^SSMI, ^KS11 | OK: desde 1965-1997 según el índice. El Nikkei, el ASX y el Kospi cierran antes de las 09:00 de Madrid → *nowcast* a 1 sesión |
+| AAII Sentiment (2-dic-2026) | sentiment.xls | OK: 2.050 encuestas semanales desde 1987 (requiere `xlrd`). Licencia de AAII: uso interno |
+| Livingston Survey | medians.xlsx, hoja SPIF | OK: previsión mediana del S&P 500 a 6 y 12 meses, semestral (72 encuestas con previsión a 12 meses desde 1990) |
+| NAAIM Exposure Index | naaim.org | Sin enlace de descarga utilizable (carga dinámica) → no evaluado |
+| Opiniones de analistas/brokers | — | Sin histórico gratuito point-in-time (I/B/E/S, FactSet, encuesta BofA: de pago) |
+| Intradía desde el OHLC del ^GSPC | Yahoo | Apertura = cierre anterior en el 64-77 % de los días de 1990-2009 → no fiable |
 | Federal Reserve FOMC | fomccalendars.htm + fomchistorical{año}.htm | OK. 272 reuniones programadas 1994-2027 (8 por año) |
 | Economic Policy Uncertainty | All_Daily_Policy_Data.csv | OK desde 1985. **Detectado**: valor congelado (10,92) del 1 al 30-nov-2026 |
 | fja05680/sp500 (GitHub) | constituyentes históricos | OK (lista de altas/bajas), pero sin precios de las empresas excluidas |

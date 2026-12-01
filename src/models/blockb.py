@@ -321,9 +321,12 @@ def train_b_part(data: pd.DataFrame, name: str, task: str, h: int, train_standar
             "train_end": str(data[data[ycol].notna()].index.max().date())}
 
 
-def predict_part(part: dict, x: pd.DataFrame, task: str) -> float:
-    """Predicción de un componente de producción (estándar o del bloque B) para una fila."""
+def predict_part(part: dict, x: pd.DataFrame, task: str, data: pd.DataFrame | None = None) -> float:
+    """Predicción de un componente de producción (estándar, bloque B o ronda 3) para una fila."""
     m = part["model"]
+    from src.models import blockc
+    if m in blockc.C_NAMES:
+        return blockc.predict_c_part(part, x, task, lambda p, xx, t: predict_part(p, xx, t, data), data)
     if m == "zero":
         return 0.5 if task == "clf" else 0.0
     if m in ("hist_mean", "hist_mean_long"):

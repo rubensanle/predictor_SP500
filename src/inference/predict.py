@@ -21,9 +21,9 @@ from src.utils.market_calendar import add_sessions
 log = get_logger(__name__)
 
 
-def _predict_one(part: dict, x: pd.DataFrame, task: str) -> float:
+def _predict_one(part: dict, x: pd.DataFrame, task: str, data: pd.DataFrame | None = None) -> float:
     from src.models.blockb import predict_part
-    return predict_part(part, x, task)
+    return predict_part(part, x, task, data)
 
 
 def _prob(art_clf: dict, cal, x: pd.DataFrame) -> float:
@@ -33,11 +33,18 @@ def _prob(art_clf: dict, cal, x: pd.DataFrame) -> float:
     return float(np.clip(p, 1e-3, 1 - 1e-3))
 
 
-def make_predictions(health: dict | None = None, now_utc: str | None = None) -> list[dict]:
-    """Calcula las predicciones de los 4 horizontes para la última fila del dataset."""
+def make_predictions(health: dict | None = None, now_utc: str | None = None,
+                     allow_missing_asia: bool = False) -> list[dict]:
+    """Calcula las predicciones de los 4 horizontes para la última fila del dataset.
+
+    Si un horizonte usa la sesión asiática posterior al cierre (nowcast) y esta aún no está disponible, la
+    predicción se marca 'deferred' y NO se registra: la ejecución de las 09:00 la registrará con la
+    información completa (el registro no admite duplicados por fecha, horizonte y versión).
+    """
     data = load_dataset()
     meta, arts = load_production()
     t = data.index.max()
+    asia_ok = "asia_mean_ret" in data.columns and pd.notna(data.loc[t, "asia_mean_ret"])
     x = data.loc[[t]]
     ref_price = float(data.loc[t, "close"])
     health = health or {}
@@ -55,6 +62,10 @@ def make_predictions(health: dict | None = None, now_utc: str | None = None) -> 
         if not allowed:
             rec.update({"status": "invalid", "invalid_reason": "Datos no fiables según la monitorización: "
                         + "; ".join(warnings)[:500]})
+            out.append(rec)
+            continue
+        if hm.get("nowcast") and not asia_ok and not allow_missing_asia:
+            rec.update({"status": "deferred", "invalid_reason": "Sesión asiática posterior al cierre aún no disponible"})
             out.append(rec)
             continue
         try:
@@ -90,6 +101,10 @@ def predict_and_register(health: dict | None = None) -> list[dict]:
     reg = PredictionRegistry()
     recs = make_predictions(health)
     for r in recs:
+        if r["status"] == "deferred":
+            r["id"], r["created"] = None, False
+            log.warning("Predicción h=%d aplazada: %s", r["horizon"], r["invalid_reason"])
+            continue
         rid, created = reg.insert(r)
         r["id"], r["created"] = rid, created
         log.info("Predicción h=%d as_of=%s status=%s p_up=%s nueva=%s", r["horizon"], r["as_of_date"], r["status"],

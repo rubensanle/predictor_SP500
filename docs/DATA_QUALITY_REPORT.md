@@ -2,9 +2,9 @@
 
 > Informe generado automáticamente por `python -m scripts.build_dataset` a partir de `reports/data_quality.json`. No editar a mano: se sobrescribe en cada ejecución.
 
-- Generado (UTC): **2026-12-01T22:55:57Z**
+- Generado (UTC): **2026-12-01T23:33:30Z**
 - Última sesión cerrada según calendario NYSE: **2026-12-01**
-- Versión de datos (hash del panel procesado): **`19978d36e1c3`**
+- Versión de datos (hash del panel procesado): **`85edfef365f7`**
 - Panel procesado: 19351 sesiones × 51 columnas (1950-01-03 → 2026-12-01)
 
 ## 1. Resumen por serie
@@ -39,9 +39,9 @@
 | XLU | yahoo | 11 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
 | VIX | cboe | 9327 | 0 | 9327 | 9327 | - | 1990-01-02 → 2026-11-30 |
 | SKEW | cboe | 9280 | 0 | 9280 | 9280 | - | 1990-01-02 → 2026-11-30 |
-| VIX9D | cboe | 4000 | 0 | 4000 | 4000 | - | 2011-01-04 → 2026-11-30 |
-| VIX3M | cboe | 4326 | 0 | 4326 | 4326 | - | 2009-09-18 → 2026-11-30 |
-| VVIX | cboe | 5157 | 0 | 5157 | 5157 | - | 2006-03-06 → 2026-11-30 |
+| VIX9D | cboe | 4001 | 0 | 4001 | 4001 | - | 2011-01-04 → 2026-12-01 |
+| VIX3M | cboe | 4327 | 0 | 4327 | 4327 | - | 2009-09-18 → 2026-12-01 |
+| VVIX | cboe | 5158 | 0 | 5158 | 5158 | - | 2006-03-06 → 2026-12-01 |
 
 ## 2. Diagnósticos de validación
 
@@ -165,9 +165,9 @@ Cada serie auxiliar se reindexa a las sesiones del ^GSPC con relleno hacia delan
 | XLU_adj_close | 0 | 0 | 0 |
 | VIX_close | 35 | 5 | 0 |
 | SKEW_close | 0 | 14 | 3 |
-| VIX9D_close | 0 | 1 | 0 |
-| VIX3M_close | 0 | 1 | 0 |
-| VVIX_close | 0 | 38 | 24 |
+| VIX9D_close | 0 | 0 | 0 |
+| VIX3M_close | 0 | 0 | 0 |
+| VVIX_close | 0 | 37 | 24 |
 
 ## 5. Consistencia entre series
 
@@ -175,10 +175,10 @@ Cada serie auxiliar se reindexa a las sesiones del ^GSPC con relleno hacia delan
 
 ### Comprobación de unidades de los rendimientos del Tesoro (se esperan % entre -1 y 20)
 
-- TYX: mín 0.937, máx 9.18, filas fuera de rango 0
 - FVX: mín 0.195, máx 9.1, filas fuera de rango 0
 - TNX: mín 0.499, máx 9.09, filas fuera de rango 0
 - IRX: mín -0.105, máx 7.99, filas fuera de rango 0
+- TYX: mín 0.937, máx 9.18, filas fuera de rango 0
 
 ## 6. Macro (FRED/ALFRED), EPU, FOMC, posicionamiento e índices internacionales
 
@@ -198,14 +198,7 @@ Cada serie auxiliar se reindexa a las sesiones del ^GSPC con relleno hacia delan
 
 ## 7. Control de cambios en las fuentes
 
-Eventos registrados en `data/raw/source_changes.jsonl`: **47**.
-- 2026-12-01T22:45:47Z yahoo/LQD: value_revision (1 filas 2026-12-01..2026-12-01)
-- 2026-12-01T22:45:49Z yahoo/IEF: value_revision (1 filas 2026-12-01..2026-12-01)
-- 2026-12-01T22:45:50Z yahoo/TIP: value_revision (1 filas 2026-12-01..2026-12-01)
-- 2026-12-01T22:45:51Z yahoo/RSP: value_revision (1 filas 2026-12-01..2026-12-01)
-- 2026-12-01T22:45:53Z yahoo/XLK: value_revision (1 filas 2026-12-01..2026-12-01)
-- 2026-12-01T22:45:54Z yahoo/XLF: value_revision (1 filas 2026-12-01..2026-12-01)
-- 2026-12-01T22:45:56Z yahoo/XLE: value_revision (1 filas 2026-12-01..2026-12-01)
+Eventos registrados en `data/raw/source_changes.jsonl`: **54**.
 - 2026-12-01T22:45:57Z yahoo/XLV: value_revision (1 filas 2026-12-01..2026-12-01)
 - 2026-12-01T22:45:58Z yahoo/XLY: value_revision (1 filas 2026-12-01..2026-12-01)
 - 2026-12-01T22:46:00Z yahoo/XLP: value_revision (1 filas 2026-12-01..2026-12-01)
@@ -214,6 +207,13 @@ Eventos registrados en `data/raw/source_changes.jsonl`: **47**.
 - 2026-12-01T22:46:04Z yahoo/XLU: value_revision (1 filas 2026-12-01..2026-12-01)
 - 2026-12-01T22:46:11Z yahoo/TSX: value_revision (1 filas 2026-12-01..2026-12-01)
 - 2026-12-01T22:53:26Z yahoo/DXY: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T23:29:16Z yahoo/DXY: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T23:29:17Z yahoo/GOLD: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T23:29:18Z yahoo/OIL: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T23:29:20Z yahoo/COPPER: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T23:29:41Z yahoo/DAX: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T23:29:46Z yahoo/CAC: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T23:29:52Z yahoo/SMI: value_revision (1 filas 2026-12-01..2026-12-01)
 
 ## 8. Tratamiento de cada tipo de problema
 

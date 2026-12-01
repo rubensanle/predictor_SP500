@@ -109,3 +109,45 @@ def test_registry_migration_adds_columns(tmp_path):
         cols = {r[1] for r in c.execute("PRAGMA table_info(predictions)")}
         n = c.execute("SELECT COUNT(*) FROM predictions").fetchone()[0]
     assert set(MIGRATIONS) <= cols and n == 1  # se conserva la fila existente
+
+
+def test_asia_overnight_uses_next_session_only_if_closed_before_run(tmp_path, monkeypatch):
+    """Para el cierre de EE. UU. en t se usa la primera sesión asiática POSTERIOR a t, solo si cerró antes de la
+    ejecución del flujo (siguiente día laborable a las 09:00 de Madrid)."""
+    from src.preprocessing import clean
+    monkeypatch.setattr(clean, "get_sources", lambda: {"asia_overnight": {"markets": {"N225": "06:30"}}})
+    idx = pd.DatetimeIndex(pd.to_datetime(["2024-01-04", "2024-01-05", "2024-01-08"]))  # jue, vie, lun
+    # Tokio: 4 (jue), 5 (vie), 9 (mar; el lunes 8 fue festivo en Japón)
+    close = pd.DataFrame({"close": [100.0, 101.0, 103.0]},
+                         index=pd.to_datetime(["2024-01-04", "2024-01-05", "2024-01-09"]))
+    close.to_parquet(tmp_path / "N225.parquet")
+    df, rep = clean._asia_overnight(idx, tmp_path)
+    r = df["asia_n225_ret"]
+    # jue 4: la sesión posterior es el vie 5 (<= día de ejecución vie 5) -> log(101/100)
+    assert r.loc["2024-01-04"] == pytest.approx(np.log(101 / 100))
+    # vie 5: el flujo se ejecuta el lunes 8, pero Tokio no abrió hasta el martes 9 -> no disponible
+    assert np.isnan(r.loc["2024-01-05"])
+    # lun 8: ejecución el martes 9 y Tokio cerró el 9 -> log(103/101)
+    assert r.loc["2024-01-08"] == pytest.approx(np.log(103 / 101))
+
+
+def test_holm_adjustment():
+    from src.evaluation.compare import holm_adjusted
+    adj = holm_adjusted({"a": 0.01, "b": 0.04, "c": 0.30, "d": float("nan")})
+    assert adj["a"] == pytest.approx(0.04) and adj["b"] == pytest.approx(0.12)
+    assert adj["c"] == pytest.approx(0.60) and adj["d"] == 1.0
+    assert all(adj[k] >= v for k, v in {"a": 0.01, "b": 0.04, "c": 0.30}.items())
+
+
+def test_stack_falls_back_to_hist_mean_without_history(monkeypatch):
+    from src.models import blockc
+    monkeypatch.setattr(blockc, "horizons", lambda: [5])
+    idx = pd.bdate_range("2000-01-03", periods=300)
+    rng = np.random.default_rng(1)
+    y = (rng.uniform(size=300) < 0.55).astype(float)
+    rows = [pd.DataFrame({"date": idx, "pred": np.full(300, 0.55) if m == "hist_mean" else rng.uniform(0.3, 0.7, 300),
+                          "y": y, "end_date": idx + pd.Timedelta(days=7), "fold": idx.year.astype(str),
+                          "horizon": 5, "task": "clf", "model": m}) for m in ("hist_mean", "logistic", "xgboost")]
+    out = blockc.stack_candidates(pd.concat(rows, ignore_index=True))
+    st = out[0]
+    np.testing.assert_allclose(st["pred"].values, 0.55)  # < 750 muestras pasadas: baseline

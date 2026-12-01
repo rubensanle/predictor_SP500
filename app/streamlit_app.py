@@ -130,10 +130,25 @@ with tab_dash:
                                     "Es un promedio estimado, no un objetivo: el resultado real puede ser negativo."),
                             unsafe_allow_html=True)
                 level = conf.get("level", "—")
+                vh = (conf.get("vs_hist_mean") or {}).get("test") or {}
+                vh_txt = ""
+                if meta.get("version") and show.get("model_version") != meta.get("version"):
+                    # Predicción emitida con una versión anterior del modelo: se muestra su propia confianza.
+                    level = show.get("confidence_level") or "—"
+                    vh = {}
+                    vh_txt = ("<br>Predicción emitida con la versión anterior del modelo; la próxima ejecución "
+                              "diaria usará la versión actual.")
+                if vh.get("p_value") is not None:
+                    vh_txt = (f"<br>Frente a la frecuencia histórica (test 2021-hoy): {ui.pct(vh['d_pct'] / 100, 2, True)}"
+                              f" de error (p = {vh['p_value']:.3f}).")
                 st.markdown(ui.card("Confianza en la dirección", ui.conf_span(level),
                                     f"Calibración histórica: <b>{ui.esc(conf.get('calibration', '—'))}</b> · "
-                                    f"Ventaja frente a referencias simples: {ui.esc(conf.get('skill', '—'))}."),
+                                    f"Ventaja frente a referencias simples: {ui.esc(conf.get('skill', '—'))}.{vh_txt}"),
                             unsafe_allow_html=True)
+            if (meta.get("horizons", {}).get(str(h)) or {}).get("nowcast"):
+                st.info("Esta estimación incorpora la **sesión asiática posterior al cierre de Nueva York** (Nikkei, "
+                        "ASX, Kospi), que se conoce antes de la apertura de EE. UU. Solo es válida si se consulta antes "
+                        "de esa apertura; parte de esa información ya se refleja en los futuros del S&P 500.")
             # ---- Bloque A: riesgo esperado (volatilidad, rango probable, caída fuerte)
             if pd.notna(show.get("vol_forecast")):
                 rconf = show.get("risk_confidence") or {}

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T22:15:07Z",
+  "generated_at_utc": "2026-12-01T23:08:23Z",
   "best": {
     "vol|har|1": {
       "params": {
@@ -20,6 +20,19 @@
       },
       "tuning_loss": 0.9641099963842034
     },
+    "vol|xgboost_asia|1": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 300,
+        "min_child_weight": 100
+      },
+      "tuning_loss": 0.959808559395188
+    },
     "crash|logit_vol|1": {
       "params": {
         "C": 0.01
@@ -38,6 +51,19 @@
         "min_child_weight": 20
       },
       "tuning_loss": 0.20170498684168503
+    },
+    "crash|xgboost_asia|1": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 100,
+        "min_child_weight": 20
+      },
+      "tuning_loss": 0.2011760439945051
     },
     "vol|har|5": {
       "params": {
@@ -58,6 +84,19 @@
       },
       "tuning_loss": 0.14586268038630804
     },
+    "vol|xgboost_asia|5": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 300,
+        "min_child_weight": 100
+      },
+      "tuning_loss": 0.145249820299736
+    },
     "crash|logit_vol|5": {
       "params": {
         "C": 0.01
@@ -76,6 +115,19 @@
         "min_child_weight": 20
       },
       "tuning_loss": 0.3243829788353886
+    },
+    "crash|xgboost_asia|5": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 100,
+        "min_child_weight": 20
+      },
+      "tuning_loss": 0.3200678390554513
     },
     "vol|har|20": {
       "params": {
@@ -96,6 +148,19 @@
       },
       "tuning_loss": 0.10348774894108545
     },
+    "vol|xgboost_asia|20": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 100,
+        "min_child_weight": 100
+      },
+      "tuning_loss": 0.10103183131299656
+    },
     "crash|logit_vol|20": {
       "params": {
         "C": 0.001
@@ -114,6 +179,19 @@
         "min_child_weight": 100
       },
       "tuning_loss": 0.40993871835149515
+    },
+    "crash|xgboost_asia|20": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 300,
+        "min_child_weight": 100
+      },
+      "tuning_loss": 0.40970953805344823
     },
     "vol|har|60": {
       "params": {
@@ -134,6 +212,19 @@
       },
       "tuning_loss": 0.12366640679419207
     },
+    "vol|xgboost_asia|60": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 3,
+        "n_estimators": 100,
+        "min_child_weight": 100
+      },
+      "tuning_loss": 0.12214433953995987
+    },
     "crash|logit_vol|60": {
       "params": {
         "C": 0.001
@@ -152,6 +243,19 @@
         "min_child_weight": 20
       },
       "tuning_loss": 0.4089670063903618
+    },
+    "crash|xgboost_asia|60": {
+      "params": {
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "max_depth": 2,
+        "n_estimators": 100,
+        "min_child_weight": 20
+      },
+      "tuning_loss": 0.4102256184060596
     }
   }
 }

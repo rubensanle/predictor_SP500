@@ -74,7 +74,7 @@ def main() -> int:
         log.info("6. Salud: %s (predicciones permitidas: %s)", health["status"], health["predictions_allowed"])
 
         recs = predict_and_register(health)
-        run["steps"]["predictions"] = [{"h": r["horizon"], "status": r["status"], "new": r["created"]} for r in recs]
+        run["steps"]["predictions"] = [{"h": r["horizon"], "status": r["status"], "new": r.get("created")} for r in recs]
 
         from src.utils.io import read_parquet
         data = read_parquet(path("data_processed") / "dataset.parquet")

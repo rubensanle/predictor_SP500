@@ -411,7 +411,8 @@ def train_risk_production(data: pd.DataFrame) -> dict[int, tuple[dict, dict]]:
                "crash_threshold": float(acfg()["crash_thresholds"][h])}
 
         def _m(p):
-            return {k: v for k, v in p.items() if k != "adapter"}
+            from src.models.production import _meta_clean
+            return _meta_clean(p)
 
         meta = {"vol": _m(vol), "crash": _m(crash), "range": rng, "crash_threshold": art["crash_threshold"],
                 "confidence": {"vol": hs["vol"]["confidence"], "crash": hs["crash"]["confidence"],

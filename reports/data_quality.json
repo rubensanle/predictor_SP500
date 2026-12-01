@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T22:55:57Z",
+  "generated_at_utc": "2026-12-01T23:33:30Z",
   "last_completed_session": "2026-12-01",
   "series": {
     "GSPC": {
@@ -1363,9 +1363,9 @@
     "VIX9D": {
       "provider": "cboe",
       "series_id": "VIX9D",
-      "raw_rows_last_snapshot": 4000,
+      "raw_rows_last_snapshot": 4001,
       "raw_duplicated_dates": 0,
-      "interim_rows": 4000,
+      "interim_rows": 4001,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1398,19 +1398,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 4000,
+      "valid_rows": 4001,
       "removed": {},
       "transformations": [],
-      "rows": 4000,
+      "rows": 4001,
       "first_date": "2011-01-04",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "VIX3M": {
       "provider": "cboe",
       "series_id": "VIX3M",
-      "raw_rows_last_snapshot": 4326,
+      "raw_rows_last_snapshot": 4327,
       "raw_duplicated_dates": 0,
-      "interim_rows": 4326,
+      "interim_rows": 4327,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1445,19 +1445,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 4326,
+      "valid_rows": 4327,
       "removed": {},
       "transformations": [],
-      "rows": 4326,
+      "rows": 4327,
       "first_date": "2009-09-18",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "VVIX": {
       "provider": "cboe",
       "series_id": "VVIX",
-      "raw_rows_last_snapshot": 5157,
+      "raw_rows_last_snapshot": 5158,
       "raw_duplicated_dates": 0,
-      "interim_rows": 5157,
+      "interim_rows": 5158,
       "missing_pct_interim": {
         "close": 0.0
       },
@@ -1491,12 +1491,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 5157,
+      "valid_rows": 5158,
       "removed": {},
       "transformations": [],
-      "rows": 5157,
+      "rows": 5158,
       "first_date": "2006-03-06",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     }
   },
   "alignment": {
@@ -1717,17 +1717,17 @@
     },
     "VIX9D_close": {
       "dates_outside_spx_calendar": 0,
-      "ffilled": 1,
+      "ffilled": 0,
       "missing_after_start": 0
     },
     "VIX3M_close": {
       "dates_outside_spx_calendar": 0,
-      "ffilled": 1,
+      "ffilled": 0,
       "missing_after_start": 0
     },
     "VVIX_close": {
       "dates_outside_spx_calendar": 0,
-      "ffilled": 38,
+      "ffilled": 37,
       "missing_after_start": 24
     }
   },
@@ -1747,11 +1747,6 @@
     }
   },
   "yield_units_check": {
-    "TYX": {
-      "min": 0.937,
-      "max": 9.18,
-      "out_of_range_rows": 0
-    },
     "FVX": {
       "min": 0.195,
       "max": 9.1,
@@ -1765,6 +1760,11 @@
     "IRX": {
       "min": -0.105,
       "max": 7.99,
+      "out_of_range_rows": 0
+    },
+    "TYX": {
+      "min": 0.937,
+      "max": 9.18,
       "out_of_range_rows": 0
     }
   },
@@ -1940,7 +1940,7 @@
       "last": "2026-06-01"
     }
   },
-  "data_version": "19978d36e1c3",
+  "data_version": "85edfef365f7",
   "panel": {
     "rows": 19351,
     "columns": 51,

@@ -152,3 +152,70 @@ def stack_candidates(long: pd.DataFrame) -> list[pd.DataFrame]:
             out.append(o.reset_index())
             log.info("stack h=%d %s con %s", h, task, cols)
     return out
+
+
+# ---------------------------------------------------------------------------------------------
+# Producción (se usa si algún candidato de la ronda 3 resulta seleccionado)
+# ---------------------------------------------------------------------------------------------
+
+C_NAMES = {"asia_logistic", "asia_linear", "dist", "stack"}
+
+
+def train_c_part(data: pd.DataFrame, name: str, task: str, h: int, train_standard) -> dict:
+    from src.models.factory import ModelAdapter
+    ycol = f"up_{h}" if task == "clf" else f"ret_{h}"
+    start = pd.Timestamp(get_config()["validation"]["train_start"])
+    if name in ("asia_logistic", "asia_linear"):
+        tuning = read_json(path("reports") / "experiments" / "tuning_c.json")
+        params, feats = tuning["best"][f"{task}|{name}|{h}"]["params"], tuning["features"]
+        rows = data[(data.index >= start) & data[ycol].notna()]
+        adapter = ModelAdapter(LIN[task], task, params, seed=int(get_config()["project"]["seed"])).fit(
+            rows[feats], rows[ycol])
+        return {"model": name, "adapter": adapter, "features": feats, "params": params, "n_train": int(len(rows)),
+                "train_end": str(rows.index.max().date())}
+    if name == "dist":
+        from src.models import risk
+        d = risk.add_risk_columns(data)
+        return {"model": name, "adapter": None, "features": [], "mu": train_standard(data, "linear", "reg", h),
+                "har": risk._train_part(d, "vol", "har", h), "h": h,
+                "train_end": str(data[data[ycol].notna()].index.max().date())}
+    if name == "stack":
+        long = read_parquet(path("data_processed") / "backtest" / "oos_predictions.parquet")
+        df = long[(long["horizon"] == h) & (long["task"] == task)]
+        piv = df.pivot_table(index="date", columns="model", values="pred")
+        cols = [c for c in ccfg()["stack_inputs"][task] if c in piv.columns]
+        piv = piv.dropna(subset=cols)
+        y = df.drop_duplicates("date").set_index("date")["y"].reindex(piv.index)
+        ok = y.notna()
+        X = piv.loc[ok, cols].values
+        if task == "clf":
+            X = np.log(np.clip(X, EPS, 1 - EPS) / (1 - np.clip(X, EPS, 1 - EPS)))
+            meta = LogisticRegression(C=ccfg()["stack_C"], max_iter=1000).fit(X, y[ok].astype(int))
+        else:
+            meta = Ridge(alpha=ccfg()["stack_alpha"]).fit(X, y[ok])
+        from src.models import blockb
+        comps = [train_c_part(data, c, task, h, train_standard) if c in C_NAMES else
+                 (blockb.train_b_part(data, c, task, h, train_standard) if c in blockb.B_NAMES else
+                  train_standard(data, c, task, h)) for c in cols]
+        return {"model": name, "adapter": None, "features": [], "components": comps, "meta": meta,
+                "inputs": cols, "train_end": comps[0]["train_end"]}
+    raise ValueError(f"Candidato desconocido: {name}")
+
+
+def predict_c_part(part: dict, x: pd.DataFrame, task: str, predict_any, data: pd.DataFrame | None = None) -> float:
+    m = part["model"]
+    if m in ("asia_logistic", "asia_linear"):
+        return float(part["adapter"].predict(x[part["features"]])[0])
+    if m == "dist":
+        from src.models import risk
+        mu = predict_any(part["mu"], x, "reg")
+        d = risk.add_risk_columns(data.tail(400)) if data is not None else x
+        sigma = float(np.exp(risk._predict_part(part["har"], d.iloc[[-1]])) * np.sqrt(part["h"] / 252))
+        return float(np.clip(norm.cdf(mu / sigma), EPS, 1 - EPS))
+    if m == "stack":
+        z = np.array([predict_any(c, x, task) for c in part["components"]], dtype=float).reshape(1, -1)
+        if task == "clf":
+            z = np.log(np.clip(z, EPS, 1 - EPS) / (1 - np.clip(z, EPS, 1 - EPS)))
+            return float(part["meta"].predict_proba(z)[0, 1])
+        return float(part["meta"].predict(z)[0])
+    raise ValueError(f"Candidato desconocido: {m}")

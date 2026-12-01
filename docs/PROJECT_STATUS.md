@@ -14,16 +14,16 @@ Registro del estado del proyecto por fases (actualizado el 1-dic-2026).
 | H. Registro histórico y explicabilidad | Hecho | `data/predictions/predictions.db`, SHAP/contribuciones lineales |
 | I. Aplicación web | Hecho y verificada en navegador (escritorio y móvil) | `app/streamlit_app.py` |
 | J. Automatización, tests, monitorización | Hecho | `scripts/run_daily.py`, 67 tests (66 sin red + 1 con descarga real, todos en verde), `docs/MONITORING.md` |
-| K. Despliegue y documentación | Preparado (no desplegado públicamente) | `Dockerfile`, `docker-compose.yml`, `.github/workflows`, `docs/DEPLOYMENT.md` |
+| K. Despliegue y documentación | **Desplegado**: <https://predictor-sp500.streamlit.app> (modo público) | `docs/DEPLOYMENT.md`, `scripts/publish_artifacts.py` |
 | Mejora — Bloque A (riesgo) | Hecho y adoptado | `src/models/risk.py`, `docs/RISK_REPORT.md`: confianza Alta en 8 de 12 salidas |
 | Mejora — Bloque B (dirección) | Hecho; solo se adoptan las nuevas fuentes donde la validación las justifica | `src/models/blockb.py`, `docs/IMPROVEMENT_EXPERIMENTS.md` |
+| Mejora — Ronda 3 | **Hecho: a 1 sesión se supera la frecuencia histórica en validación y test** (nowcast con la sesión asiática) | `src/models/blockc.py`, `docs/IMPROVEMENT_EXPERIMENTS.md` |
 
 ## Pendiente (requiere acción o decisión del usuario)
 
 1. ~~FRED_API_KEY~~: configurada el 1-dic-2026 en `.env`; macro evaluada.
-2. **Despliegue**: elegir entre local programado, Docker en VM o Streamlit Cloud + GitHub Actions
-   (`DEPLOYMENT.md`). Requiere cuentas del usuario; no se ha publicado nada.
-3. **Programar el flujo diario**: `scripts/register_windows_task.ps1` (martes a sábado, 08:30 de Madrid; no se ha registrado la tarea).
+2. ~~Despliegue~~: hecho el 2-dic-2026 (Streamlit Cloud + GitHub público, modo público).
+3. ~~Programar el flujo diario~~: tarea de Windows registrada (lunes a viernes, 09:00).
 4. **Experimentos premium** (opciones SPX, breadth sin sesgo): solo con autorización y presupuesto.
 
 ## Pendiente técnico (mejoras posibles, no bloqueantes)
@@ -50,3 +50,7 @@ Registro del estado del proyecto por fases (actualizado el 1-dic-2026).
 | 2026-12-01 | Macro y posicionamiento en los modelos que los justifican | Superan el umbral de parsimonia en la ablación |
 | 2026-12-01 | Flujo diario por la mañana (Madrid) | El VIX de Cboe se publica después de las 17:30 ET |
 | 2026-12-01 | Primera predicción evaluada en vivo | h=1 del 30-nov: P(subida) 52,5 %, resultado +0,81 %, dentro del rango |
+| 2026-12-02 | Repositorio público y despliegue en modo público | Portfolio; sin series de proveedores por licencias |
+| 2026-12-02 | Selección con corrección de Holm | 39 candidatos por horizonte: evitar falsos positivos |
+| 2026-12-02 | Nowcast con la sesión asiática a 1 sesión | Supera la frecuencia histórica en validación y test; flujo a las 09:00 |
+| 2026-12-02 | Intradía descartado | Aperturas de ^GSPC no fiables antes de 2010 |

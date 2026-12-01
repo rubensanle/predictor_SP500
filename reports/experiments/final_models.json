@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T22:20:26Z",
+  "generated_at_utc": "2026-12-01T23:12:15Z",
   "folds": [
     "2000",
     "2001",
@@ -148,8 +148,8 @@
       "params": {
         "C": 0.0001
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -200,7 +200,18 @@
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret",
+        "asia_mean_ret",
+        "aaii_bull_bear",
+        "aaii_bull_bear_ma8",
+        "aaii_bullish",
+        "aaii_bull_bear_z52",
+        "liv_exp_12m",
+        "liv_exp_6m",
+        "liv_target_gap_12m"
       ]
     },
     "clf|xgboost|1": {
@@ -214,8 +225,8 @@
         "n_estimators": 50,
         "min_child_weight": 20
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -266,7 +277,34 @@
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "cpi_yoy",
+        "unrate",
+        "unrate_chg_3m",
+        "payems_chg_3m",
+        "indpro_yoy",
+        "claims_yoy",
+        "nfci",
+        "nfci_chg_4w",
+        "baa10y",
+        "breakeven_10y",
+        "baa10y_chg_20",
+        "cot_nc_net_pct",
+        "cot_nc_net_z_156w",
+        "cot_nc_net_chg_4w",
+        "margin_debt_yoy",
+        "margin_debt_chg_3m",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret",
+        "asia_mean_ret",
+        "aaii_bull_bear",
+        "aaii_bull_bear_ma8",
+        "aaii_bullish",
+        "aaii_bull_bear_z52",
+        "liv_exp_12m",
+        "liv_exp_6m",
+        "liv_target_gap_12m"
       ]
     },
     "clf|lightgbm|1": {
@@ -280,8 +318,8 @@
         "n_estimators": 50,
         "min_child_samples": 100
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -332,7 +370,34 @@
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "cpi_yoy",
+        "unrate",
+        "unrate_chg_3m",
+        "payems_chg_3m",
+        "indpro_yoy",
+        "claims_yoy",
+        "nfci",
+        "nfci_chg_4w",
+        "baa10y",
+        "breakeven_10y",
+        "baa10y_chg_20",
+        "cot_nc_net_pct",
+        "cot_nc_net_z_156w",
+        "cot_nc_net_chg_4w",
+        "margin_debt_yoy",
+        "margin_debt_chg_3m",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret",
+        "asia_mean_ret",
+        "aaii_bull_bear",
+        "aaii_bull_bear_ma8",
+        "aaii_bullish",
+        "aaii_bull_bear_z52",
+        "liv_exp_12m",
+        "liv_exp_6m",
+        "liv_target_gap_12m"
       ]
     },
     "reg|zero|1": {
@@ -453,8 +518,8 @@
       "params": {
         "alpha": 100000.0
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -505,7 +570,34 @@
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "cpi_yoy",
+        "unrate",
+        "unrate_chg_3m",
+        "payems_chg_3m",
+        "indpro_yoy",
+        "claims_yoy",
+        "nfci",
+        "nfci_chg_4w",
+        "baa10y",
+        "breakeven_10y",
+        "baa10y_chg_20",
+        "cot_nc_net_pct",
+        "cot_nc_net_z_156w",
+        "cot_nc_net_chg_4w",
+        "margin_debt_yoy",
+        "margin_debt_chg_3m",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret",
+        "asia_mean_ret",
+        "aaii_bull_bear",
+        "aaii_bull_bear_ma8",
+        "aaii_bullish",
+        "aaii_bull_bear_z52",
+        "liv_exp_12m",
+        "liv_exp_6m",
+        "liv_target_gap_12m"
       ]
     },
     "reg|xgboost|1": {
@@ -519,8 +611,8 @@
         "n_estimators": 50,
         "min_child_weight": 100
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -571,7 +663,34 @@
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "cpi_yoy",
+        "unrate",
+        "unrate_chg_3m",
+        "payems_chg_3m",
+        "indpro_yoy",
+        "claims_yoy",
+        "nfci",
+        "nfci_chg_4w",
+        "baa10y",
+        "breakeven_10y",
+        "baa10y_chg_20",
+        "cot_nc_net_pct",
+        "cot_nc_net_z_156w",
+        "cot_nc_net_chg_4w",
+        "margin_debt_yoy",
+        "margin_debt_chg_3m",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret",
+        "asia_mean_ret",
+        "aaii_bull_bear",
+        "aaii_bull_bear_ma8",
+        "aaii_bullish",
+        "aaii_bull_bear_z52",
+        "liv_exp_12m",
+        "liv_exp_6m",
+        "liv_target_gap_12m"
       ]
     },
     "reg|lightgbm|1": {
@@ -585,8 +704,8 @@
         "n_estimators": 50,
         "min_child_samples": 100
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -637,7 +756,18 @@
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret",
+        "asia_mean_ret",
+        "aaii_bull_bear",
+        "aaii_bull_bear_ma8",
+        "aaii_bullish",
+        "aaii_bull_bear_z52",
+        "liv_exp_12m",
+        "liv_exp_6m",
+        "liv_target_gap_12m"
       ]
     },
     "clf|zero|5": {
@@ -1129,8 +1259,8 @@
         "n_estimators": 50,
         "min_child_weight": 100
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -1181,7 +1311,34 @@
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "cpi_yoy",
+        "unrate",
+        "unrate_chg_3m",
+        "payems_chg_3m",
+        "indpro_yoy",
+        "claims_yoy",
+        "nfci",
+        "nfci_chg_4w",
+        "baa10y",
+        "breakeven_10y",
+        "baa10y_chg_20",
+        "cot_nc_net_pct",
+        "cot_nc_net_z_156w",
+        "cot_nc_net_chg_4w",
+        "margin_debt_yoy",
+        "margin_debt_chg_3m",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret",
+        "asia_mean_ret",
+        "aaii_bull_bear",
+        "aaii_bull_bear_ma8",
+        "aaii_bullish",
+        "aaii_bull_bear_z52",
+        "liv_exp_12m",
+        "liv_exp_6m",
+        "liv_target_gap_12m"
       ]
     },
     "reg|lightgbm|5": {
@@ -1195,8 +1352,8 @@
         "n_estimators": 50,
         "min_child_samples": 400
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -1247,7 +1404,34 @@
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "cpi_yoy",
+        "unrate",
+        "unrate_chg_3m",
+        "payems_chg_3m",
+        "indpro_yoy",
+        "claims_yoy",
+        "nfci",
+        "nfci_chg_4w",
+        "baa10y",
+        "breakeven_10y",
+        "baa10y_chg_20",
+        "cot_nc_net_pct",
+        "cot_nc_net_z_156w",
+        "cot_nc_net_chg_4w",
+        "margin_debt_yoy",
+        "margin_debt_chg_3m",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret",
+        "asia_mean_ret",
+        "aaii_bull_bear",
+        "aaii_bull_bear_ma8",
+        "aaii_bullish",
+        "aaii_bull_bear_z52",
+        "liv_exp_12m",
+        "liv_exp_6m",
+        "liv_target_gap_12m"
       ]
     },
     "clf|zero|20": {
@@ -1368,8 +1552,8 @@
       "params": {
         "C": 0.0001
       },
-      "feature_set": "extended_macro",
-      "n_features": 79,
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -1404,10 +1588,6 @@
         "vrp_20",
         "skew_level",
         "skew_chg_20",
-        "vix_vix3m",
-        "vix9d_vix",
-        "vvix_level",
-        "vvix_vix",
         "y3m",
         "y10y",
         "term_10y_3m",
@@ -1420,20 +1600,6 @@
         "ndx_spx_rel_20",
         "rut_spx_rel_20",
         "rut_spx_rel_60",
-        "gold_ret_20",
-        "oil_ret_20",
-        "oil_ret_60",
-        "copper_gold_chg_60",
-        "hyg_ief_rel_20",
-        "hyg_ief_rel_60",
-        "lqd_ief_rel_20",
-        "tip_ief_rel_20",
-        "rsp_spy_rel_20",
-        "rsp_spy_rel_60",
-        "sector_pct_above_sma50",
-        "sector_pct_above_sma200",
-        "sector_dispersion_20",
-        "defensive_cyclical_20",
         "day_of_week",
         "month",
         "sessions_to_month_end",
@@ -1449,7 +1615,23 @@
         "nfci_chg_4w",
         "baa10y",
         "breakeven_10y",
-        "baa10y_chg_20"
+        "baa10y_chg_20",
+        "cot_nc_net_pct",
+        "cot_nc_net_z_156w",
+        "cot_nc_net_chg_4w",
+        "margin_debt_yoy",
+        "margin_debt_chg_3m",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret",
+        "asia_mean_ret",
+        "aaii_bull_bear",
+        "aaii_bull_bear_ma8",
+        "aaii_bullish",
+        "aaii_bull_bear_z52",
+        "liv_exp_12m",
+        "liv_exp_6m",
+        "liv_target_gap_12m"
       ]
     },
     "clf|xgboost|20": {
@@ -1712,8 +1894,8 @@
       "params": {
         "alpha": 100000.0
       },
-      "feature_set": "core_macro_positioning",
-      "n_features": 66,
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -1780,7 +1962,18 @@
         "cot_nc_net_z_156w",
         "cot_nc_net_chg_4w",
         "margin_debt_yoy",
-        "margin_debt_chg_3m"
+        "margin_debt_chg_3m",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret",
+        "asia_mean_ret",
+        "aaii_bull_bear",
+        "aaii_bull_bear_ma8",
+        "aaii_bullish",
+        "aaii_bull_bear_z52",
+        "liv_exp_12m",
+        "liv_exp_6m",
+        "liv_target_gap_12m"
       ]
     },
     "reg|xgboost|20": {
@@ -2033,8 +2226,8 @@
       "params": {
         "C": 0.0001
       },
-      "feature_set": "core_macro",
-      "n_features": 61,
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -2096,7 +2289,23 @@
         "nfci_chg_4w",
         "baa10y",
         "breakeven_10y",
-        "baa10y_chg_20"
+        "baa10y_chg_20",
+        "cot_nc_net_pct",
+        "cot_nc_net_z_156w",
+        "cot_nc_net_chg_4w",
+        "margin_debt_yoy",
+        "margin_debt_chg_3m",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret",
+        "asia_mean_ret",
+        "aaii_bull_bear",
+        "aaii_bull_bear_ma8",
+        "aaii_bullish",
+        "aaii_bull_bear_z52",
+        "liv_exp_12m",
+        "liv_exp_6m",
+        "liv_target_gap_12m"
       ]
     },
     "clf|xgboost|60": {
@@ -2359,8 +2568,8 @@
       "params": {
         "alpha": 100000.0
       },
-      "feature_set": "core_macro",
-      "n_features": 61,
+      "feature_set": "core_macro_asia_sentiment",
+      "n_features": 77,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -2422,7 +2631,23 @@
         "nfci_chg_4w",
         "baa10y",
         "breakeven_10y",
-        "baa10y_chg_20"
+        "baa10y_chg_20",
+        "cot_nc_net_pct",
+        "cot_nc_net_z_156w",
+        "cot_nc_net_chg_4w",
+        "margin_debt_yoy",
+        "margin_debt_chg_3m",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret",
+        "asia_mean_ret",
+        "aaii_bull_bear",
+        "aaii_bull_bear_ma8",
+        "aaii_bullish",
+        "aaii_bull_bear_z52",
+        "liv_exp_12m",
+        "liv_exp_6m",
+        "liv_target_gap_12m"
       ]
     },
     "reg|xgboost|60": {
@@ -2436,8 +2661,8 @@
         "n_estimators": 50,
         "min_child_weight": 100
       },
-      "feature_set": "core",
-      "n_features": 50,
+      "feature_set": "core_asia_sentiment",
+      "n_features": 61,
       "features": [
         "mom_12_1",
         "dist_sma20",
@@ -2488,7 +2713,18 @@
         "month",
         "sessions_to_month_end",
         "opex_week",
-        "pre_holiday"
+        "pre_holiday",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret",
+        "asia_mean_ret",
+        "aaii_bull_bear",
+        "aaii_bull_bear_ma8",
+        "aaii_bullish",
+        "aaii_bull_bear_z52",
+        "liv_exp_12m",
+        "liv_exp_6m",
+        "liv_target_gap_12m"
       ]
     },
     "reg|lightgbm|60": {
@@ -3348,6 +3584,102 @@
         "drawdown_52w"
       ],
       "family": "panel"
+    },
+    "clf|asia_logistic|1": {
+      "params": {
+        "C": 0.01
+      },
+      "features": [
+        "asia_mean_ret",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret"
+      ],
+      "feature_set": "asia"
+    },
+    "reg|asia_linear|1": {
+      "params": {
+        "alpha": 0.1
+      },
+      "features": [
+        "asia_mean_ret",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret"
+      ],
+      "feature_set": "asia"
+    },
+    "clf|asia_logistic|5": {
+      "params": {
+        "C": 0.001
+      },
+      "features": [
+        "asia_mean_ret",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret"
+      ],
+      "feature_set": "asia"
+    },
+    "reg|asia_linear|5": {
+      "params": {
+        "alpha": 10000.0
+      },
+      "features": [
+        "asia_mean_ret",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret"
+      ],
+      "feature_set": "asia"
+    },
+    "clf|asia_logistic|20": {
+      "params": {
+        "C": 0.001
+      },
+      "features": [
+        "asia_mean_ret",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret"
+      ],
+      "feature_set": "asia"
+    },
+    "reg|asia_linear|20": {
+      "params": {
+        "alpha": 10000.0
+      },
+      "features": [
+        "asia_mean_ret",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret"
+      ],
+      "feature_set": "asia"
+    },
+    "clf|asia_logistic|60": {
+      "params": {
+        "C": 0.001
+      },
+      "features": [
+        "asia_mean_ret",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret"
+      ],
+      "feature_set": "asia"
+    },
+    "reg|asia_linear|60": {
+      "params": {
+        "alpha": 10000.0
+      },
+      "features": [
+        "asia_mean_ret",
+        "asia_n225_ret",
+        "asia_asx_ret",
+        "asia_ks11_ret"
+      ],
+      "feature_set": "asia"
     }
   }
 }

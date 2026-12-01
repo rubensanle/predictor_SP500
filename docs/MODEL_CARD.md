@@ -7,7 +7,8 @@
 | Propósito | Estimación **informativa**, a 1, 5, 20 y 60 sesiones, de la probabilidad de subida/bajada del S&P 500, su retorno esperado y su **riesgo** (volatilidad, rango probable y caída fuerte) |
 | Usuarios | Persona no técnica que consulta una app web; no ejecuta operaciones ni recibe recomendaciones |
 | Fuera de alcance | Órdenes, gestión de carteras, recomendaciones personalizadas, garantías de rentabilidad |
-| Versión de producción | Ver `models/production.json` (`v20261201-126ad7dc`, datos hasta el 1-dic-2026) |
+| Versión de producción | Ver `models/production.json` (`v20261201-38350da5`, datos hasta el 1-dic-2026) |
+| Momento de la predicción | Siguiente día laborable a las 09:00 de Madrid, antes de la apertura de Nueva York y tras el cierre asiático (*nowcast*) |
 | Objetivo de dirección | R(t,h) = P(t+h)/P(t) − 1 con P = cierre de ^GSPC; "sube" si R > 0; R = 0 cuenta como "no sube" |
 | Objetivos de riesgo | Volatilidad realizada en t+1..t+h; rango de cuantiles 10-90 % de R(t,h); caída fuerte = R(t,h) < −2 / −3 / −5 / −10 % |
 | Selección | Solo con la validación 2010-2020; el test 2021-2026 no interviene en las decisiones |
@@ -21,10 +22,16 @@ modelo lo mejore en validación con significación (Diebold-Mariano, p < 0,10).
 
 | h | Probabilidad de subida | Retorno esperado | Confianza |
 |---:|---|---|---|
-| 1 | Logística L2 (C = 1e-4, 50 variables `core`) | Ridge (alpha = 1e5, `core`) | Baja |
+| 1 | **Combinación calibrada (sigmoide)** de frecuencia histórica, logística, XGBoost y LightGBM, con la sesión asiática posterior al cierre | Ridge solo con la sesión asiática (4 variables) | **Moderada** |
 | 5 | Frecuencia histórica expansiva | Ridge (alpha = 1e5, `core`) | Baja |
-| 20 | Logística L2 (C = 1e-4, 79 variables `extended_macro`) | Ridge (alpha = 1e5, `core_macro_positioning`, 66 variables) | Baja |
-| 60 | Frecuencia histórica expansiva | Ridge (alpha = 1e5, `core_macro`, 61 variables) | Baja |
+| 20 | Logística L2 (C = 1e-4, `core_macro_asia_sentiment`) | Ridge (alpha = 1e5, `core_macro_asia_sentiment`) | Baja |
+| 60 | Frecuencia histórica expansiva | Ridge (alpha = 1e5, `core_macro_asia_sentiment`) | Baja |
+
+A 1 sesión, la combinación supera a la frecuencia histórica:
+- validación: −1,45 % de log loss (p < 0,001);
+- test: −1,20 % (p = 0,024), AUC 0,58 [0,56-0,61] y acierto del 57,9 % frente a una tasa de subidas del 53,4 %.
+
+La seleccionó la validación con corrección de Holm sobre 39 candidatos. Es un *nowcast*: ver `IMPROVEMENT_EXPERIMENTS.md` (ronda 3) y `LIMITATIONS.md`.
 
 Para cada horizonte también se entrena un **challenger** (el mejor GBM en validación). La app lo muestra como
 "modelo experimental no seleccionado" y su predicción se registra para compararla en vivo.
@@ -33,8 +40,8 @@ Para cada horizonte también se entrena un **challenger** (el mejor GBM en valid
 
 | h | Volatilidad futura | Caída fuerte | Rango del 80 % | Confianza (vol / caída / rango) |
 |---:|---|---|---|---|
-| 1 | XGBoost (profundidad 2, 300 árboles) | XGBoost (< −2 %) | Escalado por la volatilidad HAR | Alta / Alta / Alta |
-| 5 | XGBoost (profundidad 2, 300 árboles) | Logística de volatilidad (< −3 %, C = 0,01) | Escalado por la volatilidad HAR | Alta / Alta / Alta |
+| 1 | XGBoost (profundidad 2, 300 árboles) | XGBoost con sesión asiática (< −2 %; AUC en test 0,776) | Escalado por la volatilidad HAR | Alta / Alta / Alta |
+| 5 | XGBoost con sesión asiática (R² en test +0,364) | Logística de volatilidad (< −3 %, C = 0,01) | Escalado por la volatilidad HAR | Alta / Alta / Alta |
 | 20 | HAR (Ridge alpha = 100 sobre log rv 5/20/60 y log VIX) | Frecuencia histórica (< −5 %) | Escalado por la volatilidad HAR | Alta / Baja / Alta |
 | 60 | Media histórica | Frecuencia histórica (< −10 %) | Cuantiles incondicionales | Baja / Baja / Moderada |
 
@@ -43,22 +50,24 @@ Para cada horizonte también se entrena un **challenger** (el mejor GBM en valid
 ### 3.1 Dirección
 Validación: 2010-2020 (2.769 sesiones). Test: 2021 → última fecha con el horizonte vencido (1.424-1.483 sesiones).
 
-| h | Ventana | Tasa de subidas | Seleccionado: log loss / Brier / ECE | Frecuencia histórica: log loss | Mejor avanzado: log loss (Δ, p DM) |
+| h | Ventana | Tasa de subidas | Seleccionado: log loss / Brier / ECE | Frecuencia histórica: log loss | Mejor avanzado en validación: log loss (Δ frente al mejor baseline, p DM) |
 |---:|---|---:|---|---:|---|
-| 1 | validación | 55,0 % | 0,6887 / 0,2478 / 0,013 | 0,6887 | LightGBM 0,6885 (−0,0002, p = 0,63) |
-| 1 | test | 53,4 % | 0,6904 / 0,2486 / 0,007 | 0,6910 | LightGBM 0,6899 (−0,0005, p = 0,34) |
-| 5 | validación | 60,9 % | 0,6726 / 0,2398 / 0,042 | 0,6726 | Parsimonioso 0,6728 (+0,0001, p = 0,49) |
-| 5 | test | 58,2 % | 0,6797 / 0,2433 / 0,004 | 0,6797 | Parsimonioso 0,6794 (−0,0004, p = 0,54) |
-| 20 | validación | 67,9 % | 0,6348 / 0,2208 / 0,049 | 0,6353 | Combinación 0,6317 (−0,0031, p = 0,63) |
-| 20 | test | 65,3 % | 0,6446 / 0,2261 / 0,021 | 0,6473 | Combinación 0,6470 (+0,0024, p = 0,66) |
-| 60 | validación | 75,4 % | 0,5730 / 0,1918 / 0,076 | 0,5730 | Combinación 0,5744 (+0,0015, p = 0,79) |
-| 60 | test | 74,5 % | 0,5757 / 0,1933 / 0,138 | 0,5757 | Combinación 0,5775 (+0,0018, p = 0,86) |
+| 1 | validación | 55.0 % | `combo+sigmoid`: 0,6788 / 0,2429 / 0,017 | 0,6887 | `xgboost+isotonic` 0,6782 (-0.0047, p = 0,02) |
+| 1 | test | 53.4 % | `combo+sigmoid`: 0,6827 / 0,2447 / 0,029 | 0,6910 | `xgboost+isotonic` 0,6855 (+0.0017, p = 0,58) |
+| 5 | validación | 60.9 % | `hist_mean`: 0,6726 / 0,2398 / 0,042 | 0,6726 | `asia_logistic` 0,6717 (-0.0009, p = 0,01) |
+| 5 | test | 58.2 % | `hist_mean`: 0,6797 / 0,2433 / 0,004 | 0,6797 | `asia_logistic` 0,6788 (-0.0010, p = 0,32) |
+| 20 | validación | 67.9 % | `logistic`: 0,6344 / 0,2204 / 0,050 | 0,6353 | `combo` 0,6315 (-0.0029, p = 0,67) |
+| 20 | test | 65.3 % | `logistic`: 0,6492 / 0,2283 / 0,009 | 0,6473 | `combo` 0,6481 (-0.0011, p = 0,84) |
+| 60 | validación | 75.4 % | `hist_mean`: 0,5730 / 0,1918 / 0,076 | 0,5730 | `asia_logistic` 0,5730 (+0.0001, p = 0,95) |
+| 60 | test | 74.5 % | `hist_mean`: 0,5757 / 0,1933 / 0,138 | 0,5757 | `asia_logistic` 0,5767 (+0.0010, p = 0,55) |
 
-Retorno esperado: R² fuera de muestra frente a la media histórica del modelo seleccionado. En validación:
-+0,001 (h=1), +0,000 (h=5), +0,005 (h=20) y +0,035 (h=60). En test: +0,003, +0,006, +0,015 y +0,032.
+Retorno esperado: ver `MODEL_COMPARISON_REPORT.md` (R² fuera de muestra frente a la media histórica por horizonte;
+a 1 sesión, XGBoost +0,018 en test con p < 0,001; el Ridge solo-Asia seleccionado, +0,011, no es significativo).
 
-**Conclusión honesta sobre la dirección**: ningún modelo avanzado (GBM, combinación, contracción, parsimonioso,
-historia desde 1953, panel internacional) supera de forma significativa y consistente a las referencias simples.
+**Conclusión honesta sobre la dirección**: a 1 sesión, con la sesión asiática posterior al cierre (*nowcast*), el
+sistema supera con significación a la frecuencia histórica en validación y test. A 5-60 sesiones ningún modelo avanzado
+(GBM, combinación, stacking, contracción, parsimonioso, historia desde 1953, panel internacional) supera de forma
+significativa y consistente a las referencias simples.
 La macro point-in-time mejora ligeramente a los modelos lineales a 20-60 sesiones. El acierto direccional
 coincide con la tasa de subidas: el sistema "acierta" porque el mercado sube más a menudo de lo que baja.
 El AUC de la frecuencia histórica no mide capacidad de ordenación (es casi constante y deriva en el tiempo).
@@ -89,7 +98,10 @@ El AUC de la frecuencia histórica no mide capacidad de ordenación (es casi con
 | Caída fuerte | Ventaja significativa en validación y test, Δ log loss < 0 y ECE < 0,03 | IC95 % del AUC en test > 0,5, ECE < 0,06 y Δ < 0 | Resto |
 | Rango | Condicionado, cobertura en test a ±5 puntos del 80 % y mejora de pinball significativa en validación y test | Cobertura a ±5 puntos | Resto |
 
-Estado actual: dirección **Baja** en los cuatro horizontes; riesgo **Alta** en 8 de 12 salidas.
+Regla adicional: si la dirección queda en "Baja" pero el modelo supera con significación (p < 0,05) a la frecuencia
+histórica en validación y test, con el IC95 % del AUC por encima de 0,5 y calibración aceptable, sube a "Moderada".
+
+Estado actual: dirección **Moderada a 1 sesión** y **Baja** a 5, 20 y 60 sesiones; riesgo **Alta** en 8 de 12 salidas.
 
 ## 6. Datos de entrenamiento
 

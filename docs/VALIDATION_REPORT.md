@@ -1,6 +1,6 @@
 # VALIDATION_REPORT
 
-> Generado automáticamente por `python -m scripts.run_experiments --stage report` el 2026-12-01T22:28:43Z a partir de `data/processed/backtest/oos_predictions.parquet`. Las cifras son resultados reales fuera de muestra; no editar a mano.
+> Generado automáticamente por `python -m scripts.run_experiments --stage report` el 2026-12-01T23:27:23Z a partir de `data/processed/backtest/oos_predictions.parquet`. Las cifras son resultados reales fuera de muestra; no editar a mano.
 
 ## 1. Diseño
 
@@ -81,49 +81,49 @@ Métrica: {'clf': 'log_loss (probabilidad sin calibrar)', 'reg': 'MSE'}. Conjunt
 
 ## 4. Ablación de fuentes / familias de variables (ventana 2010-2020)
 
-Conjuntos disponibles: {'core': True, 'extended': True, 'extended_epu': True, 'extended_fomc': True, 'extended_macro': True, 'core_macro': True, 'core_positioning': True, 'core_macro_positioning': True}. Nº de variables: {'core': 50, 'extended': 68, 'extended_epu': 71, 'extended_fomc': 70, 'extended_macro': 79, 'core_macro': 61, 'core_positioning': 55, 'core_macro_positioning': 66}.
+Conjuntos disponibles: {'core': True, 'extended': True, 'extended_epu': True, 'extended_fomc': True, 'extended_macro': True, 'core_macro': True, 'core_positioning': True, 'core_macro_positioning': True, 'core_asia': True, 'core_sentiment': True, 'core_asia_sentiment': True, 'core_macro_asia_sentiment': True}. Nº de variables: {'core': 50, 'extended': 68, 'extended_epu': 71, 'extended_fomc': 70, 'extended_macro': 79, 'core_macro': 61, 'core_positioning': 55, 'core_macro_positioning': 66, 'core_asia': 54, 'core_sentiment': 57, 'core_asia_sentiment': 61, 'core_macro_asia_sentiment': 77}.
 
-| Tarea|modelo|h | core | extended | extended_epu | extended_fomc | extended_macro | core_macro | core_positioning | core_macro_positioning | Elegido |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| clf|lightgbm|1 | 0.688532 | 0.688041 | 0.688176 | 0.688047 | 0.688117 | 0.688779 | 0.688573 | 0.688603 | core |
-| clf|lightgbm|5 | 0.673954 | 0.673658 | 0.673266 | 0.673589 | 0.672947 | 0.673215 | 0.672749 | 0.672874 | core |
-| clf|lightgbm|20 | 0.637778 | 0.638809 | 0.638787 | 0.638520 | 0.641197 | 0.641583 | 0.635026 | 0.636519 | core_positioning |
-| clf|lightgbm|60 | 0.582996 | 0.588035 | 0.588744 | 0.589914 | 0.595518 | 0.596229 | 0.578661 | 0.584966 | core_positioning |
-| clf|logistic|1 | 0.688702 | 0.689023 | 0.689064 | 0.688893 | 0.697581 | 0.697330 | 0.688629 | 0.697363 | core |
-| clf|logistic|5 | 0.673727 | 0.673816 | 0.673637 | 0.673584 | 0.676006 | 0.675854 | 0.673848 | 0.676004 | core |
-| clf|logistic|20 | 0.639281 | 0.639152 | 0.637813 | 0.639388 | 0.634783 | 0.636079 | 0.639443 | 0.636385 | extended_macro |
-| clf|logistic|60 | 0.587482 | 0.589015 | 0.586941 | 0.588841 | 0.575530 | 0.575444 | 0.589251 | 0.577530 | core_macro |
-| clf|xgboost|1 | 0.688561 | 0.688204 | 0.688225 | 0.688191 | 0.688273 | 0.688495 | 0.688537 | 0.688591 | core |
-| clf|xgboost|5 | 0.673786 | 0.673727 | 0.673114 | 0.673367 | 0.673294 | 0.673323 | 0.672232 | 0.672792 | core |
-| clf|xgboost|20 | 0.638314 | 0.639717 | 0.639199 | 0.639258 | 0.643424 | 0.641651 | 0.633995 | 0.638120 | core_positioning |
-| clf|xgboost|60 | 0.581952 | 0.589667 | 0.588749 | 0.589375 | 0.594382 | 0.590297 | 0.578925 | 0.583519 | core_positioning |
-| reg|lightgbm|1 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | core |
-| reg|lightgbm|5 | 0.000505 | 0.000506 | 0.000506 | 0.000506 | 0.000506 | 0.000504 | 0.000504 | 0.000504 | core |
-| reg|lightgbm|20 | 0.001778 | 0.001782 | 0.001781 | 0.001779 | 0.001782 | 0.001779 | 0.001779 | 0.001784 | core |
-| reg|lightgbm|60 | 0.004169 | 0.004353 | 0.004332 | 0.004361 | 0.004416 | 0.004344 | 0.004274 | 0.004418 | core |
-| reg|linear|1 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | core |
-| reg|linear|5 | 0.000504 | 0.000504 | 0.000504 | 0.000504 | 0.000507 | 0.000507 | 0.000504 | 0.000506 | core |
-| reg|linear|20 | 0.001771 | 0.001775 | 0.001772 | 0.001775 | 0.001764 | 0.001761 | 0.001771 | 0.001760 | core_macro_positioning |
-| reg|linear|60 | 0.004295 | 0.004346 | 0.004316 | 0.004347 | 0.004102 | 0.004059 | 0.004298 | 0.004063 | core_macro |
-| reg|xgboost|1 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | core |
-| reg|xgboost|5 | 0.000503 | 0.000505 | 0.000508 | 0.000504 | 0.000504 | 0.000503 | 0.000503 | 0.000502 | core |
-| reg|xgboost|20 | 0.001765 | 0.001781 | 0.001781 | 0.001783 | 0.001773 | 0.001766 | 0.001769 | 0.001772 | core |
-| reg|xgboost|60 | 0.004254 | 0.004463 | 0.004426 | 0.004470 | 0.004419 | 0.004356 | 0.004347 | 0.004404 | core |
+| Tarea|modelo|h | core | extended | extended_epu | extended_fomc | extended_macro | core_macro | core_positioning | core_macro_positioning | core_asia | core_sentiment | core_asia_sentiment | core_macro_asia_sentiment | Elegido |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| clf|lightgbm|1 | 0.688532 | 0.688041 | 0.688176 | 0.688047 | 0.688117 | 0.688779 | 0.688573 | 0.688603 | 0.682082 | 0.688492 | 0.682371 | 0.682001 | core_macro_asia_sentiment |
+| clf|lightgbm|5 | 0.673954 | 0.673658 | 0.673266 | 0.673589 | 0.672947 | 0.673215 | 0.672749 | 0.672874 | 0.673756 | 0.673784 | 0.673829 | 0.672495 | core |
+| clf|lightgbm|20 | 0.637778 | 0.638809 | 0.638787 | 0.638520 | 0.641197 | 0.641583 | 0.635026 | 0.636519 | 0.637424 | 0.638691 | 0.637636 | 0.637182 | core_positioning |
+| clf|lightgbm|60 | 0.582996 | 0.588035 | 0.588744 | 0.589914 | 0.595518 | 0.596229 | 0.578661 | 0.584966 | 0.582404 | 0.581769 | 0.581308 | 0.581198 | core_positioning |
+| clf|logistic|1 | 0.688702 | 0.689023 | 0.689064 | 0.688893 | 0.697581 | 0.697330 | 0.688629 | 0.697363 | 0.685232 | 0.688626 | 0.685155 | 0.693585 | core_asia_sentiment |
+| clf|logistic|5 | 0.673727 | 0.673816 | 0.673637 | 0.673584 | 0.676006 | 0.675854 | 0.673848 | 0.676004 | 0.673154 | 0.673000 | 0.672427 | 0.674406 | core |
+| clf|logistic|20 | 0.639281 | 0.639152 | 0.637813 | 0.639388 | 0.634783 | 0.636079 | 0.639443 | 0.636385 | 0.638856 | 0.637295 | 0.636881 | 0.634403 | core_macro_asia_sentiment |
+| clf|logistic|60 | 0.587482 | 0.589015 | 0.586941 | 0.588841 | 0.575530 | 0.575444 | 0.589251 | 0.577530 | 0.587334 | 0.583291 | 0.583164 | 0.574350 | core_macro_asia_sentiment |
+| clf|xgboost|1 | 0.688561 | 0.688204 | 0.688225 | 0.688191 | 0.688273 | 0.688495 | 0.688537 | 0.688591 | 0.682244 | 0.688421 | 0.681934 | 0.681883 | core_macro_asia_sentiment |
+| clf|xgboost|5 | 0.673786 | 0.673727 | 0.673114 | 0.673367 | 0.673294 | 0.673323 | 0.672232 | 0.672792 | 0.673320 | 0.673869 | 0.673364 | 0.672307 | core |
+| clf|xgboost|20 | 0.638314 | 0.639717 | 0.639199 | 0.639258 | 0.643424 | 0.641651 | 0.633995 | 0.638120 | 0.638298 | 0.638462 | 0.638351 | 0.637820 | core_positioning |
+| clf|xgboost|60 | 0.581952 | 0.589667 | 0.588749 | 0.589375 | 0.594382 | 0.590297 | 0.578925 | 0.583519 | 0.582017 | 0.579295 | 0.578930 | 0.578940 | core_positioning |
+| reg|lightgbm|1 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000119 | 0.000121 | 0.000119 | 0.000119 | core_asia_sentiment |
+| reg|lightgbm|5 | 0.000505 | 0.000506 | 0.000506 | 0.000506 | 0.000506 | 0.000504 | 0.000504 | 0.000504 | 0.000504 | 0.000505 | 0.000504 | 0.000504 | core_macro_asia_sentiment |
+| reg|lightgbm|20 | 0.001778 | 0.001782 | 0.001781 | 0.001779 | 0.001782 | 0.001779 | 0.001779 | 0.001784 | 0.001779 | 0.001776 | 0.001781 | 0.001786 | core |
+| reg|lightgbm|60 | 0.004169 | 0.004353 | 0.004332 | 0.004361 | 0.004416 | 0.004344 | 0.004274 | 0.004418 | 0.004180 | 0.004198 | 0.004216 | 0.004241 | core |
+| reg|linear|1 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000120 | 0.000121 | 0.000120 | 0.000120 | core_macro_asia_sentiment |
+| reg|linear|5 | 0.000504 | 0.000504 | 0.000504 | 0.000504 | 0.000507 | 0.000507 | 0.000504 | 0.000506 | 0.000503 | 0.000504 | 0.000503 | 0.000506 | core |
+| reg|linear|20 | 0.001771 | 0.001775 | 0.001772 | 0.001775 | 0.001764 | 0.001761 | 0.001771 | 0.001760 | 0.001770 | 0.001767 | 0.001766 | 0.001758 | core_macro_asia_sentiment |
+| reg|linear|60 | 0.004295 | 0.004346 | 0.004316 | 0.004347 | 0.004102 | 0.004059 | 0.004298 | 0.004063 | 0.004294 | 0.004263 | 0.004263 | 0.004046 | core_macro_asia_sentiment |
+| reg|xgboost|1 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000121 | 0.000119 | 0.000121 | 0.000119 | 0.000119 | core_macro_asia_sentiment |
+| reg|xgboost|5 | 0.000503 | 0.000505 | 0.000508 | 0.000504 | 0.000504 | 0.000503 | 0.000503 | 0.000502 | 0.000503 | 0.000503 | 0.000502 | 0.000502 | core_macro_asia_sentiment |
+| reg|xgboost|20 | 0.001765 | 0.001781 | 0.001781 | 0.001783 | 0.001773 | 0.001766 | 0.001769 | 0.001772 | 0.001762 | 0.001762 | 0.001764 | 0.001768 | core |
+| reg|xgboost|60 | 0.004254 | 0.004463 | 0.004426 | 0.004470 | 0.004419 | 0.004356 | 0.004347 | 0.004404 | 0.004250 | 0.004221 | 0.004203 | 0.004228 | core_asia_sentiment |
 
 ## 5. Calibración (ventana de validación, log loss / ECE)
 
 | h | Modelo | sin calibrar | sigmoide | isotónica |
 |---:|---|---|---|---|
-| 1 | logistic | 0.6887 / 0.013 | 0.6889 / 0.017 | 0.6889 / 0.014 |
-| 1 | xgboost | 0.6886 / 0.015 | 0.6889 / 0.019 | 0.6887 / 0.018 |
-| 1 | lightgbm | 0.6885 / 0.014 | 0.6888 / 0.018 | 0.6886 / 0.019 |
+| 1 | logistic | 0.6852 / 0.017 | 0.6830 / 0.009 | 0.6845 / 0.008 |
+| 1 | xgboost | 0.6819 / 0.032 | 0.6794 / 0.019 | 0.6782 / 0.013 |
+| 1 | lightgbm | 0.6820 / 0.033 | 0.6791 / 0.018 | 0.6786 / 0.016 |
 | 5 | logistic | 0.6737 / 0.043 | 0.6773 / 0.066 | 0.6777 / 0.066 |
 | 5 | xgboost | 0.6738 / 0.043 | 0.6774 / 0.066 | 0.6774 / 0.064 |
 | 5 | lightgbm | 0.6740 / 0.040 | 0.6769 / 0.066 | 0.6774 / 0.065 |
-| 20 | logistic | 0.6348 / 0.049 | 0.7025 / 0.116 | 0.6831 / 0.086 |
+| 20 | logistic | 0.6344 / 0.050 | 0.7122 / 0.124 | 0.6805 / 0.084 |
 | 20 | xgboost | 0.6340 / 0.041 | 0.6466 / 0.092 | 0.6402 / 0.071 |
 | 20 | lightgbm | 0.6350 / 0.043 | 0.6472 / 0.095 | 0.6405 / 0.076 |
-| 60 | logistic | 0.5754 / 0.118 | 0.6816 / 0.181 | 0.5988 / 0.139 |
+| 60 | logistic | 0.5743 / 0.118 | 0.6867 / 0.190 | 0.6022 / 0.142 |
 | 60 | xgboost | 0.5789 / 0.071 | 0.6163 / 0.162 | 0.6059 / 0.140 |
 | 60 | lightgbm | 0.5787 / 0.071 | 0.6142 / 0.160 | 0.6088 / 0.147 |
 
@@ -131,7 +131,7 @@ Conjuntos disponibles: {'core': True, 'extended': True, 'extended_epu': True, 'e
 
 | h | Clasificación | Calibración | Regresión |
 |---:|---|---|---|
-| 1 | `logistic` | none | `linear` |
+| 1 | `combo` | sigmoid | `asia_linear` |
 | 5 | `hist_mean` | none | `linear` |
 | 20 | `logistic` | none | `linear` |
 | 60 | `hist_mean` | none | `linear` |

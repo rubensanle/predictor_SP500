@@ -17,6 +17,7 @@ import pandas as pd  # noqa: E402
 
 from src.evaluation import compare as cmp  # noqa: E402
 from src.evaluation.metrics import classification_metrics  # noqa: E402
+from src.evaluation.stats_tests import diebold_mariano  # noqa: E402
 from src.utils.config import PROJECT_ROOT, get_config, horizons, path  # noqa: E402
 from src.utils.io import read_json, read_parquet, utc_now_str, write_json  # noqa: E402
 from src.utils.logging_setup import get_logger  # noqa: E402
@@ -205,7 +206,19 @@ def build_all_reports() -> dict:
             level = "Moderada"
         else:
             level = "Baja"
+        def _vs_hist(wname):
+            w_ = tables[(h, wname)][2]
+            a_ = cmp._logloss_vec(w_[sel_c].values, w_["y"].values)
+            b_ = cmp._logloss_vec(w_["hist_mean"].values, w_["y"].values)
+            return {"d_pct": float(100 * (a_.mean() / b_.mean() - 1)),
+                    "p_value": diebold_mariano(a_, b_, h)["p_value"] if sel_c != "hist_mean" else None}
+
+        vs_hist = {"validation": _vs_hist("validation"), "test": _vs_hist("test")}
+        beats_hist = all(v["p_value"] is not None and v["p_value"] < 0.05 and v["d_pct"] < 0 for v in vs_hist.values())
+        if level == "Baja" and beats_hist and calib in ("buena", "moderada") and auc_lo > 0.5:
+            level = "Moderada"  # supera con significación a la frecuencia histórica en validación y test
         hs["confidence"] = {"level": level, "calibration": calib, "ece_test": ece_t, "skill": skill,
+                            "vs_hist_mean": vs_hist, "beats_hist_mean": beats_hist,
                             "auc_test": float(tc_t.loc[sel_c, "roc_auc"]),
                             "auc_test_ci": list(auc_ci) if isinstance(auc_ci, tuple) else None,
                             "accuracy_test": float(tc_t.loc[sel_c, "accuracy"]),
