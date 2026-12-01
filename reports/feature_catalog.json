@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-01T22:36:14Z",
-  "data_version": "fbb73e189818",
-  "dataset_version": "3f25a5bcd23e",
+  "generated_at_utc": "2026-12-01T22:49:06Z",
+  "data_version": "e23ca0f1e507",
+  "dataset_version": "091a91296ab5",
   "families": {
     "price": "Retornos pasados y momentum del S&P 500: persistencia (momentum) o reversión de tendencias.",
     "trend": "Medias móviles, cruces, pendientes y posición del precio en su rango anual: régimen de tendencia.",

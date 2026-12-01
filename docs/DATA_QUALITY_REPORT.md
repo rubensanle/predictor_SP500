@@ -2,41 +2,41 @@
 
 > Informe generado automáticamente por `python -m scripts.build_dataset` a partir de `reports/data_quality.json`. No editar a mano: se sobrescribe en cada ejecución.
 
-- Generado (UTC): **2026-12-01T22:36:12Z**
+- Generado (UTC): **2026-12-01T22:49:03Z**
 - Última sesión cerrada según calendario NYSE: **2026-12-01**
-- Versión de datos (hash del panel procesado): **`fbb73e189818`**
+- Versión de datos (hash del panel procesado): **`e23ca0f1e507`**
 - Panel procesado: 19351 sesiones × 51 columnas (1950-01-03 → 2026-12-01)
 
 ## 1. Resumen por serie
 
 | Serie | Proveedor | Filas último snapshot bruto | Duplicados en bruto | Filas consolidadas | Filas válidas | Eliminadas (motivo) | Rango |
 |---|---|---:|---:|---:|---:|---|---|
-| GSPC | yahoo | 19351 | 0 | 19351 | 19351 | - | 1950-01-03 → 2026-12-01 |
-| SPY | yahoo | 8518 | 0 | 8518 | 8518 | - | 1993-01-29 → 2026-12-01 |
-| NDX | yahoo | 9297 | 0 | 9297 | 9297 | - | 1990-01-02 → 2026-12-01 |
-| RUT | yahoo | 9297 | 0 | 9297 | 9297 | - | 1990-01-02 → 2026-12-01 |
-| IRX | yahoo | 9266 | 0 | 9266 | 9266 | - | 1990-01-02 → 2026-12-01 |
-| FVX | yahoo | 9266 | 0 | 9266 | 9266 | - | 1990-01-02 → 2026-12-01 |
-| TNX | yahoo | 9266 | 0 | 9266 | 9266 | - | 1990-01-02 → 2026-12-01 |
-| TYX | yahoo | 9266 | 0 | 9266 | 9266 | - | 1990-01-02 → 2026-12-01 |
-| DXY | yahoo | 9406 | 0 | 9406 | 9406 | - | 1990-01-01 → 2026-12-01 |
-| GOLD | yahoo | 6589 | 0 | 6589 | 6589 | - | 2000-08-30 → 2026-12-01 |
-| OIL | yahoo | 6597 | 0 | 6597 | 6596 | missing_close=1 | 2000-08-23 → 2026-12-01 |
-| COPPER | yahoo | 6593 | 0 | 6593 | 6593 | - | 2000-08-30 → 2026-12-01 |
-| HYG | yahoo | 4943 | 0 | 4943 | 4943 | - | 2007-04-11 → 2026-12-01 |
-| LQD | yahoo | 6125 | 0 | 6125 | 6125 | - | 2002-07-30 → 2026-12-01 |
-| IEF | yahoo | 6125 | 0 | 6125 | 6125 | - | 2002-07-30 → 2026-12-01 |
-| TIP | yahoo | 5783 | 0 | 5783 | 5783 | - | 2003-12-05 → 2026-12-01 |
-| RSP | yahoo | 5935 | 0 | 5935 | 5935 | - | 2003-05-01 → 2026-12-01 |
-| XLK | yahoo | 7028 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
-| XLF | yahoo | 7028 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
-| XLE | yahoo | 7028 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
-| XLV | yahoo | 7028 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
-| XLY | yahoo | 7028 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
-| XLP | yahoo | 7028 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
-| XLI | yahoo | 7028 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
-| XLB | yahoo | 7028 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
-| XLU | yahoo | 7028 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
+| GSPC | yahoo | 11 | 0 | 19351 | 19351 | - | 1950-01-03 → 2026-12-01 |
+| SPY | yahoo | 11 | 0 | 8518 | 8518 | - | 1993-01-29 → 2026-12-01 |
+| NDX | yahoo | 11 | 0 | 9297 | 9297 | - | 1990-01-02 → 2026-12-01 |
+| RUT | yahoo | 11 | 0 | 9297 | 9297 | - | 1990-01-02 → 2026-12-01 |
+| IRX | yahoo | 11 | 0 | 9266 | 9266 | - | 1990-01-02 → 2026-12-01 |
+| FVX | yahoo | 11 | 0 | 9266 | 9266 | - | 1990-01-02 → 2026-12-01 |
+| TNX | yahoo | 11 | 0 | 9266 | 9266 | - | 1990-01-02 → 2026-12-01 |
+| TYX | yahoo | 11 | 0 | 9266 | 9266 | - | 1990-01-02 → 2026-12-01 |
+| DXY | yahoo | 11 | 0 | 9406 | 9406 | - | 1990-01-01 → 2026-12-01 |
+| GOLD | yahoo | 11 | 0 | 6589 | 6589 | - | 2000-08-30 → 2026-12-01 |
+| OIL | yahoo | 11 | 0 | 6597 | 6596 | missing_close=1 | 2000-08-23 → 2026-12-01 |
+| COPPER | yahoo | 11 | 0 | 6593 | 6593 | - | 2000-08-30 → 2026-12-01 |
+| HYG | yahoo | 11 | 0 | 4943 | 4943 | - | 2007-04-11 → 2026-12-01 |
+| LQD | yahoo | 11 | 0 | 6125 | 6125 | - | 2002-07-30 → 2026-12-01 |
+| IEF | yahoo | 11 | 0 | 6125 | 6125 | - | 2002-07-30 → 2026-12-01 |
+| TIP | yahoo | 11 | 0 | 5783 | 5783 | - | 2003-12-05 → 2026-12-01 |
+| RSP | yahoo | 11 | 0 | 5935 | 5935 | - | 2003-05-01 → 2026-12-01 |
+| XLK | yahoo | 11 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
+| XLF | yahoo | 11 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
+| XLE | yahoo | 11 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
+| XLV | yahoo | 11 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
+| XLY | yahoo | 11 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
+| XLP | yahoo | 11 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
+| XLI | yahoo | 11 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
+| XLB | yahoo | 11 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
+| XLU | yahoo | 11 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
 | VIX | cboe | 9327 | 0 | 9327 | 9327 | - | 1990-01-02 → 2026-11-30 |
 | SKEW | cboe | 9280 | 0 | 9280 | 9280 | - | 1990-01-02 → 2026-11-30 |
 | VIX9D | cboe | 4000 | 0 | 4000 | 4000 | - | 2011-01-04 → 2026-11-30 |
@@ -175,10 +175,10 @@ Cada serie auxiliar se reindexa a las sesiones del ^GSPC con relleno hacia delan
 
 ### Comprobación de unidades de los rendimientos del Tesoro (se esperan % entre -1 y 20)
 
-- TNX: mín 0.499, máx 9.09, filas fuera de rango 0
-- IRX: mín -0.105, máx 7.99, filas fuera de rango 0
 - FVX: mín 0.195, máx 9.1, filas fuera de rango 0
+- TNX: mín 0.499, máx 9.09, filas fuera de rango 0
 - TYX: mín 0.937, máx 9.18, filas fuera de rango 0
+- IRX: mín -0.105, máx 7.99, filas fuera de rango 0
 
 ## 6. Macro (FRED/ALFRED), EPU, FOMC, posicionamiento e índices internacionales
 
@@ -198,22 +198,22 @@ Cada serie auxiliar se reindexa a las sesiones del ^GSPC con relleno hacia delan
 
 ## 7. Control de cambios en las fuentes
 
-Eventos registrados en `data/raw/source_changes.jsonl`: **25**.
-- 2026-12-01T21:58:53Z yahoo/COPPER: value_revision (1 filas 2026-12-01..2026-12-01)
-- 2026-12-01T21:58:55Z yahoo/HYG: value_revision (107 filas 2007-04-17..2026-12-01)
-- 2026-12-01T21:58:57Z yahoo/LQD: value_revision (193 filas 2002-08-12..2026-12-01)
-- 2026-12-01T21:58:59Z yahoo/IEF: value_revision (198 filas 2002-08-01..2026-12-01)
-- 2026-12-01T21:59:01Z yahoo/TIP: value_revision (60 filas 2003-12-10..2026-12-01)
-- 2026-12-01T21:59:03Z yahoo/RSP: value_revision (9 filas 2005-09-20..2026-12-01)
-- 2026-12-01T21:59:05Z yahoo/XLK: value_revision (9 filas 2000-09-13..2026-12-01)
-- 2026-12-01T21:59:06Z yahoo/XLF: value_revision (8 filas 2000-05-02..2026-12-01)
-- 2026-12-01T21:59:08Z yahoo/XLE: value_revision (10 filas 2000-05-05..2026-12-01)
-- 2026-12-01T21:59:10Z yahoo/XLV: value_revision (6 filas 2000-09-27..2026-12-01)
-- 2026-12-01T21:59:12Z yahoo/XLY: value_revision (9 filas 1999-04-20..2026-12-01)
-- 2026-12-01T21:59:14Z yahoo/XLP: value_revision (16 filas 1999-05-13..2026-12-01)
-- 2026-12-01T21:59:16Z yahoo/XLI: value_revision (11 filas 1999-03-05..2026-12-01)
-- 2026-12-01T21:59:17Z yahoo/XLB: value_revision (15 filas 1999-06-07..2026-12-01)
-- 2026-12-01T21:59:19Z yahoo/XLU: value_revision (9 filas 1999-07-20..2026-12-01)
+Eventos registrados en `data/raw/source_changes.jsonl`: **46**.
+- 2026-12-01T22:45:46Z yahoo/HYG: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T22:45:47Z yahoo/LQD: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T22:45:49Z yahoo/IEF: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T22:45:50Z yahoo/TIP: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T22:45:51Z yahoo/RSP: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T22:45:53Z yahoo/XLK: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T22:45:54Z yahoo/XLF: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T22:45:56Z yahoo/XLE: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T22:45:57Z yahoo/XLV: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T22:45:58Z yahoo/XLY: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T22:46:00Z yahoo/XLP: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T22:46:01Z yahoo/XLI: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T22:46:03Z yahoo/XLB: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T22:46:04Z yahoo/XLU: value_revision (1 filas 2026-12-01..2026-12-01)
+- 2026-12-01T22:46:11Z yahoo/TSX: value_revision (1 filas 2026-12-01..2026-12-01)
 
 ## 8. Tratamiento de cada tipo de problema
 

@@ -1,0 +1,9 @@
+# Dependencias mínimas de la app desplegada (Streamlit Community Cloud busca primero este fichero).
+# La app solo LEE artefactos ya calculados; el entrenamiento y la ingesta se hacen en local.
+streamlit==1.59.2
+pandas==2.2.3
+numpy==2.4.3
+pyarrow==23.0.1
+plotly==7.1.0
+PyYAML==6.0.3
+exchange_calendars==4.13.4

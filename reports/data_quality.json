@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-12-01T22:36:12Z",
+  "generated_at_utc": "2026-12-01T22:49:03Z",
   "last_completed_session": "2026-12-01",
   "series": {
     "GSPC": {
       "provider": "yahoo",
       "series_id": "GSPC",
-      "raw_rows_last_snapshot": 19351,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 19351,
       "missing_pct_interim": {
@@ -54,7 +54,7 @@
     "SPY": {
       "provider": "yahoo",
       "series_id": "SPY",
-      "raw_rows_last_snapshot": 8518,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 8518,
       "missing_pct_interim": {
@@ -103,7 +103,7 @@
     "NDX": {
       "provider": "yahoo",
       "series_id": "NDX",
-      "raw_rows_last_snapshot": 9297,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 9297,
       "missing_pct_interim": {
@@ -152,7 +152,7 @@
     "RUT": {
       "provider": "yahoo",
       "series_id": "RUT",
-      "raw_rows_last_snapshot": 9297,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 9297,
       "missing_pct_interim": {
@@ -201,7 +201,7 @@
     "IRX": {
       "provider": "yahoo",
       "series_id": "IRX",
-      "raw_rows_last_snapshot": 9266,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 9266,
       "missing_pct_interim": {
@@ -249,7 +249,7 @@
     "FVX": {
       "provider": "yahoo",
       "series_id": "FVX",
-      "raw_rows_last_snapshot": 9266,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 9266,
       "missing_pct_interim": {
@@ -297,7 +297,7 @@
     "TNX": {
       "provider": "yahoo",
       "series_id": "TNX",
-      "raw_rows_last_snapshot": 9266,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 9266,
       "missing_pct_interim": {
@@ -345,7 +345,7 @@
     "TYX": {
       "provider": "yahoo",
       "series_id": "TYX",
-      "raw_rows_last_snapshot": 9266,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 9266,
       "missing_pct_interim": {
@@ -393,7 +393,7 @@
     "DXY": {
       "provider": "yahoo",
       "series_id": "DXY",
-      "raw_rows_last_snapshot": 9406,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 9406,
       "missing_pct_interim": {
@@ -433,7 +433,7 @@
     "GOLD": {
       "provider": "yahoo",
       "series_id": "GOLD",
-      "raw_rows_last_snapshot": 6589,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 6589,
       "missing_pct_interim": {
@@ -481,7 +481,7 @@
     "OIL": {
       "provider": "yahoo",
       "series_id": "OIL",
-      "raw_rows_last_snapshot": 6597,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 6597,
       "missing_pct_interim": {
@@ -533,7 +533,7 @@
     "COPPER": {
       "provider": "yahoo",
       "series_id": "COPPER",
-      "raw_rows_last_snapshot": 6593,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 6593,
       "missing_pct_interim": {
@@ -578,7 +578,7 @@
     "HYG": {
       "provider": "yahoo",
       "series_id": "HYG",
-      "raw_rows_last_snapshot": 4943,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 4943,
       "missing_pct_interim": {
@@ -627,7 +627,7 @@
     "LQD": {
       "provider": "yahoo",
       "series_id": "LQD",
-      "raw_rows_last_snapshot": 6125,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 6125,
       "missing_pct_interim": {
@@ -676,7 +676,7 @@
     "IEF": {
       "provider": "yahoo",
       "series_id": "IEF",
-      "raw_rows_last_snapshot": 6125,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 6125,
       "missing_pct_interim": {
@@ -719,7 +719,7 @@
     "TIP": {
       "provider": "yahoo",
       "series_id": "TIP",
-      "raw_rows_last_snapshot": 5783,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 5783,
       "missing_pct_interim": {
@@ -767,7 +767,7 @@
     "RSP": {
       "provider": "yahoo",
       "series_id": "RSP",
-      "raw_rows_last_snapshot": 5935,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 5935,
       "missing_pct_interim": {
@@ -816,7 +816,7 @@
     "XLK": {
       "provider": "yahoo",
       "series_id": "XLK",
-      "raw_rows_last_snapshot": 7028,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7028,
       "missing_pct_interim": {
@@ -865,7 +865,7 @@
     "XLF": {
       "provider": "yahoo",
       "series_id": "XLF",
-      "raw_rows_last_snapshot": 7028,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7028,
       "missing_pct_interim": {
@@ -914,7 +914,7 @@
     "XLE": {
       "provider": "yahoo",
       "series_id": "XLE",
-      "raw_rows_last_snapshot": 7028,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7028,
       "missing_pct_interim": {
@@ -963,7 +963,7 @@
     "XLV": {
       "provider": "yahoo",
       "series_id": "XLV",
-      "raw_rows_last_snapshot": 7028,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7028,
       "missing_pct_interim": {
@@ -1012,7 +1012,7 @@
     "XLY": {
       "provider": "yahoo",
       "series_id": "XLY",
-      "raw_rows_last_snapshot": 7028,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7028,
       "missing_pct_interim": {
@@ -1061,7 +1061,7 @@
     "XLP": {
       "provider": "yahoo",
       "series_id": "XLP",
-      "raw_rows_last_snapshot": 7028,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7028,
       "missing_pct_interim": {
@@ -1110,7 +1110,7 @@
     "XLI": {
       "provider": "yahoo",
       "series_id": "XLI",
-      "raw_rows_last_snapshot": 7028,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7028,
       "missing_pct_interim": {
@@ -1159,7 +1159,7 @@
     "XLB": {
       "provider": "yahoo",
       "series_id": "XLB",
-      "raw_rows_last_snapshot": 7028,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7028,
       "missing_pct_interim": {
@@ -1208,7 +1208,7 @@
     "XLU": {
       "provider": "yahoo",
       "series_id": "XLU",
-      "raw_rows_last_snapshot": 7028,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7028,
       "missing_pct_interim": {
@@ -1747,24 +1747,24 @@
     }
   },
   "yield_units_check": {
-    "TNX": {
-      "min": 0.499,
-      "max": 9.09,
-      "out_of_range_rows": 0
-    },
-    "IRX": {
-      "min": -0.105,
-      "max": 7.99,
-      "out_of_range_rows": 0
-    },
     "FVX": {
       "min": 0.195,
       "max": 9.1,
       "out_of_range_rows": 0
     },
+    "TNX": {
+      "min": 0.499,
+      "max": 9.09,
+      "out_of_range_rows": 0
+    },
     "TYX": {
       "min": 0.937,
       "max": 9.18,
+      "out_of_range_rows": 0
+    },
+    "IRX": {
+      "min": -0.105,
+      "max": 7.99,
       "out_of_range_rows": 0
     }
   },
@@ -1906,7 +1906,7 @@
       "last": "2026-11-30"
     }
   },
-  "data_version": "fbb73e189818",
+  "data_version": "e23ca0f1e507",
   "panel": {
     "rows": 19351,
     "columns": 51,
