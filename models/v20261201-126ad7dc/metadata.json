@@ -1,0 +1,3261 @@
+{
+  "version": "v20261201-126ad7dc",
+  "created_at_utc": "2026-12-01T22:29:31Z",
+  "data_version": "fbb73e189818",
+  "dataset_version": "3f25a5bcd23e",
+  "last_data_date": "2026-12-01",
+  "horizons": {
+    "1": {
+      "clf": {
+        "model": "logistic",
+        "features": [
+          "mom_12_1",
+          "dist_sma20",
+          "dist_sma50",
+          "dist_sma200",
+          "sma50_sma200",
+          "golden_cross",
+          "slope_sma50",
+          "slope_sma200",
+          "pos_52w",
+          "drawdown_52w",
+          "rsi_5",
+          "rsi_14",
+          "macd_norm",
+          "macd_signal_norm",
+          "macd_hist_norm",
+          "rv_5",
+          "rv_20",
+          "rv_60",
+          "rv_250",
+          "rv_ratio_5_60",
+          "atr_14_norm",
+          "range_1d",
+          "range_avg_20",
+          "downside_vol_20",
+          "volume_ratio_20",
+          "volume_ratio_60",
+          "vix_level",
+          "vix_chg_5",
+          "vix_chg_20",
+          "vix_z_250",
+          "vrp_20",
+          "skew_level",
+          "skew_chg_20",
+          "y3m",
+          "y10y",
+          "term_10y_3m",
+          "term_30y_5y",
+          "y10y_chg_20",
+          "y10y_chg_60",
+          "y3m_chg_60",
+          "dxy_ret_20",
+          "dxy_ret_60",
+          "ndx_spx_rel_20",
+          "rut_spx_rel_20",
+          "rut_spx_rel_60",
+          "day_of_week",
+          "month",
+          "sessions_to_month_end",
+          "opex_week",
+          "pre_holiday"
+        ],
+        "params": {
+          "C": 0.0001
+        },
+        "feature_set": "core",
+        "n_train": 9043,
+        "train_start": "1991-01-02",
+        "train_end": "2026-11-30",
+        "global_importance": [
+          {
+            "feature": "rsi_5",
+            "label": "RSI de 5 sesiones (sobrecompra/sobreventa)",
+            "importance": 0.010357607423410903,
+            "share": 0.08400190440800662
+          },
+          {
+            "feature": "skew_level",
+            "label": "Índice SKEW (riesgo de cola percibido)",
+            "importance": 0.00683929770612676,
+            "share": 0.055467832351842855
+          },
+          {
+            "feature": "rsi_14",
+            "label": "RSI de 14 sesiones (sobrecompra/sobreventa)",
+            "importance": 0.006828597458420791,
+            "share": 0.05538105157823416
+          },
+          {
+            "feature": "term_10y_3m",
+            "label": "Pendiente de la curva 10 años - 3 meses",
+            "importance": 0.005894840389837069,
+            "share": 0.04780812775432273
+          },
+          {
+            "feature": "y10y_chg_20",
+            "label": "Cambio del bono a 10 años en 20 sesiones",
+            "importance": 0.0052460794034289195,
+            "share": 0.04254656915916651
+          },
+          {
+            "feature": "dist_sma20",
+            "label": "Distancia del precio a su media de 20 sesiones",
+            "importance": 0.005010208835256318,
+            "share": 0.04063361995088573
+          },
+          {
+            "feature": "slope_sma200",
+            "label": "Pendiente de la media de 200 sesiones",
+            "importance": 0.0048665052671610564,
+            "share": 0.03946816031365878
+          },
+          {
+            "feature": "day_of_week",
+            "label": "Día de la semana",
+            "importance": 0.004659690674623439,
+            "share": 0.03779085985976644
+          },
+          {
+            "feature": "mom_12_1",
+            "label": "Momentum anual excluyendo el último mes",
+            "importance": 0.004614465726901068,
+            "share": 0.03742407807511943
+          },
+          {
+            "feature": "golden_cross",
+            "label": "Media de 50 por encima de la de 200 (tendencia alcista)",
+            "importance": 0.004113898797681039,
+            "share": 0.03336439772431665
+          },
+          {
+            "feature": "dist_sma50",
+            "label": "Distancia del precio a su media de 50 sesiones",
+            "importance": 0.003991124179074183,
+            "share": 0.03236867531909864
+          },
+          {
+            "feature": "term_30y_5y",
+            "label": "Pendiente de la curva 30 años - 5 años",
+            "importance": 0.0038957987446489734,
+            "share": 0.0315955703245862
+          },
+          {
+            "feature": "y10y_chg_60",
+            "label": "Cambio del bono a 10 años en 60 sesiones",
+            "importance": 0.003707649361574126,
+            "share": 0.030069647797752876
+          },
+          {
+            "feature": "vrp_20",
+            "label": "Prima de volatilidad (implícita - realizada)",
+            "importance": 0.003602785996257134,
+            "share": 0.02921918861068716
+          },
+          {
+            "feature": "y10y",
+            "label": "Rendimiento del bono a 10 años",
+            "importance": 0.0031854184872926964,
+            "share": 0.025834269279626735
+          },
+          {
+            "feature": "y3m_chg_60",
+            "label": "Cambio del tipo a 3 meses en 60 sesiones",
+            "importance": 0.0029714714207921145,
+            "share": 0.024099123285588192
+          },
+          {
+            "feature": "skew_chg_20",
+            "label": "Variación del SKEW en 20 sesiones",
+            "importance": 0.00288381274035644,
+            "share": 0.02338819693035232
+          },
+          {
+            "feature": "vix_z_250",
+            "label": "VIX frente a su media anual (desviaciones típicas)",
+            "importance": 0.002840157056048869,
+            "share": 0.023034142130806436
+          },
+          {
+            "feature": "vix_chg_5",
+            "label": "Variación del VIX en 5 sesiones",
+            "importance": 0.0027218343220676957,
+            "share": 0.02207452524411936
+          },
+          {
+            "feature": "macd_hist_norm",
+            "label": "Histograma del MACD (aceleración)",
+            "importance": 0.0026903538034935013,
+            "share": 0.021819213046631855
+          }
+        ]
+      },
+      "reg": {
+        "model": "linear",
+        "features": [
+          "mom_12_1",
+          "dist_sma20",
+          "dist_sma50",
+          "dist_sma200",
+          "sma50_sma200",
+          "golden_cross",
+          "slope_sma50",
+          "slope_sma200",
+          "pos_52w",
+          "drawdown_52w",
+          "rsi_5",
+          "rsi_14",
+          "macd_norm",
+          "macd_signal_norm",
+          "macd_hist_norm",
+          "rv_5",
+          "rv_20",
+          "rv_60",
+          "rv_250",
+          "rv_ratio_5_60",
+          "atr_14_norm",
+          "range_1d",
+          "range_avg_20",
+          "downside_vol_20",
+          "volume_ratio_20",
+          "volume_ratio_60",
+          "vix_level",
+          "vix_chg_5",
+          "vix_chg_20",
+          "vix_z_250",
+          "vrp_20",
+          "skew_level",
+          "skew_chg_20",
+          "y3m",
+          "y10y",
+          "term_10y_3m",
+          "term_30y_5y",
+          "y10y_chg_20",
+          "y10y_chg_60",
+          "y3m_chg_60",
+          "dxy_ret_20",
+          "dxy_ret_60",
+          "ndx_spx_rel_20",
+          "rut_spx_rel_20",
+          "rut_spx_rel_60",
+          "day_of_week",
+          "month",
+          "sessions_to_month_end",
+          "opex_week",
+          "pre_holiday"
+        ],
+        "params": {
+          "alpha": 100000.0
+        },
+        "feature_set": "core",
+        "n_train": 9043,
+        "train_start": "1991-01-02",
+        "train_end": "2026-11-30",
+        "global_importance": [
+          {
+            "feature": "dist_sma20",
+            "label": "Distancia del precio a su media de 20 sesiones",
+            "importance": 3.005083235360233e-05,
+            "share": 0.06499375297315937
+          },
+          {
+            "feature": "vrp_20",
+            "label": "Prima de volatilidad (implícita - realizada)",
+            "importance": 2.504731583169676e-05,
+            "share": 0.05417217861557359
+          },
+          {
+            "feature": "dist_sma50",
+            "label": "Distancia del precio a su media de 50 sesiones",
+            "importance": 2.3973411531819492e-05,
+            "share": 0.0518495450870993
+          },
+          {
+            "feature": "rsi_5",
+            "label": "RSI de 5 sesiones (sobrecompra/sobreventa)",
+            "importance": 2.310923362094925e-05,
+            "share": 0.04998050648600283
+          },
+          {
+            "feature": "macd_hist_norm",
+            "label": "Histograma del MACD (aceleración)",
+            "importance": 2.1391000340712673e-05,
+            "share": 0.04626432225350284
+          },
+          {
+            "feature": "vix_chg_5",
+            "label": "Variación del VIX en 5 sesiones",
+            "importance": 2.045996708637518e-05,
+            "share": 0.04425068933211875
+          },
+          {
+            "feature": "rsi_14",
+            "label": "RSI de 14 sesiones (sobrecompra/sobreventa)",
+            "importance": 2.007577973874321e-05,
+            "share": 0.043419771330461064
+          },
+          {
+            "feature": "y10y_chg_20",
+            "label": "Cambio del bono a 10 años en 20 sesiones",
+            "importance": 2.0024270521663135e-05,
+            "share": 0.04330836751670474
+          },
+          {
+            "feature": "term_10y_3m",
+            "label": "Pendiente de la curva 10 años - 3 meses",
+            "importance": 1.550063191331432e-05,
+            "share": 0.03352467012052845
+          },
+          {
+            "feature": "vix_z_250",
+            "label": "VIX frente a su media anual (desviaciones típicas)",
+            "importance": 1.5480352867698854e-05,
+            "share": 0.03348081072702633
+          },
+          {
+            "feature": "macd_norm",
+            "label": "MACD normalizado",
+            "importance": 1.444610762424705e-05,
+            "share": 0.031243951558680733
+          },
+          {
+            "feature": "vix_level",
+            "label": "Nivel del VIX (miedo esperado)",
+            "importance": 1.34735792693545e-05,
+            "share": 0.029140573292364514
+          },
+          {
+            "feature": "range_1d",
+            "label": "Rango intradía de la última sesión",
+            "importance": 1.3413056534064106e-05,
+            "share": 0.029009675097584488
+          },
+          {
+            "feature": "skew_chg_20",
+            "label": "Variación del SKEW en 20 sesiones",
+            "importance": 1.1832202639661855e-05,
+            "share": 0.025590614144781285
+          },
+          {
+            "feature": "sessions_to_month_end",
+            "label": "Sesiones hasta fin de mes",
+            "importance": 9.729290670280737e-06,
+            "share": 0.021042449240261676
+          },
+          {
+            "feature": "golden_cross",
+            "label": "Media de 50 por encima de la de 200 (tendencia alcista)",
+            "importance": 9.583631163821021e-06,
+            "share": 0.02072741776726821
+          },
+          {
+            "feature": "dist_sma200",
+            "label": "Distancia del precio a su media de 200 sesiones",
+            "importance": 9.418037448585515e-06,
+            "share": 0.020369272711740855
+          },
+          {
+            "feature": "y10y_chg_60",
+            "label": "Cambio del bono a 10 años en 60 sesiones",
+            "importance": 9.21224096255519e-06,
+            "share": 0.019924177354034536
+          },
+          {
+            "feature": "day_of_week",
+            "label": "Día de la semana",
+            "importance": 9.030329665424665e-06,
+            "share": 0.019530740734056487
+          },
+          {
+            "feature": "rv_ratio_5_60",
+            "label": "Volatilidad reciente frente a la trimestral",
+            "importance": 8.889722801170415e-06,
+            "share": 0.019226637084142916
+          }
+        ]
+      },
+      "calibration": "none",
+      "selection": {
+        "clf_candidate": "logistic",
+        "clf_model": "logistic",
+        "calibration": "none",
+        "clf_val_log_loss": 0.6887022678803604,
+        "clf_best_baseline": "logistic",
+        "clf_dm_p_vs_baseline": null,
+        "clf_best_advanced": "lightgbm",
+        "clf_best_advanced_val_log_loss": 0.6885321868537279,
+        "reg_model": "linear",
+        "reg_val_mse": 0.00012134879705224157,
+        "reg_best_baseline": "linear",
+        "reg_dm_p_vs_baseline": null,
+        "reg_best_advanced": "combo",
+        "clf_is_baseline": true,
+        "reg_is_baseline": true,
+        "rule": "mejor baseline salvo mejora significativa de un avanzado (DM p < 0.1)"
+      },
+      "confidence": {
+        "level": "Baja",
+        "calibration": "buena",
+        "ece_test": 0.006508076580146627,
+        "skill": "sin ventaja demostrada frente a referencias simples",
+        "auc_test": 0.5181913061248321,
+        "auc_test_ci": [
+          0.49140142039900336,
+          0.5467254997231468
+        ],
+        "accuracy_test": 0.5336927223719676,
+        "base_rate_test": 0.5336927223719676
+      },
+      "residual_q10_q90": [
+        -0.011888154015774212,
+        0.01149308845560844
+      ],
+      "challenger": {
+        "clf": {
+          "model": "lightgbm",
+          "features": [
+            "mom_12_1",
+            "dist_sma20",
+            "dist_sma50",
+            "dist_sma200",
+            "sma50_sma200",
+            "golden_cross",
+            "slope_sma50",
+            "slope_sma200",
+            "pos_52w",
+            "drawdown_52w",
+            "rsi_5",
+            "rsi_14",
+            "macd_norm",
+            "macd_signal_norm",
+            "macd_hist_norm",
+            "rv_5",
+            "rv_20",
+            "rv_60",
+            "rv_250",
+            "rv_ratio_5_60",
+            "atr_14_norm",
+            "range_1d",
+            "range_avg_20",
+            "downside_vol_20",
+            "volume_ratio_20",
+            "volume_ratio_60",
+            "vix_level",
+            "vix_chg_5",
+            "vix_chg_20",
+            "vix_z_250",
+            "vrp_20",
+            "skew_level",
+            "skew_chg_20",
+            "y3m",
+            "y10y",
+            "term_10y_3m",
+            "term_30y_5y",
+            "y10y_chg_20",
+            "y10y_chg_60",
+            "y3m_chg_60",
+            "dxy_ret_20",
+            "dxy_ret_60",
+            "ndx_spx_rel_20",
+            "rut_spx_rel_20",
+            "rut_spx_rel_60",
+            "day_of_week",
+            "month",
+            "sessions_to_month_end",
+            "opex_week",
+            "pre_holiday"
+          ],
+          "params": {
+            "learning_rate": 0.03,
+            "subsample": 0.8,
+            "subsample_freq": 1,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 1.0,
+            "num_leaves": 2,
+            "n_estimators": 50,
+            "min_child_samples": 100
+          },
+          "feature_set": "core",
+          "n_train": 9043,
+          "train_start": "1991-01-02",
+          "train_end": "2026-11-30",
+          "global_importance": [
+            {
+              "feature": "rsi_5",
+              "label": "RSI de 5 sesiones (sobrecompra/sobreventa)",
+              "importance": 0.023096133236036327,
+              "share": 0.29761536641319564
+            },
+            {
+              "feature": "dist_sma20",
+              "label": "Distancia del precio a su media de 20 sesiones",
+              "importance": 0.009852062587032867,
+              "share": 0.12695307854349402
+            },
+            {
+              "feature": "slope_sma200",
+              "label": "Pendiente de la media de 200 sesiones",
+              "importance": 0.008418680968299376,
+              "share": 0.10848261029196439
+            },
+            {
+              "feature": "term_30y_5y",
+              "label": "Pendiente de la curva 30 años - 5 años",
+              "importance": 0.00686013365618681,
+              "share": 0.08839926453766503
+            },
+            {
+              "feature": "skew_chg_20",
+              "label": "Variación del SKEW en 20 sesiones",
+              "importance": 0.006608631190453456,
+              "share": 0.08515841907976535
+            },
+            {
+              "feature": "y3m_chg_60",
+              "label": "Cambio del tipo a 3 meses en 60 sesiones",
+              "importance": 0.004988188175195155,
+              "share": 0.06427748906394215
+            },
+            {
+              "feature": "mom_12_1",
+              "label": "Momentum anual excluyendo el último mes",
+              "importance": 0.0030690951834422497,
+              "share": 0.039548173637653256
+            },
+            {
+              "feature": "vrp_20",
+              "label": "Prima de volatilidad (implícita - realizada)",
+              "importance": 0.002851109030562014,
+              "share": 0.03673921734616331
+            },
+            {
+              "feature": "vix_z_250",
+              "label": "VIX frente a su media anual (desviaciones típicas)",
+              "importance": 0.0026175926456107608,
+              "share": 0.0337301394299381
+            },
+            {
+              "feature": "dist_sma50",
+              "label": "Distancia del precio a su media de 50 sesiones",
+              "importance": 0.0018733533755592795,
+              "share": 0.02413991751738589
+            },
+            {
+              "feature": "ndx_spx_rel_20",
+              "label": "Nasdaq 100 frente al S&P 500 (20 sesiones)",
+              "importance": 0.0016528576950054312,
+              "share": 0.021298623605114433
+            },
+            {
+              "feature": "y10y",
+              "label": "Rendimiento del bono a 10 años",
+              "importance": 0.0015894818176082986,
+              "share": 0.020481965908324046
+            },
+            {
+              "feature": "sessions_to_month_end",
+              "label": "Sesiones hasta fin de mes",
+              "importance": 0.0011551299049807598,
+              "share": 0.01488493361257937
+            },
+            {
+              "feature": "dxy_ret_60",
+              "label": "Variación del dólar en 60 sesiones",
+              "importance": 0.0010354926785165733,
+              "share": 0.013343295597812364
+            },
+            {
+              "feature": "dist_sma200",
+              "label": "Distancia del precio a su media de 200 sesiones",
+              "importance": 0.0006485410946040273,
+              "share": 0.00835706105138997
+            },
+            {
+              "feature": "volume_ratio_60",
+              "label": "Volumen de SPY frente a su media de 60 sesiones",
+              "importance": 0.0006456112083414636,
+              "share": 0.008319306715429464
+            },
+            {
+              "feature": "macd_norm",
+              "label": "MACD normalizado",
+              "importance": 0.0006418730976102224,
+              "share": 0.008271137648183368
+            },
+            {
+              "feature": "slope_sma50",
+              "label": "Pendiente de la media de 50 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rv_60",
+              "label": "Volatilidad realizada de 60 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rv_20",
+              "label": "Volatilidad realizada de 20 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            }
+          ]
+        },
+        "reg": {
+          "model": "lightgbm",
+          "features": [
+            "mom_12_1",
+            "dist_sma20",
+            "dist_sma50",
+            "dist_sma200",
+            "sma50_sma200",
+            "golden_cross",
+            "slope_sma50",
+            "slope_sma200",
+            "pos_52w",
+            "drawdown_52w",
+            "rsi_5",
+            "rsi_14",
+            "macd_norm",
+            "macd_signal_norm",
+            "macd_hist_norm",
+            "rv_5",
+            "rv_20",
+            "rv_60",
+            "rv_250",
+            "rv_ratio_5_60",
+            "atr_14_norm",
+            "range_1d",
+            "range_avg_20",
+            "downside_vol_20",
+            "volume_ratio_20",
+            "volume_ratio_60",
+            "vix_level",
+            "vix_chg_5",
+            "vix_chg_20",
+            "vix_z_250",
+            "vrp_20",
+            "skew_level",
+            "skew_chg_20",
+            "y3m",
+            "y10y",
+            "term_10y_3m",
+            "term_30y_5y",
+            "y10y_chg_20",
+            "y10y_chg_60",
+            "y3m_chg_60",
+            "dxy_ret_20",
+            "dxy_ret_60",
+            "ndx_spx_rel_20",
+            "rut_spx_rel_20",
+            "rut_spx_rel_60",
+            "day_of_week",
+            "month",
+            "sessions_to_month_end",
+            "opex_week",
+            "pre_holiday"
+          ],
+          "params": {
+            "learning_rate": 0.03,
+            "subsample": 0.8,
+            "subsample_freq": 1,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 1.0,
+            "num_leaves": 2,
+            "n_estimators": 50,
+            "min_child_samples": 100
+          },
+          "feature_set": "core",
+          "n_train": 9043,
+          "train_start": "1991-01-02",
+          "train_end": "2026-11-30",
+          "global_importance": [
+            {
+              "feature": "rsi_5",
+              "label": "RSI de 5 sesiones (sobrecompra/sobreventa)",
+              "importance": 0.00014368621704320775,
+              "share": 0.4045256952742478
+            },
+            {
+              "feature": "rsi_14",
+              "label": "RSI de 14 sesiones (sobrecompra/sobreventa)",
+              "importance": 0.00011444282899650054,
+              "share": 0.32219558647744123
+            },
+            {
+              "feature": "slope_sma50",
+              "label": "Pendiente de la media de 50 sesiones",
+              "importance": 2.535481276905154e-05,
+              "share": 0.07138244345917101
+            },
+            {
+              "feature": "vrp_20",
+              "label": "Prima de volatilidad (implícita - realizada)",
+              "importance": 1.4454695162938284e-05,
+              "share": 0.04069489566286362
+            },
+            {
+              "feature": "dist_sma20",
+              "label": "Distancia del precio a su media de 20 sesiones",
+              "importance": 1.3836025831555923e-05,
+              "share": 0.038953130540415964
+            },
+            {
+              "feature": "vix_chg_5",
+              "label": "Variación del VIX en 5 sesiones",
+              "importance": 1.1754522089690495e-05,
+              "share": 0.03309298775343691
+            },
+            {
+              "feature": "macd_hist_norm",
+              "label": "Histograma del MACD (aceleración)",
+              "importance": 6.949503984761564e-06,
+              "share": 0.019565223367259073
+            },
+            {
+              "feature": "y10y_chg_20",
+              "label": "Cambio del bono a 10 años en 20 sesiones",
+              "importance": 6.123980452194903e-06,
+              "share": 0.01724109313508544
+            },
+            {
+              "feature": "rv_ratio_5_60",
+              "label": "Volatilidad reciente frente a la trimestral",
+              "importance": 5.701107095826525e-06,
+              "share": 0.016050560445047168
+            },
+            {
+              "feature": "range_1d",
+              "label": "Rango intradía de la última sesión",
+              "importance": 4.5692912082052385e-06,
+              "share": 0.012864112793462317
+            },
+            {
+              "feature": "pos_52w",
+              "label": "Posición del precio en su rango de 52 semanas",
+              "importance": 3.3958728819366365e-06,
+              "share": 0.009560540091436134
+            },
+            {
+              "feature": "skew_level",
+              "label": "Índice SKEW (riesgo de cola percibido)",
+              "importance": 2.806286743132029e-06,
+              "share": 0.007900654072916536
+            },
+            {
+              "feature": "drawdown_52w",
+              "label": "Caída desde el máximo de 52 semanas",
+              "importance": 2.121617582779214e-06,
+              "share": 0.005973076927216668
+            },
+            {
+              "feature": "dist_sma200",
+              "label": "Distancia del precio a su media de 200 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "slope_sma200",
+              "label": "Pendiente de la media de 200 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "mom_12_1",
+              "label": "Momentum anual excluyendo el último mes",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "golden_cross",
+              "label": "Media de 50 por encima de la de 200 (tendencia alcista)",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "dist_sma50",
+              "label": "Distancia del precio a su media de 50 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rv_60",
+              "label": "Volatilidad realizada de 60 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rv_20",
+              "label": "Volatilidad realizada de 20 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            }
+          ]
+        },
+        "calibration": "none",
+        "val_log_loss": 0.6885321868537279
+      },
+      "risk": {
+        "vol": {
+          "model": "xgboost",
+          "target": "vol",
+          "n_train": 9043,
+          "train_end": "2026-11-30",
+          "params": {
+            "learning_rate": 0.03,
+            "subsample": 0.8,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 1.0,
+            "tree_method": "hist",
+            "max_depth": 2,
+            "n_estimators": 300,
+            "min_child_weight": 100
+          },
+          "features": [
+            "mom_12_1",
+            "dist_sma20",
+            "dist_sma50",
+            "dist_sma200",
+            "sma50_sma200",
+            "golden_cross",
+            "slope_sma50",
+            "slope_sma200",
+            "pos_52w",
+            "drawdown_52w",
+            "rsi_5",
+            "rsi_14",
+            "macd_norm",
+            "macd_signal_norm",
+            "macd_hist_norm",
+            "rv_5",
+            "rv_20",
+            "rv_60",
+            "rv_250",
+            "rv_ratio_5_60",
+            "atr_14_norm",
+            "range_1d",
+            "range_avg_20",
+            "downside_vol_20",
+            "volume_ratio_20",
+            "volume_ratio_60",
+            "vix_level",
+            "vix_chg_5",
+            "vix_chg_20",
+            "vix_z_250",
+            "vrp_20",
+            "skew_level",
+            "skew_chg_20",
+            "y3m",
+            "y10y",
+            "term_10y_3m",
+            "term_30y_5y",
+            "y10y_chg_20",
+            "y10y_chg_60",
+            "y3m_chg_60",
+            "dxy_ret_20",
+            "dxy_ret_60",
+            "ndx_spx_rel_20",
+            "rut_spx_rel_20",
+            "rut_spx_rel_60",
+            "day_of_week",
+            "month",
+            "sessions_to_month_end",
+            "opex_week",
+            "pre_holiday"
+          ]
+        },
+        "crash": {
+          "model": "xgboost",
+          "target": "crash",
+          "n_train": 9043,
+          "train_end": "2026-11-30",
+          "params": {
+            "learning_rate": 0.03,
+            "subsample": 0.8,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 1.0,
+            "tree_method": "hist",
+            "max_depth": 2,
+            "n_estimators": 100,
+            "min_child_weight": 20
+          },
+          "features": [
+            "mom_12_1",
+            "dist_sma20",
+            "dist_sma50",
+            "dist_sma200",
+            "sma50_sma200",
+            "golden_cross",
+            "slope_sma50",
+            "slope_sma200",
+            "pos_52w",
+            "drawdown_52w",
+            "rsi_5",
+            "rsi_14",
+            "macd_norm",
+            "macd_signal_norm",
+            "macd_hist_norm",
+            "rv_5",
+            "rv_20",
+            "rv_60",
+            "rv_250",
+            "rv_ratio_5_60",
+            "atr_14_norm",
+            "range_1d",
+            "range_avg_20",
+            "downside_vol_20",
+            "volume_ratio_20",
+            "volume_ratio_60",
+            "vix_level",
+            "vix_chg_5",
+            "vix_chg_20",
+            "vix_z_250",
+            "vrp_20",
+            "skew_level",
+            "skew_chg_20",
+            "y3m",
+            "y10y",
+            "term_10y_3m",
+            "term_30y_5y",
+            "y10y_chg_20",
+            "y10y_chg_60",
+            "y3m_chg_60",
+            "dxy_ret_20",
+            "dxy_ret_60",
+            "ndx_spx_rel_20",
+            "rut_spx_rel_20",
+            "rut_spx_rel_60",
+            "day_of_week",
+            "month",
+            "sessions_to_month_end",
+            "opex_week",
+            "pre_holiday"
+          ]
+        },
+        "range": {
+          "method": "vol_scaled",
+          "mu": 0.0004099556832307724,
+          "z": [
+            -2.6083524215785108,
+            2.3787585255381036
+          ],
+          "n_residuals": 6768
+        },
+        "crash_threshold": -0.02,
+        "confidence": {
+          "vol": "Alta",
+          "crash": "Alta",
+          "range": "Alta"
+        },
+        "test": {
+          "vol_r2_vs_ref": 0.10642303327969738,
+          "vol_r2_vs_hist": 0.1462793992295074,
+          "crash_auc": 0.7670604586518416,
+          "crash_auc_ci": [
+            0.6768792185746106,
+            0.8343941435992007
+          ],
+          "range_coverage": 0.8126684636118598
+        }
+      }
+    },
+    "5": {
+      "clf": {
+        "model": "hist_mean",
+        "features": [],
+        "params": {},
+        "feature_set": "-",
+        "n_train": 9039,
+        "train_start": "1991-01-02",
+        "train_end": "2026-11-23",
+        "hist_mean_value": 0.5784931961500166
+      },
+      "reg": {
+        "model": "linear",
+        "features": [
+          "mom_12_1",
+          "dist_sma20",
+          "dist_sma50",
+          "dist_sma200",
+          "sma50_sma200",
+          "golden_cross",
+          "slope_sma50",
+          "slope_sma200",
+          "pos_52w",
+          "drawdown_52w",
+          "rsi_5",
+          "rsi_14",
+          "macd_norm",
+          "macd_signal_norm",
+          "macd_hist_norm",
+          "rv_5",
+          "rv_20",
+          "rv_60",
+          "rv_250",
+          "rv_ratio_5_60",
+          "atr_14_norm",
+          "range_1d",
+          "range_avg_20",
+          "downside_vol_20",
+          "volume_ratio_20",
+          "volume_ratio_60",
+          "vix_level",
+          "vix_chg_5",
+          "vix_chg_20",
+          "vix_z_250",
+          "vrp_20",
+          "skew_level",
+          "skew_chg_20",
+          "y3m",
+          "y10y",
+          "term_10y_3m",
+          "term_30y_5y",
+          "y10y_chg_20",
+          "y10y_chg_60",
+          "y3m_chg_60",
+          "dxy_ret_20",
+          "dxy_ret_60",
+          "ndx_spx_rel_20",
+          "rut_spx_rel_20",
+          "rut_spx_rel_60",
+          "day_of_week",
+          "month",
+          "sessions_to_month_end",
+          "opex_week",
+          "pre_holiday"
+        ],
+        "params": {
+          "alpha": 100000.0
+        },
+        "feature_set": "core",
+        "n_train": 9039,
+        "train_start": "1991-01-02",
+        "train_end": "2026-11-23",
+        "global_importance": [
+          {
+            "feature": "rsi_5",
+            "label": "RSI de 5 sesiones (sobrecompra/sobreventa)",
+            "importance": 9.156342257852246e-05,
+            "share": 0.058099991394310685
+          },
+          {
+            "feature": "vix_chg_5",
+            "label": "Variación del VIX en 5 sesiones",
+            "importance": 8.14831711380376e-05,
+            "share": 0.05170374160971566
+          },
+          {
+            "feature": "term_10y_3m",
+            "label": "Pendiente de la curva 10 años - 3 meses",
+            "importance": 7.262462252151569e-05,
+            "share": 0.046082702291917896
+          },
+          {
+            "feature": "rsi_14",
+            "label": "RSI de 14 sesiones (sobrecompra/sobreventa)",
+            "importance": 7.096429807835197e-05,
+            "share": 0.045029172037772465
+          },
+          {
+            "feature": "dist_sma50",
+            "label": "Distancia del precio a su media de 50 sesiones",
+            "importance": 6.797542594783485e-05,
+            "share": 0.04313263475059517
+          },
+          {
+            "feature": "dist_sma20",
+            "label": "Distancia del precio a su media de 20 sesiones",
+            "importance": 6.663859555274047e-05,
+            "share": 0.042284372068146524
+          },
+          {
+            "feature": "vrp_20",
+            "label": "Prima de volatilidad (implícita - realizada)",
+            "importance": 5.9401508574362713e-05,
+            "share": 0.0376922032814999
+          },
+          {
+            "feature": "rut_spx_rel_60",
+            "label": "Russell 2000 frente al S&P 500 (60 sesiones)",
+            "importance": 5.91532846989128e-05,
+            "share": 0.037534697100304736
+          },
+          {
+            "feature": "y10y_chg_20",
+            "label": "Cambio del bono a 10 años en 20 sesiones",
+            "importance": 5.68382513701449e-05,
+            "share": 0.03606573260890413
+          },
+          {
+            "feature": "vix_z_250",
+            "label": "VIX frente a su media anual (desviaciones típicas)",
+            "importance": 5.0703218207997724e-05,
+            "share": 0.03217285307375042
+          },
+          {
+            "feature": "sessions_to_month_end",
+            "label": "Sesiones hasta fin de mes",
+            "importance": 4.846752693349805e-05,
+            "share": 0.030754233715159132
+          },
+          {
+            "feature": "rut_spx_rel_20",
+            "label": "Russell 2000 frente al S&P 500 (20 sesiones)",
+            "importance": 4.591301390334292e-05,
+            "share": 0.029133311507479654
+          },
+          {
+            "feature": "opex_week",
+            "label": "Semana de vencimiento de opciones",
+            "importance": 4.465940764910668e-05,
+            "share": 0.028337857268965157
+          },
+          {
+            "feature": "macd_norm",
+            "label": "MACD normalizado",
+            "importance": 4.3242331943710566e-05,
+            "share": 0.027438676308161786
+          },
+          {
+            "feature": "vix_level",
+            "label": "Nivel del VIX (miedo esperado)",
+            "importance": 3.937023699591447e-05,
+            "share": 0.024981705207589612
+          },
+          {
+            "feature": "golden_cross",
+            "label": "Media de 50 por encima de la de 200 (tendencia alcista)",
+            "importance": 3.5160071751086174e-05,
+            "share": 0.022310217427811852
+          },
+          {
+            "feature": "macd_signal_norm",
+            "label": "Señal del MACD",
+            "importance": 3.458998811488317e-05,
+            "share": 0.021948480683764007
+          },
+          {
+            "feature": "y10y_chg_60",
+            "label": "Cambio del bono a 10 años en 60 sesiones",
+            "importance": 3.438004288185826e-05,
+            "share": 0.021815263555258754
+          },
+          {
+            "feature": "macd_hist_norm",
+            "label": "Histograma del MACD (aceleración)",
+            "importance": 3.2957815710367955e-05,
+            "share": 0.020912813820448118
+          },
+          {
+            "feature": "slope_sma50",
+            "label": "Pendiente de la media de 50 sesiones",
+            "importance": 3.0078815162081664e-05,
+            "share": 0.019085993651769922
+          }
+        ]
+      },
+      "calibration": "none",
+      "selection": {
+        "clf_candidate": "hist_mean",
+        "clf_model": "hist_mean",
+        "calibration": "none",
+        "clf_val_log_loss": 0.672607098689624,
+        "clf_best_baseline": "hist_mean",
+        "clf_dm_p_vs_baseline": null,
+        "clf_best_advanced": "parsi_logistic",
+        "clf_best_advanced_val_log_loss": 0.6727562973243987,
+        "reg_model": "linear",
+        "reg_val_mse": 0.0005041529001049392,
+        "reg_best_baseline": "linear",
+        "reg_dm_p_vs_baseline": null,
+        "reg_best_advanced": "xgboost",
+        "clf_is_baseline": true,
+        "reg_is_baseline": true,
+        "rule": "mejor baseline salvo mejora significativa de un avanzado (DM p < 0.1)"
+      },
+      "confidence": {
+        "level": "Baja",
+        "calibration": "buena",
+        "ece_test": 0.004029101793647238,
+        "skill": "sin ventaja demostrada frente a referencias simples",
+        "auc_test": 0.4517735528874672,
+        "auc_test_ci": [
+          0.40447507397026616,
+          0.5016106300419588
+        ],
+        "accuracy_test": 0.5824324324324325,
+        "base_rate_test": 0.5824324324324325
+      },
+      "residual_q10_q90": [
+        -0.026446512512827338,
+        0.02529173517902219
+      ],
+      "challenger": {
+        "clf": {
+          "model": "xgboost",
+          "features": [
+            "mom_12_1",
+            "dist_sma20",
+            "dist_sma50",
+            "dist_sma200",
+            "sma50_sma200",
+            "golden_cross",
+            "slope_sma50",
+            "slope_sma200",
+            "pos_52w",
+            "drawdown_52w",
+            "rsi_5",
+            "rsi_14",
+            "macd_norm",
+            "macd_signal_norm",
+            "macd_hist_norm",
+            "rv_5",
+            "rv_20",
+            "rv_60",
+            "rv_250",
+            "rv_ratio_5_60",
+            "atr_14_norm",
+            "range_1d",
+            "range_avg_20",
+            "downside_vol_20",
+            "volume_ratio_20",
+            "volume_ratio_60",
+            "vix_level",
+            "vix_chg_5",
+            "vix_chg_20",
+            "vix_z_250",
+            "vrp_20",
+            "skew_level",
+            "skew_chg_20",
+            "y3m",
+            "y10y",
+            "term_10y_3m",
+            "term_30y_5y",
+            "y10y_chg_20",
+            "y10y_chg_60",
+            "y3m_chg_60",
+            "dxy_ret_20",
+            "dxy_ret_60",
+            "ndx_spx_rel_20",
+            "rut_spx_rel_20",
+            "rut_spx_rel_60",
+            "day_of_week",
+            "month",
+            "sessions_to_month_end",
+            "opex_week",
+            "pre_holiday"
+          ],
+          "params": {
+            "learning_rate": 0.03,
+            "subsample": 0.8,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 1.0,
+            "tree_method": "hist",
+            "max_depth": 1,
+            "n_estimators": 50,
+            "min_child_weight": 100
+          },
+          "feature_set": "core",
+          "n_train": 9039,
+          "train_start": "1991-01-02",
+          "train_end": "2026-11-23",
+          "global_importance": [
+            {
+              "feature": "vix_chg_5",
+              "label": "Variación del VIX en 5 sesiones",
+              "importance": 0.01836576499044895,
+              "share": 0.14474068582057953
+            },
+            {
+              "feature": "month",
+              "label": "Mes del año",
+              "importance": 0.01737142540514469,
+              "share": 0.1369042992591858
+            },
+            {
+              "feature": "slope_sma200",
+              "label": "Pendiente de la media de 200 sesiones",
+              "importance": 0.015305306762456894,
+              "share": 0.1206212043762207
+            },
+            {
+              "feature": "y3m_chg_60",
+              "label": "Cambio del tipo a 3 meses en 60 sesiones",
+              "importance": 0.015033544041216373,
+              "share": 0.11847943812608719
+            },
+            {
+              "feature": "y10y",
+              "label": "Rendimiento del bono a 10 años",
+              "importance": 0.014469387009739876,
+              "share": 0.11403331160545349
+            },
+            {
+              "feature": "dist_sma200",
+              "label": "Distancia del precio a su media de 200 sesiones",
+              "importance": 0.01446735393255949,
+              "share": 0.1140172928571701
+            },
+            {
+              "feature": "term_10y_3m",
+              "label": "Pendiente de la curva 10 años - 3 meses",
+              "importance": 0.008996476419270039,
+              "share": 0.07090127468109131
+            },
+            {
+              "feature": "rut_spx_rel_60",
+              "label": "Russell 2000 frente al S&P 500 (60 sesiones)",
+              "importance": 0.007930594496428967,
+              "share": 0.06250105798244476
+            },
+            {
+              "feature": "y10y_chg_60",
+              "label": "Cambio del bono a 10 años en 60 sesiones",
+              "importance": 0.007877295836806297,
+              "share": 0.06208100914955139
+            },
+            {
+              "feature": "term_30y_5y",
+              "label": "Pendiente de la curva 30 años - 5 años",
+              "importance": 0.002901937812566757,
+              "share": 0.02287018671631813
+            },
+            {
+              "feature": "vix_z_250",
+              "label": "VIX frente a su media anual (desviaciones típicas)",
+              "importance": 0.002130193170160055,
+              "share": 0.016788063570857048
+            },
+            {
+              "feature": "mom_12_1",
+              "label": "Momentum anual excluyendo el último mes",
+              "importance": 0.0020380900241434574,
+              "share": 0.01606219820678234
+            },
+            {
+              "feature": "sma50_sma200",
+              "label": "Separación entre medias de 50 y 200 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "dist_sma20",
+              "label": "Distancia del precio a su media de 20 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "golden_cross",
+              "label": "Media de 50 por encima de la de 200 (tendencia alcista)",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "slope_sma50",
+              "label": "Pendiente de la media de 50 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "pos_52w",
+              "label": "Posición del precio en su rango de 52 semanas",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "dist_sma50",
+              "label": "Distancia del precio a su media de 50 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rv_60",
+              "label": "Volatilidad realizada de 60 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rv_20",
+              "label": "Volatilidad realizada de 20 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            }
+          ]
+        },
+        "reg": {
+          "model": "xgboost",
+          "features": [
+            "mom_12_1",
+            "dist_sma20",
+            "dist_sma50",
+            "dist_sma200",
+            "sma50_sma200",
+            "golden_cross",
+            "slope_sma50",
+            "slope_sma200",
+            "pos_52w",
+            "drawdown_52w",
+            "rsi_5",
+            "rsi_14",
+            "macd_norm",
+            "macd_signal_norm",
+            "macd_hist_norm",
+            "rv_5",
+            "rv_20",
+            "rv_60",
+            "rv_250",
+            "rv_ratio_5_60",
+            "atr_14_norm",
+            "range_1d",
+            "range_avg_20",
+            "downside_vol_20",
+            "volume_ratio_20",
+            "volume_ratio_60",
+            "vix_level",
+            "vix_chg_5",
+            "vix_chg_20",
+            "vix_z_250",
+            "vrp_20",
+            "skew_level",
+            "skew_chg_20",
+            "y3m",
+            "y10y",
+            "term_10y_3m",
+            "term_30y_5y",
+            "y10y_chg_20",
+            "y10y_chg_60",
+            "y3m_chg_60",
+            "dxy_ret_20",
+            "dxy_ret_60",
+            "ndx_spx_rel_20",
+            "rut_spx_rel_20",
+            "rut_spx_rel_60",
+            "day_of_week",
+            "month",
+            "sessions_to_month_end",
+            "opex_week",
+            "pre_holiday"
+          ],
+          "params": {
+            "learning_rate": 0.03,
+            "subsample": 0.8,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 1.0,
+            "tree_method": "hist",
+            "max_depth": 1,
+            "n_estimators": 50,
+            "min_child_weight": 100
+          },
+          "feature_set": "core",
+          "n_train": 9039,
+          "train_start": "1991-01-02",
+          "train_end": "2026-11-23",
+          "global_importance": [
+            {
+              "feature": "slope_sma50",
+              "label": "Pendiente de la media de 50 sesiones",
+              "importance": 0.00025369299692101777,
+              "share": 0.282569020986557
+            },
+            {
+              "feature": "vrp_20",
+              "label": "Prima de volatilidad (implícita - realizada)",
+              "importance": 0.00021053111413493752,
+              "share": 0.23449432849884033
+            },
+            {
+              "feature": "rsi_5",
+              "label": "RSI de 5 sesiones (sobrecompra/sobreventa)",
+              "importance": 0.0001164554269053042,
+              "share": 0.12971068918704987
+            },
+            {
+              "feature": "rsi_14",
+              "label": "RSI de 14 sesiones (sobrecompra/sobreventa)",
+              "importance": 0.00010198826930718496,
+              "share": 0.1135968491435051
+            },
+            {
+              "feature": "vix_z_250",
+              "label": "VIX frente a su media anual (desviaciones típicas)",
+              "importance": 6.228019628906623e-05,
+              "share": 0.06936909258365631
+            },
+            {
+              "feature": "rv_ratio_5_60",
+              "label": "Volatilidad reciente frente a la trimestral",
+              "importance": 4.0089027606882155e-05,
+              "share": 0.0446520671248436
+            },
+            {
+              "feature": "slope_sma200",
+              "label": "Pendiente de la media de 200 sesiones",
+              "importance": 3.781474515562877e-05,
+              "share": 0.042118921875953674
+            },
+            {
+              "feature": "y10y_chg_20",
+              "label": "Cambio del bono a 10 años en 20 sesiones",
+              "importance": 2.167149432352744e-05,
+              "share": 0.024138201028108597
+            },
+            {
+              "feature": "rv_250",
+              "label": "Volatilidad realizada de 250 sesiones",
+              "importance": 2.0354598746052943e-05,
+              "share": 0.0226714126765728
+            },
+            {
+              "feature": "macd_signal_norm",
+              "label": "Señal del MACD",
+              "importance": 1.32359664348769e-05,
+              "share": 0.014742519706487656
+            },
+            {
+              "feature": "dxy_ret_60",
+              "label": "Variación del dólar en 60 sesiones",
+              "importance": 1.0419131285743788e-05,
+              "share": 0.011605064384639263
+            },
+            {
+              "feature": "rv_5",
+              "label": "Volatilidad realizada de 5 sesiones",
+              "importance": 9.276012860937044e-06,
+              "share": 0.010331833735108376
+            },
+            {
+              "feature": "drawdown_52w",
+              "label": "Caída desde el máximo de 52 semanas",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "pos_52w",
+              "label": "Posición del precio en su rango de 52 semanas",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "dist_sma20",
+              "label": "Distancia del precio a su media de 20 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "mom_12_1",
+              "label": "Momentum anual excluyendo el último mes",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "dist_sma50",
+              "label": "Distancia del precio a su media de 50 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "dist_sma200",
+              "label": "Distancia del precio a su media de 200 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rv_60",
+              "label": "Volatilidad realizada de 60 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rv_20",
+              "label": "Volatilidad realizada de 20 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            }
+          ]
+        },
+        "calibration": "none",
+        "val_log_loss": 0.6737855564725671
+      },
+      "risk": {
+        "vol": {
+          "model": "xgboost",
+          "target": "vol",
+          "n_train": 9039,
+          "train_end": "2026-11-23",
+          "params": {
+            "learning_rate": 0.03,
+            "subsample": 0.8,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 1.0,
+            "tree_method": "hist",
+            "max_depth": 2,
+            "n_estimators": 300,
+            "min_child_weight": 100
+          },
+          "features": [
+            "mom_12_1",
+            "dist_sma20",
+            "dist_sma50",
+            "dist_sma200",
+            "sma50_sma200",
+            "golden_cross",
+            "slope_sma50",
+            "slope_sma200",
+            "pos_52w",
+            "drawdown_52w",
+            "rsi_5",
+            "rsi_14",
+            "macd_norm",
+            "macd_signal_norm",
+            "macd_hist_norm",
+            "rv_5",
+            "rv_20",
+            "rv_60",
+            "rv_250",
+            "rv_ratio_5_60",
+            "atr_14_norm",
+            "range_1d",
+            "range_avg_20",
+            "downside_vol_20",
+            "volume_ratio_20",
+            "volume_ratio_60",
+            "vix_level",
+            "vix_chg_5",
+            "vix_chg_20",
+            "vix_z_250",
+            "vrp_20",
+            "skew_level",
+            "skew_chg_20",
+            "y3m",
+            "y10y",
+            "term_10y_3m",
+            "term_30y_5y",
+            "y10y_chg_20",
+            "y10y_chg_60",
+            "y3m_chg_60",
+            "dxy_ret_20",
+            "dxy_ret_60",
+            "ndx_spx_rel_20",
+            "rut_spx_rel_20",
+            "rut_spx_rel_60",
+            "day_of_week",
+            "month",
+            "sessions_to_month_end",
+            "opex_week",
+            "pre_holiday"
+          ]
+        },
+        "crash": {
+          "model": "logit_vol",
+          "target": "crash",
+          "n_train": 9039,
+          "train_end": "2026-11-23",
+          "params": {
+            "C": 0.01
+          },
+          "features": [
+            "log_vix",
+            "log_rv_20",
+            "vix_z_250",
+            "drawdown_52w",
+            "dist_sma200"
+          ]
+        },
+        "range": {
+          "method": "vol_scaled",
+          "mu": 0.0020039182907517915,
+          "z": [
+            -1.524321151741585,
+            1.2897426738973248
+          ],
+          "n_residuals": 6764
+        },
+        "crash_threshold": -0.03,
+        "confidence": {
+          "vol": "Alta",
+          "crash": "Alta",
+          "range": "Alta"
+        },
+        "test": {
+          "vol_r2_vs_ref": 0.36458876832694054,
+          "vol_r2_vs_hist": 0.47416012879098024,
+          "crash_auc": 0.726131700787747,
+          "crash_auc_ci": [
+            0.6379356768194867,
+            0.7999493943449211
+          ],
+          "range_coverage": 0.7945945945945946
+        }
+      }
+    },
+    "20": {
+      "clf": {
+        "model": "logistic",
+        "features": [
+          "mom_12_1",
+          "dist_sma20",
+          "dist_sma50",
+          "dist_sma200",
+          "sma50_sma200",
+          "golden_cross",
+          "slope_sma50",
+          "slope_sma200",
+          "pos_52w",
+          "drawdown_52w",
+          "rsi_5",
+          "rsi_14",
+          "macd_norm",
+          "macd_signal_norm",
+          "macd_hist_norm",
+          "rv_5",
+          "rv_20",
+          "rv_60",
+          "rv_250",
+          "rv_ratio_5_60",
+          "atr_14_norm",
+          "range_1d",
+          "range_avg_20",
+          "downside_vol_20",
+          "volume_ratio_20",
+          "volume_ratio_60",
+          "vix_level",
+          "vix_chg_5",
+          "vix_chg_20",
+          "vix_z_250",
+          "vrp_20",
+          "skew_level",
+          "skew_chg_20",
+          "vix_vix3m",
+          "vix9d_vix",
+          "vvix_level",
+          "vvix_vix",
+          "y3m",
+          "y10y",
+          "term_10y_3m",
+          "term_30y_5y",
+          "y10y_chg_20",
+          "y10y_chg_60",
+          "y3m_chg_60",
+          "dxy_ret_20",
+          "dxy_ret_60",
+          "ndx_spx_rel_20",
+          "rut_spx_rel_20",
+          "rut_spx_rel_60",
+          "gold_ret_20",
+          "oil_ret_20",
+          "oil_ret_60",
+          "copper_gold_chg_60",
+          "hyg_ief_rel_20",
+          "hyg_ief_rel_60",
+          "lqd_ief_rel_20",
+          "tip_ief_rel_20",
+          "rsp_spy_rel_20",
+          "rsp_spy_rel_60",
+          "sector_pct_above_sma50",
+          "sector_pct_above_sma200",
+          "sector_dispersion_20",
+          "defensive_cyclical_20",
+          "day_of_week",
+          "month",
+          "sessions_to_month_end",
+          "opex_week",
+          "pre_holiday",
+          "cpi_yoy",
+          "unrate",
+          "unrate_chg_3m",
+          "payems_chg_3m",
+          "indpro_yoy",
+          "claims_yoy",
+          "nfci",
+          "nfci_chg_4w",
+          "baa10y",
+          "breakeven_10y",
+          "baa10y_chg_20"
+        ],
+        "params": {
+          "C": 0.0001
+        },
+        "feature_set": "extended_macro",
+        "n_train": 9024,
+        "train_start": "1991-01-02",
+        "train_end": "2026-11-02",
+        "global_importance": [
+          {
+            "feature": "cpi_yoy",
+            "label": "Inflación interanual",
+            "importance": 0.02958493518144609,
+            "share": 0.059733820233223864
+          },
+          {
+            "feature": "term_10y_3m",
+            "label": "Pendiente de la curva 10 años - 3 meses",
+            "importance": 0.028681702194609388,
+            "share": 0.05791013677630495
+          },
+          {
+            "feature": "rsp_spy_rel_60",
+            "label": "S&P equiponderado frente al normal (60 sesiones)",
+            "importance": 0.02363014693399511,
+            "share": 0.047710733195222635
+          },
+          {
+            "feature": "copper_gold_chg_60",
+            "label": "Cobre frente a oro (ciclo económico)",
+            "importance": 0.019671059930365734,
+            "share": 0.039717090825818244
+          },
+          {
+            "feature": "y10y_chg_60",
+            "label": "Cambio del bono a 10 años en 60 sesiones",
+            "importance": 0.01668585515446992,
+            "share": 0.033689777115340616
+          },
+          {
+            "feature": "month",
+            "label": "Mes del año",
+            "importance": 0.01659144664610246,
+            "share": 0.033499160477760644
+          },
+          {
+            "feature": "vix_vix3m",
+            "label": "Estructura temporal del VIX (>1 = tensión)",
+            "importance": 0.01610982648329977,
+            "share": 0.032526739478724816
+          },
+          {
+            "feature": "rsp_spy_rel_20",
+            "label": "S&P equiponderado frente al normal (20 sesiones)",
+            "importance": 0.015525622216418232,
+            "share": 0.031347194806973455
+          },
+          {
+            "feature": "defensive_cyclical_20",
+            "label": "Sectores defensivos frente a cíclicos",
+            "importance": 0.015321712735168115,
+            "share": 0.030935488909287965
+          },
+          {
+            "feature": "sector_dispersion_20",
+            "label": "Dispersión entre sectores",
+            "importance": 0.014814208472569696,
+            "share": 0.02991080630634413
+          },
+          {
+            "feature": "gold_ret_20",
+            "label": "Variación del oro en 20 sesiones",
+            "importance": 0.012935823967906003,
+            "share": 0.026118231415025072
+          },
+          {
+            "feature": "golden_cross",
+            "label": "Media de 50 por encima de la de 200 (tendencia alcista)",
+            "importance": 0.012695740580124508,
+            "share": 0.025633488155025738
+          },
+          {
+            "feature": "unrate",
+            "label": "Tasa de paro",
+            "importance": 0.012637363224528806,
+            "share": 0.02551562065105934
+          },
+          {
+            "feature": "vvix_level",
+            "label": "Volatilidad del VIX (VVIX)",
+            "importance": 0.012294035999896716,
+            "share": 0.02482242167693394
+          },
+          {
+            "feature": "y10y_chg_20",
+            "label": "Cambio del bono a 10 años en 20 sesiones",
+            "importance": 0.012192947488736465,
+            "share": 0.02461831769914062
+          },
+          {
+            "feature": "breakeven_10y",
+            "label": "Inflación esperada a 10 años",
+            "importance": 0.011964875855555555,
+            "share": 0.024157826917154047
+          },
+          {
+            "feature": "skew_chg_20",
+            "label": "Variación del SKEW en 20 sesiones",
+            "importance": 0.010395830179867884,
+            "share": 0.020989826319741098
+          },
+          {
+            "feature": "nfci",
+            "label": "Condiciones financieras",
+            "importance": 0.010168201605342141,
+            "share": 0.020530230100676432
+          },
+          {
+            "feature": "vix_z_250",
+            "label": "VIX frente a su media anual (desviaciones típicas)",
+            "importance": 0.00874367636060596,
+            "share": 0.017654025222589527
+          },
+          {
+            "feature": "term_30y_5y",
+            "label": "Pendiente de la curva 30 años - 5 años",
+            "importance": 0.00858579540733543,
+            "share": 0.017335253779519867
+          }
+        ]
+      },
+      "reg": {
+        "model": "linear",
+        "features": [
+          "mom_12_1",
+          "dist_sma20",
+          "dist_sma50",
+          "dist_sma200",
+          "sma50_sma200",
+          "golden_cross",
+          "slope_sma50",
+          "slope_sma200",
+          "pos_52w",
+          "drawdown_52w",
+          "rsi_5",
+          "rsi_14",
+          "macd_norm",
+          "macd_signal_norm",
+          "macd_hist_norm",
+          "rv_5",
+          "rv_20",
+          "rv_60",
+          "rv_250",
+          "rv_ratio_5_60",
+          "atr_14_norm",
+          "range_1d",
+          "range_avg_20",
+          "downside_vol_20",
+          "volume_ratio_20",
+          "volume_ratio_60",
+          "vix_level",
+          "vix_chg_5",
+          "vix_chg_20",
+          "vix_z_250",
+          "vrp_20",
+          "skew_level",
+          "skew_chg_20",
+          "y3m",
+          "y10y",
+          "term_10y_3m",
+          "term_30y_5y",
+          "y10y_chg_20",
+          "y10y_chg_60",
+          "y3m_chg_60",
+          "dxy_ret_20",
+          "dxy_ret_60",
+          "ndx_spx_rel_20",
+          "rut_spx_rel_20",
+          "rut_spx_rel_60",
+          "day_of_week",
+          "month",
+          "sessions_to_month_end",
+          "opex_week",
+          "pre_holiday",
+          "cpi_yoy",
+          "unrate",
+          "unrate_chg_3m",
+          "payems_chg_3m",
+          "indpro_yoy",
+          "claims_yoy",
+          "nfci",
+          "nfci_chg_4w",
+          "baa10y",
+          "breakeven_10y",
+          "baa10y_chg_20",
+          "cot_nc_net_pct",
+          "cot_nc_net_z_156w",
+          "cot_nc_net_chg_4w",
+          "margin_debt_yoy",
+          "margin_debt_chg_3m"
+        ],
+        "params": {
+          "alpha": 100000.0
+        },
+        "feature_set": "core_macro_positioning",
+        "n_train": 9024,
+        "train_start": "1991-01-02",
+        "train_end": "2026-11-02",
+        "global_importance": [
+          {
+            "feature": "cpi_yoy",
+            "label": "Inflación interanual",
+            "importance": 0.00043747856868722,
+            "share": 0.07107048224331351
+          },
+          {
+            "feature": "nfci",
+            "label": "Condiciones financieras",
+            "importance": 0.00027436602740099034,
+            "share": 0.04457207112358412
+          },
+          {
+            "feature": "term_10y_3m",
+            "label": "Pendiente de la curva 10 años - 3 meses",
+            "importance": 0.0002647504264647437,
+            "share": 0.043009970841394296
+          },
+          {
+            "feature": "skew_chg_20",
+            "label": "Variación del SKEW en 20 sesiones",
+            "importance": 0.0002323042373242943,
+            "share": 0.03773893249981516
+          },
+          {
+            "feature": "cot_nc_net_pct",
+            "label": "Posición neta de los especuladores en futuros",
+            "importance": 0.00020585563515807285,
+            "share": 0.033442230797934014
+          },
+          {
+            "feature": "rut_spx_rel_60",
+            "label": "Russell 2000 frente al S&P 500 (60 sesiones)",
+            "importance": 0.00019468671089338692,
+            "share": 0.031627785724630784
+          },
+          {
+            "feature": "unrate",
+            "label": "Tasa de paro",
+            "importance": 0.0001778601118703956,
+            "share": 0.028894224374031545
+          },
+          {
+            "feature": "dist_sma50",
+            "label": "Distancia del precio a su media de 50 sesiones",
+            "importance": 0.000166363585361221,
+            "share": 0.027026558751960247
+          },
+          {
+            "feature": "vrp_20",
+            "label": "Prima de volatilidad (implícita - realizada)",
+            "importance": 0.0001591810353281911,
+            "share": 0.02585971920570324
+          },
+          {
+            "feature": "vix_z_250",
+            "label": "VIX frente a su media anual (desviaciones típicas)",
+            "importance": 0.0001521493417589754,
+            "share": 0.024717387012263458
+          },
+          {
+            "feature": "macd_norm",
+            "label": "MACD normalizado",
+            "importance": 0.00015187869786087733,
+            "share": 0.0246734196188166
+          },
+          {
+            "feature": "macd_signal_norm",
+            "label": "Señal del MACD",
+            "importance": 0.0001416737135599669,
+            "share": 0.02301557119500115
+          },
+          {
+            "feature": "cot_nc_net_z_156w",
+            "label": "Posición de especuladores frente a su media de 3 años",
+            "importance": 0.00014077064346183278,
+            "share": 0.02286886314581258
+          },
+          {
+            "feature": "golden_cross",
+            "label": "Media de 50 por encima de la de 200 (tendencia alcista)",
+            "importance": 0.00013967131483214826,
+            "share": 0.022690271961128928
+          },
+          {
+            "feature": "nfci_chg_4w",
+            "label": "Cambio de condiciones financieras",
+            "importance": 0.00013616795797573414,
+            "share": 0.022121134912877805
+          },
+          {
+            "feature": "ndx_spx_rel_20",
+            "label": "Nasdaq 100 frente al S&P 500 (20 sesiones)",
+            "importance": 0.0001313643977134058,
+            "share": 0.021340773613459332
+          },
+          {
+            "feature": "rsi_14",
+            "label": "RSI de 14 sesiones (sobrecompra/sobreventa)",
+            "importance": 0.00012925096662489877,
+            "share": 0.020997436642464545
+          },
+          {
+            "feature": "breakeven_10y",
+            "label": "Inflación esperada a 10 años",
+            "importance": 0.00012870986553294275,
+            "share": 0.02090953218656606
+          },
+          {
+            "feature": "mom_12_1",
+            "label": "Momentum anual excluyendo el último mes",
+            "importance": 0.00012636786731595566,
+            "share": 0.020529063394246188
+          },
+          {
+            "feature": "y10y_chg_20",
+            "label": "Cambio del bono a 10 años en 20 sesiones",
+            "importance": 0.00012386588156031376,
+            "share": 0.02012260386240452
+          }
+        ]
+      },
+      "calibration": "none",
+      "selection": {
+        "clf_candidate": "logistic",
+        "clf_model": "logistic",
+        "calibration": "none",
+        "clf_val_log_loss": 0.6347833658886929,
+        "clf_best_baseline": "logistic",
+        "clf_dm_p_vs_baseline": null,
+        "clf_best_advanced": "combo",
+        "clf_best_advanced_val_log_loss": 0.6316560657482821,
+        "reg_model": "linear",
+        "reg_val_mse": 0.0017602145150702085,
+        "reg_best_baseline": "linear",
+        "reg_dm_p_vs_baseline": null,
+        "reg_best_advanced": "xgboost",
+        "clf_is_baseline": true,
+        "reg_is_baseline": true,
+        "rule": "mejor baseline salvo mejora significativa de un avanzado (DM p < 0.1)"
+      },
+      "confidence": {
+        "level": "Baja",
+        "calibration": "buena",
+        "ece_test": 0.02085575823170844,
+        "skill": "sin ventaja demostrada frente a referencias simples",
+        "auc_test": 0.5446132789701688,
+        "auc_test_ci": [
+          0.4288245909957734,
+          0.6722301524750334
+        ],
+        "accuracy_test": 0.6525597269624573,
+        "base_rate_test": 0.6525597269624573
+      },
+      "residual_q10_q90": [
+        -0.05382657348478564,
+        0.04762058813771856
+      ],
+      "challenger": {
+        "clf": {
+          "model": "xgboost",
+          "features": [
+            "mom_12_1",
+            "dist_sma20",
+            "dist_sma50",
+            "dist_sma200",
+            "sma50_sma200",
+            "golden_cross",
+            "slope_sma50",
+            "slope_sma200",
+            "pos_52w",
+            "drawdown_52w",
+            "rsi_5",
+            "rsi_14",
+            "macd_norm",
+            "macd_signal_norm",
+            "macd_hist_norm",
+            "rv_5",
+            "rv_20",
+            "rv_60",
+            "rv_250",
+            "rv_ratio_5_60",
+            "atr_14_norm",
+            "range_1d",
+            "range_avg_20",
+            "downside_vol_20",
+            "volume_ratio_20",
+            "volume_ratio_60",
+            "vix_level",
+            "vix_chg_5",
+            "vix_chg_20",
+            "vix_z_250",
+            "vrp_20",
+            "skew_level",
+            "skew_chg_20",
+            "y3m",
+            "y10y",
+            "term_10y_3m",
+            "term_30y_5y",
+            "y10y_chg_20",
+            "y10y_chg_60",
+            "y3m_chg_60",
+            "dxy_ret_20",
+            "dxy_ret_60",
+            "ndx_spx_rel_20",
+            "rut_spx_rel_20",
+            "rut_spx_rel_60",
+            "day_of_week",
+            "month",
+            "sessions_to_month_end",
+            "opex_week",
+            "pre_holiday",
+            "cot_nc_net_pct",
+            "cot_nc_net_z_156w",
+            "cot_nc_net_chg_4w",
+            "margin_debt_yoy",
+            "margin_debt_chg_3m"
+          ],
+          "params": {
+            "learning_rate": 0.03,
+            "subsample": 0.8,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 1.0,
+            "tree_method": "hist",
+            "max_depth": 1,
+            "n_estimators": 50,
+            "min_child_weight": 100
+          },
+          "feature_set": "core_positioning",
+          "n_train": 9024,
+          "train_start": "1991-01-02",
+          "train_end": "2026-11-02",
+          "global_importance": [
+            {
+              "feature": "margin_debt_yoy",
+              "label": "Crecimiento anual de la deuda en margen",
+              "importance": 0.12910692393779755,
+              "share": 0.49792903661727905
+            },
+            {
+              "feature": "slope_sma200",
+              "label": "Pendiente de la media de 200 sesiones",
+              "importance": 0.05727113410830498,
+              "share": 0.22087863087654114
+            },
+            {
+              "feature": "month",
+              "label": "Mes del año",
+              "importance": 0.01887921243906021,
+              "share": 0.0728118047118187
+            },
+            {
+              "feature": "y10y",
+              "label": "Rendimiento del bono a 10 años",
+              "importance": 0.0168458204716444,
+              "share": 0.06496958434581757
+            },
+            {
+              "feature": "term_10y_3m",
+              "label": "Pendiente de la curva 10 años - 3 meses",
+              "importance": 0.010368269868195057,
+              "share": 0.03998749703168869
+            },
+            {
+              "feature": "y3m_chg_60",
+              "label": "Cambio del tipo a 3 meses en 60 sesiones",
+              "importance": 0.00967398565262556,
+              "share": 0.037309836596250534
+            },
+            {
+              "feature": "y10y_chg_60",
+              "label": "Cambio del bono a 10 años en 60 sesiones",
+              "importance": 0.009165281429886818,
+              "share": 0.03534790873527527
+            },
+            {
+              "feature": "cot_nc_net_chg_4w",
+              "label": "Cambio reciente del posicionamiento especulativo",
+              "importance": 0.00497879832983017,
+              "share": 0.019201822578907013
+            },
+            {
+              "feature": "cot_nc_net_z_156w",
+              "label": "Posición de especuladores frente a su media de 3 años",
+              "importance": 0.0029983625281602144,
+              "share": 0.011563839390873909
+            },
+            {
+              "feature": "drawdown_52w",
+              "label": "Caída desde el máximo de 52 semanas",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rsi_5",
+              "label": "RSI de 5 sesiones (sobrecompra/sobreventa)",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rsi_14",
+              "label": "RSI de 14 sesiones (sobrecompra/sobreventa)",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "macd_norm",
+              "label": "MACD normalizado",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "macd_signal_norm",
+              "label": "Señal del MACD",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "macd_hist_norm",
+              "label": "Histograma del MACD (aceleración)",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "slope_sma50",
+              "label": "Pendiente de la media de 50 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "pos_52w",
+              "label": "Posición del precio en su rango de 52 semanas",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "dist_sma20",
+              "label": "Distancia del precio a su media de 20 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "mom_12_1",
+              "label": "Momentum anual excluyendo el último mes",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "dist_sma200",
+              "label": "Distancia del precio a su media de 200 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            }
+          ]
+        },
+        "reg": {
+          "model": "xgboost",
+          "features": [
+            "mom_12_1",
+            "dist_sma20",
+            "dist_sma50",
+            "dist_sma200",
+            "sma50_sma200",
+            "golden_cross",
+            "slope_sma50",
+            "slope_sma200",
+            "pos_52w",
+            "drawdown_52w",
+            "rsi_5",
+            "rsi_14",
+            "macd_norm",
+            "macd_signal_norm",
+            "macd_hist_norm",
+            "rv_5",
+            "rv_20",
+            "rv_60",
+            "rv_250",
+            "rv_ratio_5_60",
+            "atr_14_norm",
+            "range_1d",
+            "range_avg_20",
+            "downside_vol_20",
+            "volume_ratio_20",
+            "volume_ratio_60",
+            "vix_level",
+            "vix_chg_5",
+            "vix_chg_20",
+            "vix_z_250",
+            "vrp_20",
+            "skew_level",
+            "skew_chg_20",
+            "y3m",
+            "y10y",
+            "term_10y_3m",
+            "term_30y_5y",
+            "y10y_chg_20",
+            "y10y_chg_60",
+            "y3m_chg_60",
+            "dxy_ret_20",
+            "dxy_ret_60",
+            "ndx_spx_rel_20",
+            "rut_spx_rel_20",
+            "rut_spx_rel_60",
+            "day_of_week",
+            "month",
+            "sessions_to_month_end",
+            "opex_week",
+            "pre_holiday"
+          ],
+          "params": {
+            "learning_rate": 0.03,
+            "subsample": 0.8,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 1.0,
+            "tree_method": "hist",
+            "max_depth": 1,
+            "n_estimators": 50,
+            "min_child_weight": 100
+          },
+          "feature_set": "core",
+          "n_train": 9024,
+          "train_start": "1991-01-02",
+          "train_end": "2026-11-02",
+          "global_importance": [
+            {
+              "feature": "slope_sma50",
+              "label": "Pendiente de la media de 50 sesiones",
+              "importance": 0.0012376694940030575,
+              "share": 0.3823690414428711
+            },
+            {
+              "feature": "slope_sma200",
+              "label": "Pendiente de la media de 200 sesiones",
+              "importance": 0.001229126239195466,
+              "share": 0.379729688167572
+            },
+            {
+              "feature": "vrp_20",
+              "label": "Prima de volatilidad (implícita - realizada)",
+              "importance": 0.0005093170912005007,
+              "share": 0.1573498398065567
+            },
+            {
+              "feature": "rv_250",
+              "label": "Volatilidad realizada de 250 sesiones",
+              "importance": 0.00014942983398213983,
+              "share": 0.04616526886820793
+            },
+            {
+              "feature": "macd_norm",
+              "label": "MACD normalizado",
+              "importance": 8.99230653885752e-05,
+              "share": 0.027781082317233086
+            },
+            {
+              "feature": "macd_signal_norm",
+              "label": "Señal del MACD",
+              "importance": 2.1379548343247734e-05,
+              "share": 0.006605057045817375
+            },
+            {
+              "feature": "golden_cross",
+              "label": "Media de 50 por encima de la de 200 (tendencia alcista)",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "sma50_sma200",
+              "label": "Separación entre medias de 50 y 200 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "dist_sma20",
+              "label": "Distancia del precio a su media de 20 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "mom_12_1",
+              "label": "Momentum anual excluyendo el último mes",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "drawdown_52w",
+              "label": "Caída desde el máximo de 52 semanas",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "pos_52w",
+              "label": "Posición del precio en su rango de 52 semanas",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rsi_14",
+              "label": "RSI de 14 sesiones (sobrecompra/sobreventa)",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rsi_5",
+              "label": "RSI de 5 sesiones (sobrecompra/sobreventa)",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "macd_hist_norm",
+              "label": "Histograma del MACD (aceleración)",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rv_5",
+              "label": "Volatilidad realizada de 5 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "dist_sma50",
+              "label": "Distancia del precio a su media de 50 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "dist_sma200",
+              "label": "Distancia del precio a su media de 200 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rv_60",
+              "label": "Volatilidad realizada de 60 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rv_20",
+              "label": "Volatilidad realizada de 20 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            }
+          ]
+        },
+        "calibration": "none",
+        "val_log_loss": 0.6339951059598562
+      },
+      "risk": {
+        "vol": {
+          "model": "har",
+          "target": "vol",
+          "n_train": 9024,
+          "train_end": "2026-11-02",
+          "params": {
+            "alpha": 100.0
+          },
+          "features": [
+            "log_rv_5",
+            "log_rv_20",
+            "log_rv_60",
+            "log_vix"
+          ]
+        },
+        "crash": {
+          "model": "hist_mean",
+          "target": "crash",
+          "n_train": 9024,
+          "train_end": "2026-11-02",
+          "value": 0.08089539007092199,
+          "features": []
+        },
+        "range": {
+          "method": "vol_scaled",
+          "mu": 0.007924844483272568,
+          "z": [
+            -1.4746128985700497,
+            1.0604578088398635
+          ],
+          "n_residuals": 6749
+        },
+        "crash_threshold": -0.05,
+        "confidence": {
+          "vol": "Alta",
+          "crash": "Baja",
+          "range": "Alta"
+        },
+        "test": {
+          "vol_r2_vs_ref": 0.40599716478869596,
+          "vol_r2_vs_hist": 0.40880131946259857,
+          "crash_auc": 0.3630164217804667,
+          "crash_auc_ci": [
+            0.2271797592182508,
+            0.48926129946987196
+          ],
+          "range_coverage": 0.78839590443686
+        }
+      }
+    },
+    "60": {
+      "clf": {
+        "model": "hist_mean",
+        "features": [],
+        "params": {},
+        "feature_set": "-",
+        "n_train": 8984,
+        "train_start": "1991-01-02",
+        "train_end": "2026-09-04",
+        "hist_mean_value": 0.7043633125556545
+      },
+      "reg": {
+        "model": "linear",
+        "features": [
+          "mom_12_1",
+          "dist_sma20",
+          "dist_sma50",
+          "dist_sma200",
+          "sma50_sma200",
+          "golden_cross",
+          "slope_sma50",
+          "slope_sma200",
+          "pos_52w",
+          "drawdown_52w",
+          "rsi_5",
+          "rsi_14",
+          "macd_norm",
+          "macd_signal_norm",
+          "macd_hist_norm",
+          "rv_5",
+          "rv_20",
+          "rv_60",
+          "rv_250",
+          "rv_ratio_5_60",
+          "atr_14_norm",
+          "range_1d",
+          "range_avg_20",
+          "downside_vol_20",
+          "volume_ratio_20",
+          "volume_ratio_60",
+          "vix_level",
+          "vix_chg_5",
+          "vix_chg_20",
+          "vix_z_250",
+          "vrp_20",
+          "skew_level",
+          "skew_chg_20",
+          "y3m",
+          "y10y",
+          "term_10y_3m",
+          "term_30y_5y",
+          "y10y_chg_20",
+          "y10y_chg_60",
+          "y3m_chg_60",
+          "dxy_ret_20",
+          "dxy_ret_60",
+          "ndx_spx_rel_20",
+          "rut_spx_rel_20",
+          "rut_spx_rel_60",
+          "day_of_week",
+          "month",
+          "sessions_to_month_end",
+          "opex_week",
+          "pre_holiday",
+          "cpi_yoy",
+          "unrate",
+          "unrate_chg_3m",
+          "payems_chg_3m",
+          "indpro_yoy",
+          "claims_yoy",
+          "nfci",
+          "nfci_chg_4w",
+          "baa10y",
+          "breakeven_10y",
+          "baa10y_chg_20"
+        ],
+        "params": {
+          "alpha": 100000.0
+        },
+        "feature_set": "core_macro",
+        "n_train": 8984,
+        "train_start": "1991-01-02",
+        "train_end": "2026-09-04",
+        "global_importance": [
+          {
+            "feature": "cpi_yoy",
+            "label": "Inflación interanual",
+            "importance": 0.0012351141622839621,
+            "share": 0.0868579437298842
+          },
+          {
+            "feature": "rut_spx_rel_60",
+            "label": "Russell 2000 frente al S&P 500 (60 sesiones)",
+            "importance": 0.0008228964302677233,
+            "share": 0.05786921890972846
+          },
+          {
+            "feature": "term_10y_3m",
+            "label": "Pendiente de la curva 10 años - 3 meses",
+            "importance": 0.0007717641307335284,
+            "share": 0.05427340037623519
+          },
+          {
+            "feature": "nfci",
+            "label": "Condiciones financieras",
+            "importance": 0.000669234403419748,
+            "share": 0.047063118478736184
+          },
+          {
+            "feature": "unrate",
+            "label": "Tasa de paro",
+            "importance": 0.0005511861928027376,
+            "share": 0.03876151758362113
+          },
+          {
+            "feature": "breakeven_10y",
+            "label": "Inflación esperada a 10 años",
+            "importance": 0.00044024642277086165,
+            "share": 0.030959809371469988
+          },
+          {
+            "feature": "vix_z_250",
+            "label": "VIX frente a su media anual (desviaciones típicas)",
+            "importance": 0.0004306815905263397,
+            "share": 0.03028717384817213
+          },
+          {
+            "feature": "golden_cross",
+            "label": "Media de 50 por encima de la de 200 (tendencia alcista)",
+            "importance": 0.00042552148395845403,
+            "share": 0.02992429545231209
+          },
+          {
+            "feature": "dxy_ret_60",
+            "label": "Variación del dólar en 60 sesiones",
+            "importance": 0.0004163653625409804,
+            "share": 0.029280402034887187
+          },
+          {
+            "feature": "y10y_chg_60",
+            "label": "Cambio del bono a 10 años en 60 sesiones",
+            "importance": 0.00038417522596154494,
+            "share": 0.027016668724191756
+          },
+          {
+            "feature": "sma50_sma200",
+            "label": "Separación entre medias de 50 y 200 sesiones",
+            "importance": 0.0003742148586571511,
+            "share": 0.026316217665275702
+          },
+          {
+            "feature": "vrp_20",
+            "label": "Prima de volatilidad (implícita - realizada)",
+            "importance": 0.00037338960558107906,
+            "share": 0.026258182718035008
+          },
+          {
+            "feature": "nfci_chg_4w",
+            "label": "Cambio de condiciones financieras",
+            "importance": 0.0003646774050963712,
+            "share": 0.025645507515554212
+          },
+          {
+            "feature": "rut_spx_rel_20",
+            "label": "Russell 2000 frente al S&P 500 (20 sesiones)",
+            "importance": 0.0003352564603620832,
+            "share": 0.0235765143485701
+          },
+          {
+            "feature": "y3m",
+            "label": "Tipo de interés a 3 meses",
+            "importance": 0.00032258982804919033,
+            "share": 0.022685748401359274
+          },
+          {
+            "feature": "skew_chg_20",
+            "label": "Variación del SKEW en 20 sesiones",
+            "importance": 0.00031817459634325804,
+            "share": 0.022375252449827875
+          },
+          {
+            "feature": "rv_250",
+            "label": "Volatilidad realizada de 250 sesiones",
+            "importance": 0.0003118851841754585,
+            "share": 0.02193295697233566
+          },
+          {
+            "feature": "vix_level",
+            "label": "Nivel del VIX (miedo esperado)",
+            "importance": 0.00030115976789681244,
+            "share": 0.02117870474848654
+          },
+          {
+            "feature": "slope_sma200",
+            "label": "Pendiente de la media de 200 sesiones",
+            "importance": 0.00029780904385530335,
+            "share": 0.020943069040356057
+          },
+          {
+            "feature": "mom_12_1",
+            "label": "Momentum anual excluyendo el último mes",
+            "importance": 0.00027389376418671953,
+            "share": 0.01926125526218911
+          }
+        ]
+      },
+      "calibration": "none",
+      "selection": {
+        "clf_candidate": "hist_mean",
+        "clf_model": "hist_mean",
+        "calibration": "none",
+        "clf_val_log_loss": 0.5729686507754399,
+        "clf_best_baseline": "hist_mean",
+        "clf_dm_p_vs_baseline": null,
+        "clf_best_advanced": "combo",
+        "clf_best_advanced_val_log_loss": 0.574447565567348,
+        "reg_model": "linear",
+        "reg_val_mse": 0.004058545335842409,
+        "reg_best_baseline": "linear",
+        "reg_dm_p_vs_baseline": null,
+        "reg_best_advanced": "combo",
+        "clf_is_baseline": true,
+        "reg_is_baseline": true,
+        "rule": "mejor baseline salvo mejora significativa de un avanzado (DM p < 0.1)"
+      },
+      "confidence": {
+        "level": "Baja",
+        "calibration": "baja",
+        "ece_test": 0.1380234672981314,
+        "skill": "sin ventaja demostrada frente a referencias simples",
+        "auc_test": 0.3382486975795176,
+        "auc_test_ci": [
+          0.16299373902558972,
+          0.5659147966330235
+        ],
+        "accuracy_test": 0.744561403508772,
+        "base_rate_test": 0.744561403508772
+      },
+      "residual_q10_q90": [
+        -0.07870753274611741,
+        0.07998281221037742
+      ],
+      "challenger": {
+        "clf": {
+          "model": "lightgbm",
+          "features": [
+            "mom_12_1",
+            "dist_sma20",
+            "dist_sma50",
+            "dist_sma200",
+            "sma50_sma200",
+            "golden_cross",
+            "slope_sma50",
+            "slope_sma200",
+            "pos_52w",
+            "drawdown_52w",
+            "rsi_5",
+            "rsi_14",
+            "macd_norm",
+            "macd_signal_norm",
+            "macd_hist_norm",
+            "rv_5",
+            "rv_20",
+            "rv_60",
+            "rv_250",
+            "rv_ratio_5_60",
+            "atr_14_norm",
+            "range_1d",
+            "range_avg_20",
+            "downside_vol_20",
+            "volume_ratio_20",
+            "volume_ratio_60",
+            "vix_level",
+            "vix_chg_5",
+            "vix_chg_20",
+            "vix_z_250",
+            "vrp_20",
+            "skew_level",
+            "skew_chg_20",
+            "y3m",
+            "y10y",
+            "term_10y_3m",
+            "term_30y_5y",
+            "y10y_chg_20",
+            "y10y_chg_60",
+            "y3m_chg_60",
+            "dxy_ret_20",
+            "dxy_ret_60",
+            "ndx_spx_rel_20",
+            "rut_spx_rel_20",
+            "rut_spx_rel_60",
+            "day_of_week",
+            "month",
+            "sessions_to_month_end",
+            "opex_week",
+            "pre_holiday",
+            "cot_nc_net_pct",
+            "cot_nc_net_z_156w",
+            "cot_nc_net_chg_4w",
+            "margin_debt_yoy",
+            "margin_debt_chg_3m"
+          ],
+          "params": {
+            "learning_rate": 0.03,
+            "subsample": 0.8,
+            "subsample_freq": 1,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 1.0,
+            "num_leaves": 2,
+            "n_estimators": 50,
+            "min_child_samples": 400
+          },
+          "feature_set": "core_positioning",
+          "n_train": 8984,
+          "train_start": "1991-01-02",
+          "train_end": "2026-09-04",
+          "global_importance": [
+            {
+              "feature": "margin_debt_yoy",
+              "label": "Crecimiento anual de la deuda en margen",
+              "importance": 0.17134391327191045,
+              "share": 0.4492835472354709
+            },
+            {
+              "feature": "margin_debt_chg_3m",
+              "label": "Crecimiento trimestral de la deuda en margen",
+              "importance": 0.0999095919201082,
+              "share": 0.2619744991436081
+            },
+            {
+              "feature": "slope_sma200",
+              "label": "Pendiente de la media de 200 sesiones",
+              "importance": 0.07161390893283569,
+              "share": 0.18777994748890242
+            },
+            {
+              "feature": "term_10y_3m",
+              "label": "Pendiente de la curva 10 años - 3 meses",
+              "importance": 0.011152182912610786,
+              "share": 0.029242312742357467
+            },
+            {
+              "feature": "rv_250",
+              "label": "Volatilidad realizada de 250 sesiones",
+              "importance": 0.00972728024043166,
+              "share": 0.025506053223141218
+            },
+            {
+              "feature": "mom_12_1",
+              "label": "Momentum anual excluyendo el último mes",
+              "importance": 0.006015279141332441,
+              "share": 0.01577275724957092
+            },
+            {
+              "feature": "cot_nc_net_z_156w",
+              "label": "Posición de especuladores frente a su media de 3 años",
+              "importance": 0.005893277591457042,
+              "share": 0.015452855082931014
+            },
+            {
+              "feature": "y3m_chg_60",
+              "label": "Cambio del tipo a 3 meses en 60 sesiones",
+              "importance": 0.005716005754297054,
+              "share": 0.014988027834017908
+            },
+            {
+              "feature": "slope_sma50",
+              "label": "Pendiente de la media de 50 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "drawdown_52w",
+              "label": "Caída desde el máximo de 52 semanas",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "golden_cross",
+              "label": "Media de 50 por encima de la de 200 (tendencia alcista)",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rsi_14",
+              "label": "RSI de 14 sesiones (sobrecompra/sobreventa)",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "macd_norm",
+              "label": "MACD normalizado",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "macd_signal_norm",
+              "label": "Señal del MACD",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rsi_5",
+              "label": "RSI de 5 sesiones (sobrecompra/sobreventa)",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "macd_hist_norm",
+              "label": "Histograma del MACD (aceleración)",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rv_5",
+              "label": "Volatilidad realizada de 5 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rv_20",
+              "label": "Volatilidad realizada de 20 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "pos_52w",
+              "label": "Posición del precio en su rango de 52 semanas",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "dist_sma200",
+              "label": "Distancia del precio a su media de 200 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            }
+          ]
+        },
+        "reg": {
+          "model": "lightgbm",
+          "features": [
+            "mom_12_1",
+            "dist_sma20",
+            "dist_sma50",
+            "dist_sma200",
+            "sma50_sma200",
+            "golden_cross",
+            "slope_sma50",
+            "slope_sma200",
+            "pos_52w",
+            "drawdown_52w",
+            "rsi_5",
+            "rsi_14",
+            "macd_norm",
+            "macd_signal_norm",
+            "macd_hist_norm",
+            "rv_5",
+            "rv_20",
+            "rv_60",
+            "rv_250",
+            "rv_ratio_5_60",
+            "atr_14_norm",
+            "range_1d",
+            "range_avg_20",
+            "downside_vol_20",
+            "volume_ratio_20",
+            "volume_ratio_60",
+            "vix_level",
+            "vix_chg_5",
+            "vix_chg_20",
+            "vix_z_250",
+            "vrp_20",
+            "skew_level",
+            "skew_chg_20",
+            "y3m",
+            "y10y",
+            "term_10y_3m",
+            "term_30y_5y",
+            "y10y_chg_20",
+            "y10y_chg_60",
+            "y3m_chg_60",
+            "dxy_ret_20",
+            "dxy_ret_60",
+            "ndx_spx_rel_20",
+            "rut_spx_rel_20",
+            "rut_spx_rel_60",
+            "day_of_week",
+            "month",
+            "sessions_to_month_end",
+            "opex_week",
+            "pre_holiday"
+          ],
+          "params": {
+            "learning_rate": 0.03,
+            "subsample": 0.8,
+            "subsample_freq": 1,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 1.0,
+            "num_leaves": 2,
+            "n_estimators": 50,
+            "min_child_samples": 400
+          },
+          "feature_set": "core",
+          "n_train": 8984,
+          "train_start": "1991-01-02",
+          "train_end": "2026-09-04",
+          "global_importance": [
+            {
+              "feature": "slope_sma200",
+              "label": "Pendiente de la media de 200 sesiones",
+              "importance": 0.003935375554001078,
+              "share": 0.36783537301234376
+            },
+            {
+              "feature": "rv_250",
+              "label": "Volatilidad realizada de 250 sesiones",
+              "importance": 0.002390829161930325,
+              "share": 0.22346826230937894
+            },
+            {
+              "feature": "vix_level",
+              "label": "Nivel del VIX (miedo esperado)",
+              "importance": 0.00219203837792404,
+              "share": 0.20488749887702365
+            },
+            {
+              "feature": "rut_spx_rel_60",
+              "label": "Russell 2000 frente al S&P 500 (60 sesiones)",
+              "importance": 0.0013966464111478131,
+              "share": 0.13054305658035462
+            },
+            {
+              "feature": "y3m",
+              "label": "Tipo de interés a 3 meses",
+              "importance": 0.0006417433056369403,
+              "share": 0.05998306514028669
+            },
+            {
+              "feature": "term_10y_3m",
+              "label": "Pendiente de la curva 10 años - 3 meses",
+              "importance": 0.00014210864473640554,
+              "share": 0.013282744080612353
+            },
+            {
+              "feature": "dist_sma20",
+              "label": "Distancia del precio a su media de 20 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "dist_sma50",
+              "label": "Distancia del precio a su media de 50 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "sma50_sma200",
+              "label": "Separación entre medias de 50 y 200 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "drawdown_52w",
+              "label": "Caída desde el máximo de 52 semanas",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rsi_5",
+              "label": "RSI de 5 sesiones (sobrecompra/sobreventa)",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rsi_14",
+              "label": "RSI de 14 sesiones (sobrecompra/sobreventa)",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "macd_norm",
+              "label": "MACD normalizado",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "dist_sma200",
+              "label": "Distancia del precio a su media de 200 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "golden_cross",
+              "label": "Media de 50 por encima de la de 200 (tendencia alcista)",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "slope_sma50",
+              "label": "Pendiente de la media de 50 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "pos_52w",
+              "label": "Posición del precio en su rango de 52 semanas",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "mom_12_1",
+              "label": "Momentum anual excluyendo el último mes",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rv_60",
+              "label": "Volatilidad realizada de 60 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            },
+            {
+              "feature": "rv_20",
+              "label": "Volatilidad realizada de 20 sesiones",
+              "importance": 0.0,
+              "share": 0.0
+            }
+          ]
+        },
+        "calibration": "none",
+        "val_log_loss": 0.5786612145856458
+      },
+      "risk": {
+        "vol": {
+          "model": "hist_mean",
+          "target": "vol",
+          "n_train": 8984,
+          "train_end": "2026-09-04",
+          "value": -1.9533703033833587,
+          "features": []
+        },
+        "crash": {
+          "model": "hist_mean",
+          "target": "crash",
+          "n_train": 8984,
+          "train_end": "2026-09-04",
+          "value": 0.053428317008014245,
+          "features": []
+        },
+        "range": {
+          "method": "uncond",
+          "mu": 0.023319421376827514,
+          "q": [
+            -0.06314107653667154,
+            0.09738277163972589
+          ]
+        },
+        "crash_threshold": -0.1,
+        "confidence": {
+          "vol": "Baja",
+          "crash": "Baja",
+          "range": "Moderada"
+        },
+        "test": {
+          "vol_r2_vs_ref": 0.0,
+          "vol_r2_vs_hist": 0.0,
+          "crash_auc": 0.3546254545454545,
+          "crash_auc_ci": [
+            0.13844154415640142,
+            0.7022848455651964
+          ],
+          "range_coverage": 0.7908771929824562
+        }
+      }
+    }
+  }
+}

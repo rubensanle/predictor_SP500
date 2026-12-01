@@ -1,0 +1,103 @@
+{
+  "generated_at_utc": "2026-12-01T22:49:16Z",
+  "status": "warning",
+  "predictions_allowed": true,
+  "checks": [
+    {
+      "name": "ingestion",
+      "status": "ok",
+      "message": "Última ingesta 2026-12-01T22:49:03Z: 51 series ok",
+      "details": {}
+    },
+    {
+      "name": "freshness",
+      "status": "ok",
+      "message": "Último dato 2026-12-01; última sesión cerrada 2026-12-01 (0 sesiones de retraso)",
+      "details": {
+        "lag": 0,
+        "expected": "2026-12-01"
+      }
+    },
+    {
+      "name": "input_VIX_close",
+      "status": "warning",
+      "message": "VIX_close: última observación real 2026-11-30 (1 sesiones antes del último dato del índice; se rellena hacia delante)",
+      "details": {
+        "lag": 1
+      }
+    },
+    {
+      "name": "anomaly",
+      "status": "ok",
+      "message": "Último retorno 0.81% (1.1 desv. robustas)",
+      "details": {}
+    },
+    {
+      "name": "validation_range",
+      "status": "ok",
+      "message": "0/79 variables del modelo fuera del rango histórico (p0,5-p99,5)",
+      "details": {
+        "out_of_range": {}
+      }
+    },
+    {
+      "name": "drift",
+      "status": "ok",
+      "message": "Deriva de distribución: PSI mediano 2.34 en las últimas 60 sesiones, percentil 17% de su historia (aviso si > 95 %)",
+      "details": {
+        "top_psi": {
+          "y3m": 8.27999630270725,
+          "cpi_yoy": 8.277645407296603,
+          "skew_level": 7.392952832431415,
+          "baa10y": 7.2933396822666845,
+          "payems_chg_3m": 6.895349340555608,
+          "unrate": 6.856133605378524,
+          "y10y": 6.802558948428541,
+          "y3m_chg_60": 6.514159436835759
+        },
+        "psi_median": 2.341075670484531,
+        "historical_percentile": 0.16981132075471697
+      }
+    },
+    {
+      "name": "model",
+      "status": "ok",
+      "message": "Modelo v20261201-126ad7dc entrenado con datos hasta 2026-12-01 (0 días)",
+      "details": {
+        "version": "v20261201-126ad7dc"
+      }
+    },
+    {
+      "name": "degradation_h1",
+      "status": "ok",
+      "message": "h=1: 1 predicciones evaluadas en vivo (< 30: insuficiente para medir degradación)",
+      "details": {
+        "n": 1
+      }
+    },
+    {
+      "name": "degradation_h5",
+      "status": "ok",
+      "message": "h=5: 0 predicciones evaluadas en vivo (< 30: insuficiente para medir degradación)",
+      "details": {
+        "n": 0
+      }
+    },
+    {
+      "name": "degradation_h20",
+      "status": "ok",
+      "message": "h=20: 0 predicciones evaluadas en vivo (< 30: insuficiente para medir degradación)",
+      "details": {
+        "n": 0
+      }
+    },
+    {
+      "name": "degradation_h60",
+      "status": "ok",
+      "message": "h=60: 0 predicciones evaluadas en vivo (< 30: insuficiente para medir degradación)",
+      "details": {
+        "n": 0
+      }
+    }
+  ]
+}
