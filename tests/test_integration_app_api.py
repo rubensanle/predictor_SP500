@@ -51,7 +51,27 @@ def test_api_endpoints():
                 assert abs(p["prob_up"] + p["prob_down"] - 1) < 1e-9  # suman 100 %
 
 
-def test_streamlit_app_renders_without_errors():
+@pytest.fixture
+def isolated_src_modules():
+    """La app descarga los módulos de src/ al arrancar (`_drop_stale_src_modules`), pensado para el proceso
+    persistente de Streamlit Cloud. AppTest la ejecuta en el proceso de pytest: sin restaurar sys.modules, los tests
+    posteriores verían dos copias de cada módulo (clases distintas, catálogo de variables vacío)."""
+    import sys
+
+    before = {n: m for n, m in sys.modules.items() if n == "src" or n.startswith("src.")}
+    had_mtimes = hasattr(sys, "_sp500_src_mtimes")
+    try:
+        yield
+    finally:
+        for n in [n for n in sys.modules if n == "src" or n.startswith("src.")]:
+            if n not in before:
+                sys.modules.pop(n, None)
+        sys.modules.update(before)
+        if not had_mtimes and hasattr(sys, "_sp500_src_mtimes"):
+            del sys._sp500_src_mtimes
+
+
+def test_streamlit_app_renders_without_errors(isolated_src_modules):
     from streamlit.testing.v1 import AppTest
 
     at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=120)

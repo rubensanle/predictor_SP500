@@ -85,6 +85,12 @@ Estrategia de persistencia propuesta:
 3. En Streamlit Cloud: *New app* → repositorio → `app/streamlit_app.py`, Python 3.12. La app es de solo
    lectura y funciona sin el dataset completo (muestra avisos si falta el backtest).
 4. Restringir visibilidad de la app a los correos autorizados.
+5. **Después de subir cambios en `src/`**, reiniciar la app: *Manage app* → ⋮ → *Reboot app*.
+   - Al recibir un `git push`, Streamlit Cloud descarga el código y vuelve a ejecutar `app/streamlit_app.py`, pero
+     solo recarga los módulos de la carpeta del script (`app/`).
+   - Los módulos de `src/` ya importados siguen en memoria con la versión anterior.
+   - Ocurrió el 2-dic-2026: `AttributeError` en `service.evidence_for` tras subir la ronda 5.
+   - Las publicaciones diarias no tienen este problema, porque solo cambian artefactos JSON.
 
 ## 5. Opción C — VM pequeña (mayor persistencia y control)
 Cualquier VM Linux con Docker: Opción A + `systemd`/cron + backups. Recomendable si se quiere alta
