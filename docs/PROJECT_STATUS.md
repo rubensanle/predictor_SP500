@@ -56,5 +56,6 @@ Registro del estado del proyecto por fases (actualizado el 1-dic-2026).
 | 2026-12-02 | Nowcast con la sesión asiática a 1 sesión | Supera la frecuencia histórica en validación y test; flujo a las 09:00 |
 | 2026-12-02 | Intradía descartado | Aperturas de ^GSPC no fiables antes de 2010 |
 | 2026-12-02 | Primera ejecución programada real | Equipo suspendido a las 09:00; se ejecutó al despertar (11:26), resultado 0, publicación automática OK |
+| 2026-12-02 | Despertar el equipo para la tarea (solo enchufado) | La ejecución de las 09:00 no debe depender de que el PC esté despierto |
 | 2026-12-02 | Salvaguarda de apertura | Predicción a 1 sesión emitida tras la apertura de Nueva York = no válida |
 | 2026-12-02 | Ronda 4 (5-60 sesiones) sin mejora | Nowcast propagado, opinión e historia larga (validación 1990-2020): ninguno supera la frecuencia histórica |

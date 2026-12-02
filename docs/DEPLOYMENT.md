@@ -4,7 +4,9 @@
 > - App pública: <https://predictor-sp500.streamlit.app> (Streamlit Community Cloud, Python 3.12, `app/streamlit_app.py`).
 > - Código: <https://github.com/rubensanle/predictor_SP500> (público, para portfolio).
 > - Cálculo diario en local: tarea de Windows `SP500-Predictor-Daily`, de lunes a viernes a las 09:00
->   (`scripts/scheduled_daily.py`: flujo diario + publicación de artefactos).
+>   (`scripts/scheduled_daily.py`: flujo diario + publicación de artefactos). Despierta el equipo si está en
+>   suspensión y enchufado (WakeToRun + «Permitir temporizadores de reactivación» solo con corriente alterna en el
+>   plan de energía: `powercfg /setacvalueindex SCHEME_CURRENT SUB_SLEEP RTCWAKE 1`).
 >
 > No verificado: Docker (no instalado en el equipo de desarrollo) y el workflow de GitHub Actions, que no se usa:
 > el cálculo se hace en local.

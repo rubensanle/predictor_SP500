@@ -67,7 +67,9 @@
 
 - Si el equipo está suspendido a las 09:00, la tarea se ejecuta al despertarlo (2-dic-2026: a las 11:26). Si eso
   ocurre tras la apertura de Nueva York, la predicción a 1 sesión se registra como no válida (no sería ex ante) y
-  el resto lleva un aviso. La opción «activar el equipo para ejecutar la tarea» (WakeToRun) no está activada.
+  el resto lleva un aviso. Desde el 2-dic-2026 la tarea despierta el equipo (WakeToRun) **solo si está enchufado**:
+  el plan de energía permite los temporizadores de reactivación con corriente alterna y no con batería. Con
+  batería, o si una utilidad del fabricante restablece su perfil de energía, vuelve a ejecutarse al despertar.
 
 - No se ha desplegado en ningún servicio público (requiere decisión y cuentas del usuario). Docker no está
   instalado en el equipo de desarrollo: `Dockerfile` y `docker-compose.yml` **no se han probado**.
