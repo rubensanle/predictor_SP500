@@ -4,14 +4,15 @@
 #     (sesión asiática usada por el modelo a 1 sesión) y aún no ha abierto la siguiente sesión de Nueva York.
 #     El lunes procesa el cierre del viernes.
 #   - ejecuta el flujo diario y, si SP500_PUBLISH=1 en .env, publica los artefactos para la app desplegada.
-#   - si el equipo está apagado a esa hora, se ejecuta en cuanto esté disponible.
+#   - despierta el equipo si está en suspensión (WakeToRun; requiere que el plan de energía permita los
+#     temporizadores de reactivación) y, si estaba apagado, se ejecuta en cuanto esté disponible.
 # Uso:      powershell -ExecutionPolicy Bypass -File scripts\register_windows_task.ps1
 # Eliminar: Unregister-ScheduledTask -TaskName "SP500-Predictor-Daily" -Confirm:$false
 $project = Split-Path -Parent $PSScriptRoot
 $python = Join-Path $project ".venv\Scripts\python.exe"
 $action = New-ScheduledTaskAction -Execute $python -Argument "-m scripts.scheduled_daily" -WorkingDirectory $project
 $trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Tuesday, Wednesday, Thursday, Friday -At 09:00
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 1) `
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -WakeToRun -ExecutionTimeLimit (New-TimeSpan -Hours 1) `
     -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 Register-ScheduledTask -TaskName "SP500-Predictor-Daily" -Action $action -Trigger $trigger -Settings $settings `
     -Description "Flujo diario del sistema predictivo del S&P 500 (datos, predicciones, publicación)" -Force
