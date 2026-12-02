@@ -78,6 +78,8 @@ def main() -> int:
 
         from src.utils.io import read_parquet
         data = read_parquet(path("data_processed") / "dataset.parquet")
+        from src.evaluation.reliability import write_current_regime
+        run["steps"]["regime"] = write_current_regime(data)
         n_eval = PredictionRegistry().update_matured(data["close"])
         run["steps"]["matured_evaluated"] = n_eval
         log.info("8. Predicciones vencidas evaluadas: %d", n_eval)

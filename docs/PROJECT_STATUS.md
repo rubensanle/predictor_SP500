@@ -13,10 +13,11 @@ Registro del estado del proyecto por fases (actualizado el 1-dic-2026).
 | G. Comparación y selección | Hecho | `docs/MODEL_COMPARISON_REPORT.md`, `models/selection.json` |
 | H. Registro histórico y explicabilidad | Hecho | `data/predictions/predictions.db`, SHAP/contribuciones lineales |
 | I. Aplicación web | Hecho y verificada en navegador (escritorio y móvil) | `app/streamlit_app.py` |
-| J. Automatización, tests, monitorización | Hecho | `scripts/run_daily.py`, 67 tests (66 sin red + 1 con descarga real, todos en verde), `docs/MONITORING.md` |
+| J. Automatización, tests, monitorización | Hecho | `scripts/run_daily.py`, 89 tests (88 sin red + 1 con descarga real, todos en verde), `docs/MONITORING.md` |
 | K. Despliegue y documentación | **Desplegado**: <https://predictor-sp500.streamlit.app> (modo público) | `docs/DEPLOYMENT.md`, `scripts/publish_artifacts.py` |
 | Mejora — Bloque A (riesgo) | Hecho y adoptado | `src/models/risk.py`, `docs/RISK_REPORT.md`: confianza Alta en 8 de 12 salidas |
 | Mejora — Bloque B (dirección) | Hecho; solo se adoptan las nuevas fuentes donde la validación las justifica | `src/models/blockb.py`, `docs/IMPROVEMENT_EXPERIMENTS.md` |
+| Mejora — Ronda 5 (5-60 sesiones, preregistrada) | Hecho: **sin mejora demostrable** con 186 variables, una docena de familias de modelos (Optuna), regímenes y mezcla online; añade evidencia histórica y calibración por régimen en la app | `src/models/blocke.py`, `src/models/zoo.py`, `src/evaluation/reliability.py`, `docs/ROUND5_REPORT.md` |
 | Mejora — Ronda 4 (5-60 sesiones) | Hecho: **sin mejora demostrable**; análisis de potencia y validación de 30 años | `src/models/blockd.py`, `src/models/long_study.py`, `docs/IMPROVEMENT_EXPERIMENTS.md` |
 | Mejora — Ronda 3 | **Hecho: a 1 sesión se supera la frecuencia histórica en validación y test** (nowcast con la sesión asiática) | `src/models/blockc.py`, `docs/IMPROVEMENT_EXPERIMENTS.md` |
 
@@ -59,3 +60,4 @@ Registro del estado del proyecto por fases (actualizado el 1-dic-2026).
 | 2026-12-02 | Despertar el equipo para la tarea (solo enchufado) | La ejecución de las 09:00 no debe depender de que el PC esté despierto |
 | 2026-12-02 | Salvaguarda de apertura | Predicción a 1 sesión emitida tras la apertura de Nueva York = no válida |
 | 2026-12-02 | Ronda 4 (5-60 sesiones) sin mejora | Nowcast propagado, opinión e historia larga (validación 1990-2020): ninguno supera la frecuencia histórica |
+| 2026-12-02 | Ronda 5 (5-60 sesiones) sin mejora | Regla preregistrada; ningún finalista supera al baseline tras Holm; las únicas diferencias significativas son empeoramientos (valoraciones, batería, mezcla) |

@@ -61,6 +61,36 @@ def risk_summary() -> dict:
     return read_json(path("reports") / "risk_summary.json", {})
 
 
+def reliability_summary() -> dict:
+    return read_json(path("reports") / "reliability_summary.json", {})
+
+
+def current_regime() -> dict:
+    """Régimen actual (tendencia y tercil de volatilidad), escrito por el flujo diario."""
+    return read_json(path("reports") / "current_regime.json", {})
+
+
+def evidence_for(h: int, p: float, window: str = "oos_2000_hoy") -> dict | None:
+    """Fila de la tabla de evidencia histórica que contiene la probabilidad p (None si no hay datos)."""
+    hs = reliability_summary().get("horizons", {}).get(str(h), {}).get(window, {})
+    for row in hs.get("evidence", []):
+        if row["p_low"] <= p < row["p_high"] or (p == 1.0 and row["p_high"] >= 1.0):
+            return row
+    return None
+
+
+def regime_reliability(h: int, window: str = "oos_2000_hoy") -> dict:
+    """Calibración de la probabilidad publicada en el régimen actual de volatilidad y de tendencia."""
+    reg = current_regime()
+    hs = reliability_summary().get("horizons", {}).get(str(h), {}).get(window, {})
+    out = {}
+    for key, label in (("by_vol_regime", reg.get("vol_label")), ("by_trend", reg.get("trend_label"))):
+        for row in hs.get(key, []):
+            if label and row["regime"] == label:
+                out[key] = row
+    return out
+
+
 def health() -> dict:
     return read_json(path("reports") / "monitoring" / "health.json", {})
 

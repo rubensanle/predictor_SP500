@@ -1,4 +1,8 @@
-"""Calibración de probabilidades (Platt/sigmoide e isotónica).
+"""Calibración de probabilidades (Platt/sigmoide, isotónica, temperature scaling y contracción a la tasa base).
+
+- temperature: p' = σ(logit(p) / T), un único parámetro (corrige la sobre/infraconfianza sin desplazar el centro).
+- shrink:      p' = σ(w·logit(p) + (1 - w)·logit(p̄)), w ∈ [0, 1] y p̄ la frecuencia del conjunto de calibración:
+               contrae hacia la tasa base cuanto menos información aporte el modelo (w = 0 ⇒ tasa base).
 
 El calibrador de cada año se entrena EXCLUSIVAMENTE con predicciones fuera de muestra anteriores
 cuyo horizonte ya había vencido antes del inicio de ese año (no hay información futura).
@@ -20,7 +24,7 @@ def _logit(p: np.ndarray) -> np.ndarray:
 
 class Calibrator:
     def __init__(self, method: str = "none"):
-        if method not in ("none", "sigmoid", "isotonic"):
+        if method not in ("none", "sigmoid", "isotonic", "temperature", "shrink"):
             raise ValueError(f"Método de calibración desconocido: {method}")
         self.method = method
         self.model = None
@@ -35,6 +39,20 @@ class Calibrator:
             self.model = LogisticRegression(C=1e6, max_iter=1000).fit(_logit(p).reshape(-1, 1), y.astype(int))
         elif self.method == "isotonic":
             self.model = IsotonicRegression(y_min=EPS, y_max=1 - EPS, out_of_bounds="clip").fit(p, y)
+        elif self.method in ("temperature", "shrink"):
+            from scipy.optimize import minimize_scalar
+            z = _logit(p)
+            pbar = float(np.clip(y.mean(), EPS, 1 - EPS))
+            zb = np.log(pbar / (1 - pbar))
+
+            def nll(par):
+                zz = z / par if self.method == "temperature" else par * z + (1 - par) * zb
+                q = np.clip(1 / (1 + np.exp(-zz)), EPS, 1 - EPS)
+                return -np.mean(y * np.log(q) + (1 - y) * np.log(1 - q))
+
+            bounds = (0.05, 20.0) if self.method == "temperature" else (0.0, 1.0)
+            par = float(minimize_scalar(nll, bounds=bounds, method="bounded").x)
+            self.model = {"par": par, "zb": zb}
         return self
 
     def transform(self, p: np.ndarray) -> np.ndarray:
@@ -43,6 +61,11 @@ class Calibrator:
             return np.clip(p, EPS, 1 - EPS)
         if self.method == "sigmoid":
             out = self.model.predict_proba(_logit(p).reshape(-1, 1))[:, 1]
+        elif self.method == "temperature":
+            out = 1 / (1 + np.exp(-_logit(p) / self.model["par"]))
+        elif self.method == "shrink":
+            w = self.model["par"]
+            out = 1 / (1 + np.exp(-(w * _logit(p) + (1 - w) * self.model["zb"])))
         else:
             out = self.model.predict(p)
         return np.clip(out, EPS, 1 - EPS)

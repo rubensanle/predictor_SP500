@@ -136,3 +136,30 @@ long_study:
   linear_grid: {alpha: [10.0, 100.0, 1000.0, 10000.0]}
   xgboost_fixed: {learning_rate: 0.03, subsample: 0.8, colsample_bytree: 0.8, reg_lambda: 1.0, tree_method: hist}
   xgboost_grid: {max_depth: [1, 2], n_estimators: [50, 150], min_child_weight: [50, 200]}
+
+# Ronda 5 (5, 20 y 60 sesiones): plan preregistrado en docs/ROUND5_PREREGISTRATION.md.
+round5:
+  horizons: [5, 20, 60]
+  protocols:
+    S: {train_start: "1991-01-01", oos_start: "2000-01-01", tuning_end: "2009-12-31",
+        decision_start: "2010-01-01", decision_end: "2020-12-31"}
+    L: {train_start: "1955-01-01", oos_start: "1975-01-01", tuning_end: "1989-12-31",
+        decision_start: "1990-01-01", decision_end: "2020-12-31"}
+  test_start: "2021-01-01"
+  long_feature_max_start: "1975-01-01"     # protocolo L: solo variables con datos desde esta fecha
+  rich_exclude_families: [asia_overnight]  # nowcast: sin valor a 5-60 sesiones (rondas 3-4)
+  seq_lags: 40
+  calibration_methods: [none, sigmoid, isotonic, temperature, shrink]
+  linear_C_grid: [0.00001, 0.00003, 0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 1.0]
+  linear_alpha_grid: [1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0]
+  regime_rate_k_grid: [100, 500, 2000, 10000]
+  optuna_seed: 42
+  optuna_trials:
+    clf: {enet: 12, spline: 12, rf: 12, extratrees: 12, xgboost: 16, lightgbm: 16, catboost: 12, mlp: 10, gru: 6}
+    reg: {enet: 12, spline: 12, extratrees: 12, lightgbm: 16, catboost: 12}
+  long_gbm_trials: 16
+  mix:
+    prior_base: 0.5          # peso inicial de la frecuencia/media histórica
+    eta_h_grid: [0.3, 1.0, 3.0]   # η·h (templado por el solapamiento de objetivos)
+    half_life_grid: [0, 2520, 1000]  # 0 = sin olvido; en observaciones vencidas
+  decision_max_pvalue: 0.10

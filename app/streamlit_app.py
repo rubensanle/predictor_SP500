@@ -187,6 +187,26 @@ with tab_dash:
                     "Acertar a menudo en un mercado que sube a menudo no demuestra capacidad predictiva.\n"
                     "- **Confianza**: resume calibración y ventaja demostrada frente a modelos simples. "
                     "No es la probabilidad de acertar.")
+            # ---- Ronda 5: evidencia histórica de la probabilidad y fiabilidad en el régimen actual
+            ev = service.evidence_for(h, p_up)
+            if ev:
+                txt = (f"Cuando el sistema estimó entre un {ui.pct(ev['p_low'], 0)} y un {ui.pct(ev['p_high'], 0)} "
+                       f"(backtest fuera de muestra desde 2000; ≈{ev['n_eff']:.0f} periodos independientes de "
+                       f"{labels[h].lower()}), el índice subió un <b>{ui.pct(ev['obs_freq'], 0)}</b> de las veces "
+                       f"(IC 95 %: {ui.pct(ev['ci_low'], 0)}–{ui.pct(ev['ci_high'], 0)}).")
+                rr = service.regime_reliability(h)
+                warn = []
+                for key in ("by_vol_regime", "by_trend"):
+                    row = rr.get(key)
+                    if row and not row["pred_inside_ci"]:
+                        warn.append(f"con <b>{ui.esc(row['regime'])}</b> la frecuencia real fue "
+                                    f"{ui.pct(row['obs_freq'], 0)} (IC 95 % {ui.pct(row['ci_low'], 0)}–"
+                                    f"{ui.pct(row['ci_high'], 0)}) frente a un {ui.pct(row['mean_pred'], 0)} estimado")
+                note = ("<br>⚠️ Fiabilidad menor en el contexto actual: " + "; ".join(warn) + "."
+                        if warn else "<br>En el régimen actual de volatilidad y tendencia, la probabilidad ha estado "
+                                     "históricamente dentro del margen de error.")
+                st.markdown(ui.card("Evidencia histórica de esta probabilidad", ui.pct(ev["obs_freq"], 0) +
+                                    " de subidas observadas", txt + note), unsafe_allow_html=True)
             st.markdown("#### Principales factores")
             factors = show.get("top_factors") or {}
             sel_f = factors.get("selected", []) if isinstance(factors, dict) else factors
@@ -340,6 +360,30 @@ with tab_perf:
             cands = list(dict.fromkeys([sel["clf_candidate"], sel["clf_best_baseline"], "hist_mean",
                                         sel.get("clf_best_advanced", "xgboost")]))
             st.plotly_chart(ui.by_year_chart(hs["by_year_full_clf"], cands), config={"displayModeBar": False})
+        rel = service.reliability_summary().get("horizons", {}).get(str(hp), {})
+        wkey = "test" if win == "test" else "validation_2010_2020"
+        if rel.get(wkey):
+            st.markdown("**Evidencia histórica: cuando el sistema dijo X %, ¿cuántas veces subió?**")
+            st.caption("Intervalos de confianza calculados con el tamaño muestral EFECTIVO (sesiones / horizonte), "
+                       "porque las ventanas de varias sesiones se solapan. Una probabilidad fiable cae dentro de su "
+                       "intervalo.")
+            evd = pd.DataFrame(rel[wkey]["evidence"])
+            if not evd.empty:
+                evd["Rango"] = evd.apply(lambda r: f"{r['p_low']:.0%}–{r['p_high']:.0%}", axis=1)
+                st.dataframe(evd[["Rango", "n", "n_eff", "mean_pred", "obs_freq", "ci_low", "ci_high"]].rename(columns={
+                    "n": "Sesiones", "n_eff": "Periodos indep.", "mean_pred": "Prob. media", "obs_freq": "Subió",
+                    "ci_low": "IC 95 % inf.", "ci_high": "IC 95 % sup."}), hide_index=True,
+                    column_config={c: st.column_config.NumberColumn(format="percent")
+                                   for c in ["Prob. media", "Subió", "IC 95 % inf.", "IC 95 % sup."]})
+            regs = pd.DataFrame(rel[wkey]["by_vol_regime"] + rel[wkey]["by_trend"])
+            if not regs.empty:
+                st.caption("Calibración por régimen: ¿acierta la probabilidad media en cada contexto de mercado?")
+                st.dataframe(regs[["regime", "n_eff", "mean_pred", "obs_freq", "ci_low", "ci_high",
+                                   "pred_inside_ci"]].rename(columns={
+                    "regime": "Régimen", "n_eff": "Periodos indep.", "mean_pred": "Prob. media", "obs_freq": "Subió",
+                    "ci_low": "IC 95 % inf.", "ci_high": "IC 95 % sup.", "pred_inside_ci": "Dentro del IC"}),
+                    hide_index=True, column_config={c: st.column_config.NumberColumn(format="percent")
+                                                    for c in ["Prob. media", "Subió", "IC 95 % inf.", "IC 95 % sup."]})
         st.markdown("**Resultados por régimen de mercado (log loss, periodo elegido)**")
         for key, title in (("by_trend_clf", "Tendencia"), ("by_vol_clf", "Volatilidad")):
             g = pd.DataFrame(hs[win][key]).T

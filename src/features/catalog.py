@@ -26,6 +26,21 @@ FAMILY_DESCRIPTIONS = {
     "positioning": "Posicionamiento: especuladores en futuros del S&P 500 (CFTC COT) y deuda en margen (FINRA).",
     "asia_overnight": "Sesión asiática (Nikkei, ASX, Kospi) posterior al cierre de EE. UU.: disponible al ejecutar el flujo antes de la apertura de Nueva York (nowcast).",
     "sentiment": "Opiniones: sentimiento de inversores particulares (AAII) y previsiones del S&P 500 de economistas (Livingston).",
+    "technical_ext": "Técnicos ampliados: RSI de varias ventanas, estocástico, ADX, Bollinger, CCI, % de días alcistas, rachas, asimetría y autocorrelación.",
+    "long_term": "Reversión de largo plazo: retornos a 3 y 5 años y distancia a la media de 10 años (proxy de valoración solo con precio).",
+    "vol_ext": "Volatilidad ampliada: EWMA, Parkinson, percentiles históricos, volatilidad de la volatilidad, semivarianzas y VIX relativo.",
+    "regime": "Regímenes de mercado ex ante: tendencia, tercil de volatilidad, bajista/corrección/recuperación, estrés y correlación acciones-bonos.",
+    "regime_hmm": "Régimen latente (modelo oculto de Markov de 2 estados, reajuste anual y probabilidades filtradas).",
+    "calendar_w5": "Calendario de las próximas 5 sesiones: días de cambio de mes, vísperas de festivo y meses noviembre-abril.",
+    "calendar_w20": "Calendario de las próximas 20 sesiones: días de cambio de mes, vísperas de festivo y meses noviembre-abril.",
+    "calendar_w60": "Calendario de las próximas 60 sesiones: días de cambio de mes, vísperas de festivo y meses noviembre-abril.",
+    "calendar_w5_fomc": "Reuniones programadas del FOMC en las próximas 5 sesiones.",
+    "calendar_w20_fomc": "Reuniones programadas del FOMC en las próximas 20 sesiones.",
+    "calendar_w60_fomc": "Reuniones programadas del FOMC en las próximas 60 sesiones.",
+    "valuation": "Valoraciones de Shiller: CAPE, rentabilidad por beneficios, prima frente al bono real (beneficios con 6 meses de retraso).",
+    "valuation_div": "Rentabilidad por dividendo a 12 meses (SPY desde 1994; antes Shiller).",
+    "macro_ext": "Macro adicional: tipo oficial y tipo real, spread de impago Baa-Aaa, M2, permisos de construcción, confianza del consumidor, regla de Sahm e inversión de la curva.",
+    "cross_asset_ext": "Otros activos: transportes vs industriales (Dow), NYSE amplio, emergentes, valor vs crecimiento, bonos largos, oro y cobre.",
 }
 
 

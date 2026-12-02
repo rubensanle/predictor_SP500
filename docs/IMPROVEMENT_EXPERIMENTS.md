@@ -175,3 +175,144 @@ Vías que podrían cambiar esta conclusión, todas fuera del alcance gratuito:
 - datos de opciones detallados (skew y flujos);
 - datos de flujos y posicionamiento institucional;
 - un registro en vivo de varios años.
+
+## Ronda 5 (2-dic-2026): investigación a fondo a 5, 20 y 60 sesiones
+
+El plan y la regla de decisión se fijaron **antes** de ver resultados, en `ROUND5_PREREGISTRATION.md`. Incluye una
+enmienda hecha antes de abrir la ventana de decisión. El detalle completo está en `ROUND5_REPORT.md`, que se genera
+desde `reports/experiments/round5_evaluation.json`.
+
+### Qué se añadió
+
+**Datos**, todos *point-in-time*:
+- Dow Jones industrial y de transportes, NYSE Composite, bonos largos (TLT), emergentes (EEM), *value* frente a
+  *growth*;
+- tipo de la Fed, diferencial de crédito BAA-AAA, M2, permisos de construcción y confianza del consumidor;
+- valoraciones de Shiller (CAPE, beneficios y dividendos) con 6 meses de retraso de publicación.
+
+**Variables nuevas**, 186 en total:
+- RSI de 2, 9 y 21 sesiones, estocástico, ADX, Bollinger, CCI, rachas, z-scores, asimetría y curtosis, autocorrelación
+  y *variance ratio*;
+- volatilidad de Parkinson, percentiles de 10 años, *vol-of-vol*, *semivariance* y VIX frente a volatilidad realizada;
+- regímenes de tendencia × volatilidad, *drawdown*, mercado bajista, corrección, recuperación y estrés;
+- un modelo oculto de Markov de 2 estados reajustado cada año;
+- el **calendario de la ventana futura** (cambios de mes, víspera de festivo, reuniones de la Fed);
+- valoración: CAPE, *excess CAPE yield*, rentabilidad por dividendo y *Fed model*.
+
+**Candidatos por horizonte**, en dos protocolos:
+- **S**: entrenamiento desde 1991, ajuste 2000-2009, decisión 2010-2020 (554 / 138 / 46 observaciones independientes
+  a 5 / 20 / 60 sesiones);
+- **L**: historia desde 1955, ajuste 1975-1989, decisión 1990-2020 (1.562 / 390 / 130).
+
+Se probaron:
+- 8 finalistas basados en hipótesis;
+- una batería de 9 modelos de dirección y 5 de retorno, con hiperparámetros elegidos por Optuna:
+  - ElasticNet/L1, GAM con *splines*, Random Forest, Extra Trees, XGBoost, LightGBM, CatBoost, MLP y GRU con
+    secuencias de 40 días;
+- la media de la batería;
+- una **mezcla bayesiana online** de todos los expertos, que actualiza sus pesos solo con resultados ya vencidos.
+
+Cada candidato elige su calibración en la ventana de ajuste entre cinco métodos: ninguna, Platt, isotónica,
+temperatura y contracción hacia la tasa base.
+
+### Resultado: ningún candidato pasa la regla en ningún horizonte
+
+Mejor candidato de cada horizonte y tarea, frente al mejor baseline de su ventana de decisión (Δ negativo = mejor):
+
+| Horizonte | Tarea | Mejor candidato | Δ en decisión | p (Holm) | Δ en test | ¿Adopta? |
+|---:|---|---|---:|---:|---:|---|
+| 5 | Dirección | Calendario de la ventana futura (L) | −0,20 % | 0,18 (1,00) | +0,30 % | No |
+| 5 | Retorno | Calendario de la ventana futura (L) | −0,37 % | 0,09 (0,74) | +0,22 % | No |
+| 20 | Dirección | Calendario de la ventana futura (L) | −0,18 % | 0,62 (1,00) | +1,45 % | No |
+| 20 | Retorno | Calendario de la ventana futura (L) | −0,41 % | 0,37 (1,00) | +0,97 % | No |
+| 60 | Dirección | Tasa base por régimen (L) | −0,26 % | 0,59 (1,00) | −1,46 % | No |
+| 60 | Retorno | Calendario de la ventana futura (L) | −0,77 % | 0,52 (1,00) | +2,70 % | No |
+
+Las mejoras son pequeñas, no significativas y no se mantienen en el test. Las únicas diferencias significativas
+tras Holm son **empeoramientos**:
+- la media de la batería a 5 sesiones (+1,08 %, p Holm < 0,001);
+- las valoraciones a 60 sesiones (+0,26 % en dirección, p Holm 0,002; +4,51 % en retorno, p Holm 0,03);
+- LightGBM de historia larga en retorno a 60 sesiones (+6,56 %, p Holm 0,05);
+- la mezcla online a 60 sesiones (+2,56 %, p Holm 0,08).
+
+La producción no cambia: frecuencia histórica o logística de referencia en dirección, y la lineal en retorno.
+
+### Lectura honesta
+
+- **Más variables no ayudan.** Con todas las variables:
+  - la logística de historia larga (102 variables) queda igual que la frecuencia histórica en 1990-2020: −0,05 %,
+    −0,00 % y +0,86 % a 5, 20 y 60 sesiones;
+  - la de 174 variables empeora: +5,29 % a 20 sesiones, p = 0,03.
+- **Los modelos complejos no encuentran señal.** En el ajuste, casi todos eligieron la esquina de máxima
+  regularización, es decir, un modelo casi constante. Por eso se amplió su espacio de búsqueda en la enmienda 1.
+  - El mejor miembro individual en 2010-2020 fue XGBoost a 5 sesiones (−0,34 %), pero empeora en el test (+1,34 %).
+  - La GRU, el MLP y los árboles no superan a la frecuencia histórica en ningún horizonte.
+- **Las valoraciones no sirven a 3 meses.** El CAPE y la rentabilidad por dividendo predicen a 5-10 años (Shiller,
+  Campbell). A 60 sesiones su efecto es significativamente negativo, porque el mercado ha estado "caro" casi todo
+  1990-2020 y aun así ha subido.
+- **Una curiosidad que no es evidencia.** La media de la batería a 60 sesiones ordena bien en 2010-2020: AUC 0,70
+  [0,60-0,79]. Pero su log loss es peor (+1,76 %) y en el test el AUC baja a 0,57 [0,39-0,74]. Con 46 observaciones
+  independientes y más de 50 candidatos, un AUC así es esperable por azar.
+- **Lección sobre calibración.** El escalado por temperatura sin término independiente contrae las probabilidades
+  hacia 0,5, no hacia la tasa base.
+  - En 2000-2009, una década con pocas subidas, esa contracción "acertó" y se eligió para cuatro miembros a 60
+    sesiones.
+  - En 2010-2020 (75 % de subidas) les costó 10-11 puntos de log loss frente a la versión sin calibrar.
+  - Ningún finalista lo eligió.
+  - Para futuros experimentos, la calibración debe contraer hacia la tasa base, no hacia 0,5.
+
+### Qué métricas importan en cada horizonte (objetivo A)
+
+| Objetivo | 5 sesiones | 20 sesiones | 60 sesiones |
+|---|---|---|---|
+| Decidir entre modelos de dirección | Log loss | Log loss | Log loss |
+| Fiabilidad de la probabilidad | ECE, pendiente de calibración, calibración por régimen | Igual, con IC amplios (≈140 observaciones independientes en 2010-2020) | Igual, con IC muy amplios (≈46): solo detecta errores grandes |
+| Capacidad de ordenar | AUC con IC de *block bootstrap* | AUC con IC | AUC poco informativo (IC de ±0,1) |
+| Acierto, precisión, *recall*, F1 | Engañosos: con tasa base del 57 % decir siempre "sube" acierta el 57 % | Igual (tasa base 64 %) | Igual (tasa base 68-75 %); F1 máximo prediciendo siempre "sube" |
+| Retorno esperado | MSE / R² fuera de muestra frente a la media histórica; Clark-West | Igual | Igual |
+| Estabilidad | % de años en los que mejora al baseline | Igual | Poco fiable (1-4 observaciones independientes por año) |
+
+### Fiabilidad de la probabilidad publicada
+
+Esta parte se aplica a los modelos actuales de producción y no cambia la selección. Datos en
+`reports/reliability_summary.json`, que la app muestra en la tarjeta "Evidencia histórica de esta probabilidad".
+
+**Calibración global.** Cuando el sistema dijo 55-60 % a 5 sesiones en el test, el índice subió el 58,2 % de las
+veces (IC 95 % 52,6-63,7 %), así que está bien calibrado.
+
+**Por régimen** aparecen fallos que el promedio oculta:
+- **5 sesiones, volatilidad media, 2010-2020:** la probabilidad media fue 56,6 % y subió el 65,7 % de las veces
+  (IC 58-72 %). Infravalora las subidas.
+- **1 sesión, test, volatilidad alta:** 56,1 % frente a 50,2 % (IC 46-54 %). Es sobreconfiado.
+- **1 sesión, test, tendencia bajista:** 56,4 % frente a 48,2 % (IC 43-54 %). Es sobreconfiado.
+- **60 sesiones, volatilidad alta, 2010-2020:** 68,0 % frente a 88,6 % (IC 60-98 %). Está dentro del IC, pero muy
+  por debajo de lo ocurrido: los rebotes tras el estrés.
+
+La app avisa cuando, en el régimen actual, la probabilidad publicada ha quedado fuera de su IC en el backtest de
+2000 a hoy.
+
+**Rango del 80 % con conformal adaptativo por régimen (ACI).** No mejora en la validación:
+- a 5 sesiones la peor desviación por régimen se queda en 1,1 %;
+- a 20 sesiones empeora de 2,4 % a 3,6 %;
+- a 60 sesiones empeora de 4,0 % a 7,7 %, con más pérdida *pinball*.
+
+Por tanto se queda como diagnóstico, según lo preregistrado. El rango actual, escalado por volatilidad, ya cubre el
+78-81 %.
+
+### Conclusión de la ronda 5
+
+Cinco rondas, más de 50 candidatos de dirección por horizonte, 186 variables, una docena de familias de modelos,
+regímenes, mezclas online y 30 años de validación llevan a la misma conclusión que la ronda 4:
+- **a 5, 20 y 60 sesiones, la dirección y el retorno del S&P 500 no se predicen mejor que su frecuencia o media
+  histórica con datos públicos**;
+- las mejoras observadas (−0,2 % a −0,8 %) están por debajo de la mejora mínima detectable incluso en la validación
+  de 30 años: unos 0,25 %, 0,95 % y 2,3 % a 5, 20 y 60 sesiones, escalando por √n la de 2010-2020 de la ronda 4;
+- además, no se repiten en el test.
+
+Lo que sí aporta la ronda es **saber cuándo fiarse de la probabilidad**: tablas de evidencia con IC honestos y
+calibración por régimen.
+
+Vías pendientes:
+- el registro en vivo (la única validación limpia que queda);
+- datos de opciones detallados y flujos;
+- una fuente de beneficios más actual que Shiller, cuyas valoraciones llegan solo hasta marzo de 2026.

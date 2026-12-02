@@ -1,0 +1,1261 @@
+{
+  "generated_at_utc": "2026-12-02T14:04:56Z",
+  "calibration_choice": {
+    "r5_calendar|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6863525444687729,
+        "sigmoid": 0.6893901473062588,
+        "isotonic": 0.6913105094029937,
+        "temperature": 0.6876326771478454,
+        "shrink": 0.687390321806249
+      }
+    },
+    "r5_calendar|20": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.67515423063118,
+        "sigmoid": 0.682231155744408,
+        "isotonic": 0.6890438018063828,
+        "temperature": 0.6781276444168709,
+        "shrink": 0.6775342129703437
+      }
+    },
+    "r5_calendar|60": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6591787722735515,
+        "sigmoid": 0.6704244795632872,
+        "isotonic": 0.6644287330395156,
+        "temperature": 0.6664298354779992,
+        "shrink": 0.6639160588580064
+      }
+    },
+    "r5_logistic_long|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6848574619121178,
+        "sigmoid": 0.6877822578890619,
+        "isotonic": 0.7089705371291303,
+        "temperature": 0.6870448679180778,
+        "shrink": 0.6868178705889657
+      }
+    },
+    "r5_logistic_long|20": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6746841828235287,
+        "sigmoid": 0.6841135378279891,
+        "isotonic": 0.6996962892138118,
+        "temperature": 0.6796702329166626,
+        "shrink": 0.6791946145728627
+      }
+    },
+    "r5_logistic_long|60": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6472562930400678,
+        "sigmoid": 0.6619198253310435,
+        "isotonic": 0.6599532625200925,
+        "temperature": 0.6590800777210938,
+        "shrink": 0.6604732471236405
+      }
+    },
+    "r5_logistic_rich|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6991743033470271,
+        "sigmoid": 0.7008983126138428,
+        "isotonic": 0.9531435476862069,
+        "temperature": 0.7010591889315433,
+        "shrink": 0.7014516087117595
+      }
+    },
+    "r5_logistic_rich|20": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.704042133095534,
+        "sigmoid": 0.6967153351552523,
+        "isotonic": 0.9386411710482763,
+        "temperature": 0.7123095796811638,
+        "shrink": 0.7092960224840662
+      }
+    },
+    "r5_logistic_rich|60": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.7782772425785464,
+        "sigmoid": 0.7643908630692485,
+        "isotonic": 1.268612341076402,
+        "temperature": 0.7719852857396226,
+        "shrink": 0.7814296248193602
+      }
+    },
+    "r5_long_gbm|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6864892749893545,
+        "sigmoid": 0.6884306563539626,
+        "isotonic": 0.6893541923850582,
+        "temperature": 0.6887422157705871,
+        "shrink": 0.6882953263854256
+      }
+    },
+    "r5_long_gbm|20": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6821469795792612,
+        "sigmoid": 0.6886238218851132,
+        "isotonic": 0.8137710747559241,
+        "temperature": 0.6928983501348055,
+        "shrink": 0.6842342988055211
+      }
+    },
+    "r5_long_gbm|60": {
+      "method": "shrink",
+      "tuning_losses": {
+        "none": 0.6800408817024788,
+        "sigmoid": 0.6770106718949211,
+        "isotonic": 0.6870433448899385,
+        "temperature": 0.6913795370387089,
+        "shrink": 0.6765652787921278
+      }
+    },
+    "r5_mix|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6952724999018609,
+        "sigmoid": 0.6991663878253209,
+        "isotonic": 0.7022608877061373,
+        "temperature": 0.6966150135244984,
+        "shrink": 0.6969196098374466
+      }
+    },
+    "r5_mix|20": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.6945602469670987,
+        "sigmoid": 0.6925487704794925,
+        "isotonic": 0.7047080509683432,
+        "temperature": 0.7042848235358746,
+        "shrink": 0.7028498094255913
+      }
+    },
+    "r5_mix|60": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.7329117594601832,
+        "sigmoid": 0.7537326278946852,
+        "isotonic": 0.7624269504272917,
+        "temperature": 0.7425861773316819,
+        "shrink": 0.7517079648370018
+      }
+    },
+    "r5_regime_experts|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6886187105897988,
+        "sigmoid": 0.697680520772286,
+        "isotonic": 0.6909487249692554,
+        "temperature": 0.6920691588603531,
+        "shrink": 0.690789347299057
+      }
+    },
+    "r5_regime_experts|20": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.676848173786438,
+        "sigmoid": 0.6967061093772978,
+        "isotonic": 0.7185556448909448,
+        "temperature": 0.6831937021740776,
+        "shrink": 0.6822933834093133
+      }
+    },
+    "r5_regime_experts|60": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6594511181551787,
+        "sigmoid": 0.6727760463773748,
+        "isotonic": 0.6779562785159006,
+        "temperature": 0.6690653137162207,
+        "shrink": 0.6663952675436022
+      }
+    },
+    "r5_regime_rate|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6873710407696968,
+        "sigmoid": 0.6981962105372232,
+        "isotonic": 0.6912851888540303,
+        "temperature": 0.6897368130252592,
+        "shrink": 0.6894512359464737
+      }
+    },
+    "r5_regime_rate|20": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6765589014070681,
+        "sigmoid": 0.6835073129392056,
+        "isotonic": 0.681652763682615,
+        "temperature": 0.6817141898439155,
+        "shrink": 0.6808752146156379
+      }
+    },
+    "r5_regime_rate|60": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6562702894030661,
+        "sigmoid": 0.6696833660225536,
+        "isotonic": 0.6709688382073714,
+        "temperature": 0.6636519112783794,
+        "shrink": 0.6638764796383505
+      }
+    },
+    "r5_struct|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6874553951218869,
+        "sigmoid": 0.6891358969358596,
+        "isotonic": 0.8211397201474367,
+        "temperature": 0.6896130787469176,
+        "shrink": 0.6892737143089793
+      }
+    },
+    "r5_struct|20": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6767320946104849,
+        "sigmoid": 0.6768642528028845,
+        "isotonic": 0.682143121048587,
+        "temperature": 0.6818375224063586,
+        "shrink": 0.6807262495346942
+      }
+    },
+    "r5_struct|60": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.659274828971723,
+        "sigmoid": 0.684468526766318,
+        "isotonic": 0.6668316352836715,
+        "temperature": 0.6686869546773018,
+        "shrink": 0.6657610848543106
+      }
+    },
+    "r5_valuation|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6875583470178781,
+        "sigmoid": 0.7003475213084169,
+        "isotonic": 0.7158260284736297,
+        "temperature": 0.689765976291343,
+        "shrink": 0.6892933186627118
+      }
+    },
+    "r5_valuation|20": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.6769005271676388,
+        "sigmoid": 0.676244782575208,
+        "isotonic": 0.6984640955438384,
+        "temperature": 0.6820570313308445,
+        "shrink": 0.6808023304432007
+      }
+    },
+    "r5_valuation|60": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6597270671211045,
+        "sigmoid": 0.6783418536347855,
+        "isotonic": 0.6864065840428405,
+        "temperature": 0.6680757519157907,
+        "shrink": 0.6649236064930557
+      }
+    },
+    "r5_voltrend|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.686135409373462,
+        "sigmoid": 0.6887805873946222,
+        "isotonic": 0.7214766397297515,
+        "temperature": 0.6884032084669051,
+        "shrink": 0.688354199277024
+      }
+    },
+    "r5_voltrend|20": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6739500894986874,
+        "sigmoid": 0.6809624241924639,
+        "isotonic": 0.7149886460365571,
+        "temperature": 0.6784974410480716,
+        "shrink": 0.6783232226287738
+      }
+    },
+    "r5_voltrend|60": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6443532571731407,
+        "sigmoid": 0.6516687117068015,
+        "isotonic": 0.6629182732159669,
+        "temperature": 0.6483317476052569,
+        "shrink": 0.6468768997646085
+      }
+    },
+    "r5_zoo|5": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.6994394059098495,
+        "sigmoid": 0.6990286319443048,
+        "isotonic": 0.8973394898221289,
+        "temperature": 0.7013187343652524,
+        "shrink": 0.7016109068558423
+      }
+    },
+    "r5_zoo|20": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.6998318055053789,
+        "sigmoid": 0.6949013926428941,
+        "isotonic": 0.7089069044506087,
+        "temperature": 0.7097558452062931,
+        "shrink": 0.7079525549616251
+      }
+    },
+    "r5_zoo|60": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.7673871746256883,
+        "sigmoid": 0.7583668821695789,
+        "isotonic": 1.1095982669179656,
+        "temperature": 0.7646942489896517,
+        "shrink": 0.7742377909863177
+      }
+    },
+    "zoo_catboost|5": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.6994987806886201,
+        "sigmoid": 0.6992803670687817,
+        "isotonic": 0.7034990875054159,
+        "temperature": 0.7013784638311947,
+        "shrink": 0.7017244065333091
+      }
+    },
+    "zoo_catboost|20": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.701498763296398,
+        "sigmoid": 0.6935885225479745,
+        "isotonic": 0.7097429499309775,
+        "temperature": 0.7116175728231698,
+        "shrink": 0.7093080589568823
+      }
+    },
+    "zoo_catboost|60": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.7677397341482726,
+        "sigmoid": 0.7321880739846185,
+        "isotonic": 0.7668385006669302,
+        "temperature": 0.7564619488611006,
+        "shrink": 0.7668383309110175
+      }
+    },
+    "zoo_enet|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6987171847720858,
+        "sigmoid": 0.6988072358758918,
+        "isotonic": 0.7010888057209061,
+        "temperature": 0.700731273604645,
+        "shrink": 0.7010887697031195
+      }
+    },
+    "zoo_enet|20": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.7001802474469588,
+        "sigmoid": 0.6941913492680041,
+        "isotonic": 0.7085544015737255,
+        "temperature": 0.7106872319242353,
+        "shrink": 0.7085543075076535
+      }
+    },
+    "zoo_enet|60": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.7735195391502141,
+        "sigmoid": 0.7649192759763709,
+        "isotonic": 0.7820847809724865,
+        "temperature": 0.7724965903839478,
+        "shrink": 0.7820844986462909
+      }
+    },
+    "zoo_extratrees|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6992022569324206,
+        "sigmoid": 0.7016797687927859,
+        "isotonic": 0.9310501537129493,
+        "temperature": 0.7013681468369707,
+        "shrink": 0.7018076530599465
+      }
+    },
+    "zoo_extratrees|20": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.7011494892690939,
+        "sigmoid": 0.6953982795924101,
+        "isotonic": 0.7094711860688766,
+        "temperature": 0.7115555217659804,
+        "shrink": 0.709471089437867
+      }
+    },
+    "zoo_extratrees|60": {
+      "method": "temperature",
+      "tuning_losses": {
+        "none": 0.771757835211853,
+        "sigmoid": 0.7754919235339398,
+        "isotonic": 0.7908607592802857,
+        "temperature": 0.7676592611938124,
+        "shrink": 0.7772707476122032
+      }
+    },
+    "zoo_gru|5": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.7065259184695877,
+        "sigmoid": 0.7014399484973131,
+        "isotonic": 0.707629487559056,
+        "temperature": 0.7043467506090795,
+        "shrink": 0.7044089111811419
+      }
+    },
+    "zoo_gru|20": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.7059894414326396,
+        "sigmoid": 0.7046494120376249,
+        "isotonic": 0.7587476193964626,
+        "temperature": 0.7143696290798229,
+        "shrink": 0.7118828947559784
+      }
+    },
+    "zoo_gru|60": {
+      "method": "temperature",
+      "tuning_losses": {
+        "none": 0.7799638014284185,
+        "sigmoid": 0.7866509927094181,
+        "isotonic": 0.9298533852164358,
+        "temperature": 0.7786170112901261,
+        "shrink": 0.7883603110213707
+      }
+    },
+    "zoo_lightgbm|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6994039014637514,
+        "sigmoid": 0.6994455386904838,
+        "isotonic": 0.7016924110861844,
+        "temperature": 0.7013232607256173,
+        "shrink": 0.7016923735587408
+      }
+    },
+    "zoo_lightgbm|20": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.7011494892690946,
+        "sigmoid": 0.6953982795924093,
+        "isotonic": 0.7094711860688769,
+        "temperature": 0.7115555221825274,
+        "shrink": 0.7094710894378673
+      }
+    },
+    "zoo_lightgbm|60": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.7765151933679102,
+        "sigmoid": 0.7678552058714952,
+        "isotonic": 0.784517358760106,
+        "temperature": 0.7748535256863476,
+        "shrink": 0.7845170726193256
+      }
+    },
+    "zoo_mlp|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.697128588193985,
+        "sigmoid": 0.6994570107682797,
+        "isotonic": 0.7010690935342848,
+        "temperature": 0.6993132014562699,
+        "shrink": 0.6996946218339528
+      }
+    },
+    "zoo_mlp|20": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6900535442254364,
+        "sigmoid": 0.7053075085114011,
+        "isotonic": 0.7065644724240677,
+        "temperature": 0.6961004210757379,
+        "shrink": 0.6957516224778014
+      }
+    },
+    "zoo_mlp|60": {
+      "method": "temperature",
+      "tuning_losses": {
+        "none": 0.7582373208793118,
+        "sigmoid": 0.7439517887123228,
+        "isotonic": 0.7573257659777497,
+        "temperature": 0.7420703874009307,
+        "shrink": 0.7514860779221219
+      }
+    },
+    "zoo_rf|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6993761266955362,
+        "sigmoid": 0.6994173868235367,
+        "isotonic": 0.7016751043367567,
+        "temperature": 0.7013086207311897,
+        "shrink": 0.7016750670016811
+      }
+    },
+    "zoo_rf|20": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.7009803878699256,
+        "sigmoid": 0.695607477357312,
+        "isotonic": 0.7093518811464249,
+        "temperature": 0.7114305636108954,
+        "shrink": 0.7093517852080597
+      }
+    },
+    "zoo_rf|60": {
+      "method": "temperature",
+      "tuning_losses": {
+        "none": 0.7726118508911634,
+        "sigmoid": 0.7858219215887055,
+        "isotonic": 0.7913111726502584,
+        "temperature": 0.7671767405399509,
+        "shrink": 0.777223563288422
+      }
+    },
+    "zoo_spline|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.69906954599305,
+        "sigmoid": 0.7000054687108304,
+        "isotonic": 1.0156860022078589,
+        "temperature": 0.701186216761315,
+        "shrink": 0.7015518510695548
+      }
+    },
+    "zoo_spline|20": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.7011491546511317,
+        "sigmoid": 0.6953980539526629,
+        "isotonic": 0.7107072721712844,
+        "temperature": 0.7115545549189123,
+        "shrink": 0.7094690731358916
+      }
+    },
+    "zoo_spline|60": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.7738107589813111,
+        "sigmoid": 0.7665453783052731,
+        "isotonic": 0.7843551582161362,
+        "temperature": 0.7729616681512786,
+        "shrink": 0.7830132070099088
+      }
+    },
+    "zoo_xgboost|5": {
+      "method": "none",
+      "tuning_losses": {
+        "none": 0.6992716571618455,
+        "sigmoid": 0.6993013488908872,
+        "isotonic": 0.7015740003461769,
+        "temperature": 0.7012080483665996,
+        "shrink": 0.7015739630634734
+      }
+    },
+    "zoo_xgboost|20": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.7009191858661068,
+        "sigmoid": 0.6953347577768317,
+        "isotonic": 0.7092748461514282,
+        "temperature": 0.7113539737368212,
+        "shrink": 0.7092747493302942
+      }
+    },
+    "zoo_xgboost|60": {
+      "method": "sigmoid",
+      "tuning_losses": {
+        "none": 0.7759161269988538,
+        "sigmoid": 0.7673333883118362,
+        "isotonic": 0.784020540209186,
+        "temperature": 0.7743818059314381,
+        "shrink": 0.784020254270625
+      }
+    }
+  },
+  "mix": {
+    "clf|5": {
+      "eta_h": 3.0,
+      "half_life": 1000,
+      "tuning_loss": 0.6952724999018609,
+      "grid": [
+        {
+          "eta_h": 0.3,
+          "half_life": 0,
+          "tuning_loss": 0.6975478009184534
+        },
+        {
+          "eta_h": 0.3,
+          "half_life": 2520,
+          "tuning_loss": 0.697587729991724
+        },
+        {
+          "eta_h": 0.3,
+          "half_life": 1000,
+          "tuning_loss": 0.6976305324847737
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 0,
+          "tuning_loss": 0.6966694944397479
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 2520,
+          "tuning_loss": 0.696758925507465
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 1000,
+          "tuning_loss": 0.696880534631696
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 0,
+          "tuning_loss": 0.6954282494303304
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 2520,
+          "tuning_loss": 0.6953307154436339
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 1000,
+          "tuning_loss": 0.6952724999018609
+        }
+      ],
+      "experts": [
+        "r5_calendar",
+        "r5_long_gbm",
+        "r5_regime_experts",
+        "r5_regime_rate",
+        "r5_struct",
+        "r5_valuation",
+        "r5_voltrend",
+        "r5_zoo",
+        "zoo_catboost",
+        "zoo_enet",
+        "zoo_extratrees",
+        "zoo_gru",
+        "zoo_lightgbm",
+        "zoo_mlp",
+        "zoo_rf",
+        "zoo_spline",
+        "zoo_xgboost",
+        "hist_mean",
+        "logistic"
+      ],
+      "final_weights": {
+        "r5_calendar": 0.0148,
+        "r5_long_gbm": 0.0382,
+        "r5_regime_experts": 0.012,
+        "r5_regime_rate": 0.0141,
+        "r5_struct": 0.0158,
+        "r5_valuation": 0.014,
+        "r5_voltrend": 0.0231,
+        "r5_zoo": 0.0356,
+        "zoo_catboost": 0.0263,
+        "zoo_enet": 0.0276,
+        "zoo_extratrees": 0.0253,
+        "zoo_gru": 0.0045,
+        "zoo_lightgbm": 0.0297,
+        "zoo_mlp": 0.0205,
+        "zoo_rf": 0.0323,
+        "zoo_spline": 0.0277,
+        "zoo_xgboost": 0.0013,
+        "hist_mean": 0.5976,
+        "logistic": 0.0395
+      },
+      "mean_weights_decision": {
+        "r5_calendar": 0.1496,
+        "r5_long_gbm": 0.0354,
+        "r5_regime_experts": 0.0208,
+        "r5_regime_rate": 0.0255,
+        "r5_struct": 0.0259,
+        "r5_valuation": 0.0209,
+        "r5_voltrend": 0.0218,
+        "r5_zoo": 0.0217,
+        "zoo_catboost": 0.0154,
+        "zoo_enet": 0.0161,
+        "zoo_extratrees": 0.0193,
+        "zoo_gru": 0.0005,
+        "zoo_lightgbm": 0.0165,
+        "zoo_mlp": 0.0143,
+        "zoo_rf": 0.0162,
+        "zoo_spline": 0.0171,
+        "zoo_xgboost": 0.2192,
+        "hist_mean": 0.3347,
+        "logistic": 0.0093
+      }
+    },
+    "reg|5": {
+      "eta_h": 3.0,
+      "half_life": 1000,
+      "tuning_loss": 0.0007739151459052479,
+      "grid": [
+        {
+          "eta_h": 0.3,
+          "half_life": 0,
+          "tuning_loss": 0.000774254684348987
+        },
+        {
+          "eta_h": 0.3,
+          "half_life": 2520,
+          "tuning_loss": 0.0007742271418616279
+        },
+        {
+          "eta_h": 0.3,
+          "half_life": 1000,
+          "tuning_loss": 0.0007742116584744269
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 0,
+          "tuning_loss": 0.0007742768604811008
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 2520,
+          "tuning_loss": 0.000774146828430554
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 1000,
+          "tuning_loss": 0.0007740873836520833
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 0,
+          "tuning_loss": 0.0007743639021791948
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 2520,
+          "tuning_loss": 0.0007741917776973842
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 1000,
+          "tuning_loss": 0.0007739151459052479
+        }
+      ],
+      "experts": [
+        "r5_calendar",
+        "r5_long_gbm",
+        "r5_regime_experts",
+        "r5_regime_rate",
+        "r5_struct",
+        "r5_valuation",
+        "r5_voltrend",
+        "r5_zoo",
+        "zoo_catboost",
+        "zoo_enet",
+        "zoo_extratrees",
+        "zoo_lightgbm",
+        "zoo_spline",
+        "hist_mean",
+        "linear"
+      ],
+      "final_weights": {
+        "r5_calendar": 0.021,
+        "r5_long_gbm": 0.3299,
+        "r5_regime_experts": 0.0135,
+        "r5_regime_rate": 0.0211,
+        "r5_struct": 0.0079,
+        "r5_valuation": 0.0042,
+        "r5_voltrend": 0.0827,
+        "r5_zoo": 0.0242,
+        "zoo_catboost": 0.0197,
+        "zoo_enet": 0.024,
+        "zoo_extratrees": 0.0274,
+        "zoo_lightgbm": 0.024,
+        "zoo_spline": 0.0243,
+        "hist_mean": 0.3248,
+        "linear": 0.0512
+      },
+      "mean_weights_decision": {
+        "r5_calendar": 0.142,
+        "r5_long_gbm": 0.0903,
+        "r5_regime_experts": 0.0209,
+        "r5_regime_rate": 0.0593,
+        "r5_struct": 0.0266,
+        "r5_valuation": 0.0285,
+        "r5_voltrend": 0.0074,
+        "r5_zoo": 0.0259,
+        "zoo_catboost": 0.015,
+        "zoo_enet": 0.0282,
+        "zoo_extratrees": 0.0303,
+        "zoo_lightgbm": 0.0282,
+        "zoo_spline": 0.0284,
+        "hist_mean": 0.4433,
+        "linear": 0.0258
+      }
+    },
+    "clf|20": {
+      "eta_h": 3.0,
+      "half_life": 1000,
+      "tuning_loss": 0.6945602469670987,
+      "grid": [
+        {
+          "eta_h": 0.3,
+          "half_life": 0,
+          "tuning_loss": 0.6967240595480517
+        },
+        {
+          "eta_h": 0.3,
+          "half_life": 2520,
+          "tuning_loss": 0.6967619463854758
+        },
+        {
+          "eta_h": 0.3,
+          "half_life": 1000,
+          "tuning_loss": 0.6967976653292876
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 0,
+          "tuning_loss": 0.6960423294506489
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 2520,
+          "tuning_loss": 0.6961194239140125
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 1000,
+          "tuning_loss": 0.6962098274362496
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 0,
+          "tuning_loss": 0.6946427511349619
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 2520,
+          "tuning_loss": 0.6946062111319414
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 1000,
+          "tuning_loss": 0.6945602469670987
+        }
+      ],
+      "experts": [
+        "r5_calendar",
+        "r5_long_gbm",
+        "r5_regime_experts",
+        "r5_regime_rate",
+        "r5_struct",
+        "r5_valuation",
+        "r5_voltrend",
+        "r5_zoo",
+        "zoo_catboost",
+        "zoo_enet",
+        "zoo_extratrees",
+        "zoo_gru",
+        "zoo_lightgbm",
+        "zoo_mlp",
+        "zoo_rf",
+        "zoo_spline",
+        "zoo_xgboost",
+        "hist_mean",
+        "logistic"
+      ],
+      "final_weights": {
+        "r5_calendar": 0.005,
+        "r5_long_gbm": 0.0224,
+        "r5_regime_experts": 0.0109,
+        "r5_regime_rate": 0.0152,
+        "r5_struct": 0.0128,
+        "r5_valuation": 0.0124,
+        "r5_voltrend": 0.0431,
+        "r5_zoo": 0.028,
+        "zoo_catboost": 0.0265,
+        "zoo_enet": 0.0281,
+        "zoo_extratrees": 0.0269,
+        "zoo_gru": 0.0201,
+        "zoo_lightgbm": 0.0292,
+        "zoo_mlp": 0.032,
+        "zoo_rf": 0.0247,
+        "zoo_spline": 0.0292,
+        "zoo_xgboost": 0.029,
+        "hist_mean": 0.5752,
+        "logistic": 0.0295
+      },
+      "mean_weights_decision": {
+        "r5_calendar": 0.0477,
+        "r5_long_gbm": 0.0299,
+        "r5_regime_experts": 0.02,
+        "r5_regime_rate": 0.033,
+        "r5_struct": 0.0294,
+        "r5_valuation": 0.0274,
+        "r5_voltrend": 0.0259,
+        "r5_zoo": 0.0253,
+        "zoo_catboost": 0.0233,
+        "zoo_enet": 0.024,
+        "zoo_extratrees": 0.0242,
+        "zoo_gru": 0.0168,
+        "zoo_lightgbm": 0.0242,
+        "zoo_mlp": 0.0424,
+        "zoo_rf": 0.0238,
+        "zoo_spline": 0.0242,
+        "zoo_xgboost": 0.0244,
+        "hist_mean": 0.5272,
+        "logistic": 0.0071
+      }
+    },
+    "reg|20": {
+      "eta_h": 3.0,
+      "half_life": 0,
+      "tuning_loss": 0.0027689767682584293,
+      "grid": [
+        {
+          "eta_h": 0.3,
+          "half_life": 0,
+          "tuning_loss": 0.002781447486120169
+        },
+        {
+          "eta_h": 0.3,
+          "half_life": 2520,
+          "tuning_loss": 0.002781636642095307
+        },
+        {
+          "eta_h": 0.3,
+          "half_life": 1000,
+          "tuning_loss": 0.002781811457940242
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 0,
+          "tuning_loss": 0.0027780124726771356
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 2520,
+          "tuning_loss": 0.002778557786504137
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 1000,
+          "tuning_loss": 0.002779028150792825
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 0,
+          "tuning_loss": 0.0027689767682584293
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 2520,
+          "tuning_loss": 0.0027711508341000182
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 1000,
+          "tuning_loss": 0.00277255822719505
+        }
+      ],
+      "experts": [
+        "r5_calendar",
+        "r5_long_gbm",
+        "r5_regime_experts",
+        "r5_regime_rate",
+        "r5_struct",
+        "r5_valuation",
+        "r5_voltrend",
+        "r5_zoo",
+        "zoo_catboost",
+        "zoo_enet",
+        "zoo_extratrees",
+        "zoo_lightgbm",
+        "zoo_spline",
+        "hist_mean",
+        "linear"
+      ],
+      "final_weights": {
+        "r5_calendar": 0.3489,
+        "r5_long_gbm": 0.0001,
+        "r5_regime_experts": 0.002,
+        "r5_regime_rate": 0.508,
+        "r5_struct": 0.0007,
+        "r5_valuation": 0.0038,
+        "r5_voltrend": 0.0035,
+        "r5_zoo": 0.0033,
+        "zoo_catboost": 0.0028,
+        "zoo_enet": 0.0034,
+        "zoo_extratrees": 0.0037,
+        "zoo_lightgbm": 0.0034,
+        "zoo_spline": 0.0034,
+        "hist_mean": 0.113,
+        "linear": 0.0001
+      },
+      "mean_weights_decision": {
+        "r5_calendar": 0.5872,
+        "r5_long_gbm": 0.0,
+        "r5_regime_experts": 0.0036,
+        "r5_regime_rate": 0.2748,
+        "r5_struct": 0.008,
+        "r5_valuation": 0.075,
+        "r5_voltrend": 0.0002,
+        "r5_zoo": 0.0012,
+        "zoo_catboost": 0.0011,
+        "zoo_enet": 0.0012,
+        "zoo_extratrees": 0.0012,
+        "zoo_lightgbm": 0.0012,
+        "zoo_spline": 0.0012,
+        "hist_mean": 0.0441,
+        "linear": 0.0
+      }
+    },
+    "clf|60": {
+      "eta_h": 3.0,
+      "half_life": 0,
+      "tuning_loss": 0.7329117594601832,
+      "grid": [
+        {
+          "eta_h": 0.3,
+          "half_life": 0,
+          "tuning_loss": 0.7512205603493389
+        },
+        {
+          "eta_h": 0.3,
+          "half_life": 2520,
+          "tuning_loss": 0.7515651737864646
+        },
+        {
+          "eta_h": 0.3,
+          "half_life": 1000,
+          "tuning_loss": 0.7518373245429835
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 0,
+          "tuning_loss": 0.744553996083485
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 2520,
+          "tuning_loss": 0.7462848793029053
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 1000,
+          "tuning_loss": 0.7475958140000086
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 0,
+          "tuning_loss": 0.7329117594601832
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 2520,
+          "tuning_loss": 0.7343774643659644
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 1000,
+          "tuning_loss": 0.7377158234453737
+        }
+      ],
+      "experts": [
+        "r5_calendar",
+        "r5_long_gbm",
+        "r5_regime_experts",
+        "r5_regime_rate",
+        "r5_struct",
+        "r5_valuation",
+        "r5_voltrend",
+        "r5_zoo",
+        "zoo_catboost",
+        "zoo_enet",
+        "zoo_extratrees",
+        "zoo_gru",
+        "zoo_lightgbm",
+        "zoo_mlp",
+        "zoo_rf",
+        "zoo_spline",
+        "zoo_xgboost",
+        "hist_mean",
+        "logistic"
+      ],
+      "final_weights": {
+        "r5_calendar": 0.0577,
+        "r5_long_gbm": 0.0,
+        "r5_regime_experts": 0.0301,
+        "r5_regime_rate": 0.6977,
+        "r5_struct": 0.0546,
+        "r5_valuation": 0.0595,
+        "r5_voltrend": 0.0718,
+        "r5_zoo": 0.0002,
+        "zoo_catboost": 0.0005,
+        "zoo_enet": 0.0004,
+        "zoo_extratrees": 0.0,
+        "zoo_gru": 0.0,
+        "zoo_lightgbm": 0.0003,
+        "zoo_mlp": 0.0001,
+        "zoo_rf": 0.0,
+        "zoo_spline": 0.0002,
+        "zoo_xgboost": 0.0003,
+        "hist_mean": 0.0266,
+        "logistic": 0.0001
+      },
+      "mean_weights_decision": {
+        "r5_calendar": 0.1469,
+        "r5_long_gbm": 0.0,
+        "r5_regime_experts": 0.0931,
+        "r5_regime_rate": 0.5427,
+        "r5_struct": 0.0978,
+        "r5_valuation": 0.1003,
+        "r5_voltrend": 0.0109,
+        "r5_zoo": 0.0002,
+        "zoo_catboost": 0.0002,
+        "zoo_enet": 0.0001,
+        "zoo_extratrees": 0.0,
+        "zoo_gru": 0.0,
+        "zoo_lightgbm": 0.0001,
+        "zoo_mlp": 0.0002,
+        "zoo_rf": 0.0001,
+        "zoo_spline": 0.0001,
+        "zoo_xgboost": 0.0001,
+        "hist_mean": 0.0072,
+        "logistic": 0.0
+      }
+    },
+    "reg|60": {
+      "eta_h": 3.0,
+      "half_life": 0,
+      "tuning_loss": 0.008269647133659994,
+      "grid": [
+        {
+          "eta_h": 0.3,
+          "half_life": 0,
+          "tuning_loss": 0.008359449848401862
+        },
+        {
+          "eta_h": 0.3,
+          "half_life": 2520,
+          "tuning_loss": 0.008361600904317455
+        },
+        {
+          "eta_h": 0.3,
+          "half_life": 1000,
+          "tuning_loss": 0.00836334150168473
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 0,
+          "tuning_loss": 0.008334859379616828
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 2520,
+          "tuning_loss": 0.008340245370841713
+        },
+        {
+          "eta_h": 1.0,
+          "half_life": 1000,
+          "tuning_loss": 0.00834536105174273
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 0,
+          "tuning_loss": 0.008269647133659994
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 2520,
+          "tuning_loss": 0.00827395920128638
+        },
+        {
+          "eta_h": 3.0,
+          "half_life": 1000,
+          "tuning_loss": 0.008283779062667591
+        }
+      ],
+      "experts": [
+        "r5_calendar",
+        "r5_long_gbm",
+        "r5_regime_experts",
+        "r5_regime_rate",
+        "r5_struct",
+        "r5_valuation",
+        "r5_voltrend",
+        "r5_zoo",
+        "zoo_catboost",
+        "zoo_enet",
+        "zoo_extratrees",
+        "zoo_lightgbm",
+        "zoo_spline",
+        "hist_mean",
+        "linear"
+      ],
+      "final_weights": {
+        "r5_calendar": 0.4324,
+        "r5_long_gbm": 0.0004,
+        "r5_regime_experts": 0.0087,
+        "r5_regime_rate": 0.4226,
+        "r5_struct": 0.0041,
+        "r5_valuation": 0.0107,
+        "r5_voltrend": 0.0031,
+        "r5_zoo": 0.0022,
+        "zoo_catboost": 0.002,
+        "zoo_enet": 0.002,
+        "zoo_extratrees": 0.0019,
+        "zoo_lightgbm": 0.002,
+        "zoo_spline": 0.002,
+        "hist_mean": 0.1053,
+        "linear": 0.0007
+      },
+      "mean_weights_decision": {
+        "r5_calendar": 0.6262,
+        "r5_long_gbm": 0.0005,
+        "r5_regime_experts": 0.006,
+        "r5_regime_rate": 0.1716,
+        "r5_struct": 0.0232,
+        "r5_valuation": 0.1353,
+        "r5_voltrend": 0.0001,
+        "r5_zoo": 0.0008,
+        "zoo_catboost": 0.0021,
+        "zoo_enet": 0.0006,
+        "zoo_extratrees": 0.0006,
+        "zoo_lightgbm": 0.0006,
+        "zoo_spline": 0.0006,
+        "hist_mean": 0.0318,
+        "linear": 0.0
+      }
+    }
+  }
+}

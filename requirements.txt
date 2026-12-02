@@ -9,6 +9,7 @@ yfinance==1.2.0
 beautifulsoup4==4.14.3
 lxml==6.0.2
 exchange_calendars==4.13.4
+xlrd==2.0.1
 # Modelado
 scikit-learn==1.8.0
 scipy==1.17.1
@@ -16,6 +17,11 @@ xgboost==3.4.1
 lightgbm==4.6.0
 shap==0.51.0
 joblib==1.5.3
+statsmodels==0.15.0
+# Ronda 5 (investigación): búsqueda de hiperparámetros y modelos adicionales
+optuna==5.1.0
+catboost==1.2.10
+torch==2.15.0
 # Informes y aplicación
 matplotlib==3.10.8
 plotly==7.1.0

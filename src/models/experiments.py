@@ -15,7 +15,7 @@ import pandas as pd
 
 from src.calibration.calibrators import walk_forward_calibrate
 from src.evaluation.metrics import classification_metrics, regression_metrics
-from src.features.build import compute_features, feature_columns, load_processed
+from src.features.build import compute_features, feature_columns, hmm_cache_path, load_processed
 from src.features.catalog import features_for_families
 from src.models.factory import GBM, MODEL_NAMES
 from src.utils.config import get_config, get_model_config, horizons, path
@@ -38,7 +38,7 @@ def exp_dir():
 
 def load_dataset() -> pd.DataFrame:
     # compute_features registra el catálogo de variables (metadatos) en memoria.
-    compute_features(*load_processed())
+    compute_features(*load_processed(), hmm_cache=hmm_cache_path())
     return read_parquet(path("data_processed") / "dataset.parquet")
 
 

@@ -21,7 +21,8 @@ TARGET_PREFIXES = ("ret_", "up_", "end_date_")
 
 def compute_features(panel: pd.DataFrame, macro: pd.DataFrame | None = None, epu: pd.Series | None = None,
                      fomc: pd.DatetimeIndex | None = None, positioning: pd.DataFrame | None = None,
-                     asia: pd.DataFrame | None = None, sentiment: pd.DataFrame | None = None) -> pd.DataFrame:
+                     asia: pd.DataFrame | None = None, sentiment: pd.DataFrame | None = None,
+                     valuation: pd.DataFrame | None = None, hmm_cache=None) -> pd.DataFrame:
     base = fe.price_trend_oscillators_volatility(panel)
     parts = [
         base,
@@ -35,6 +36,16 @@ def compute_features(panel: pd.DataFrame, macro: pd.DataFrame | None = None, epu
         fe.positioning_features(positioning, panel.index),
         fe.asia_features(asia, panel.index),
         fe.sentiment_features(sentiment, panel["GSPC_close"], panel.index),
+        # Ronda 5
+        fe.technical_ext(panel),
+        fe.long_term(panel),
+        fe.vol_ext(panel, base),
+        fe.regime_features(panel, base),
+        fe.hmm_features(panel, cache_path=hmm_cache),
+        fe.calendar_window_features(panel.index, fomc),
+        fe.valuation_features(valuation, panel),
+        fe.macro_ext_features(macro, panel),
+        fe.cross_asset_ext(panel),
     ]
     feats = pd.concat(parts, axis=1)
     feats = feats.replace([float("inf"), float("-inf")], float("nan"))
@@ -50,7 +61,12 @@ def load_processed() -> tuple:
     pos = read_parquet(proc / "positioning.parquet") if (proc / "positioning.parquet").exists() else None
     asia = read_parquet(proc / "asia_overnight.parquet") if (proc / "asia_overnight.parquet").exists() else None
     sent = read_parquet(proc / "sentiment.parquet") if (proc / "sentiment.parquet").exists() else None
-    return panel, macro, epu, fomc, pos, asia, sent
+    val = read_parquet(proc / "valuation.parquet") if (proc / "valuation.parquet").exists() else None
+    return panel, macro, epu, fomc, pos, asia, sent, val
+
+
+def hmm_cache_path():
+    return path("data_processed") / "hmm_params.json"
 
 
 def feature_columns(df: pd.DataFrame) -> list[str]:
@@ -59,8 +75,8 @@ def feature_columns(df: pd.DataFrame) -> list[str]:
 
 def build_dataset() -> dict:
     cfg = get_config()
-    panel, macro, epu, fomc, pos, asia, sent = load_processed()
-    feats = compute_features(panel, macro, epu, fomc, pos, asia, sent)
+    panel, macro, epu, fomc, pos, asia, sent, val = load_processed()
+    feats = compute_features(panel, macro, epu, fomc, pos, asia, sent, val, hmm_cache=hmm_cache_path())
     tg = make_targets(panel["GSPC_close"], horizons(), int(cfg["target"]["zero_return_class"]))
     data = pd.concat([feats, tg], axis=1)
     data["close"] = panel["GSPC_close"]

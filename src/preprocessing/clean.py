@@ -37,7 +37,8 @@ FIELDS = {
     "GSPC": ["open", "high", "low", "close", "volume"],
     "SPY": ["close", "adj_close", "volume"],
 }
-ETF_LIKE = {"HYG", "LQD", "IEF", "TIP", "RSP", "XLK", "XLF", "XLE", "XLV", "XLY", "XLP", "XLI", "XLB", "XLU"}
+ETF_LIKE = {"HYG", "LQD", "IEF", "TIP", "RSP", "XLK", "XLF", "XLE", "XLV", "XLY", "XLP", "XLI", "XLB", "XLU",
+            "TLT", "EEM", "IVE", "IVW"}
 
 
 def _clean_market_series(provider: str, sid: str, df: pd.DataFrame, last_session: pd.Timestamp,
@@ -128,6 +129,15 @@ def _macro_pit(panel_index: pd.DatetimeIndex) -> tuple[pd.DataFrame | None, dict
             continue
         df = read_parquet(p).sort_index()
         df = df[df["value"].notna()]
+        if spec["mode"] == "latest" and spec.get("frequency") == "monthly":
+            # Media mensual (p. ej. Moody's): solo conocida tras el fin de mes + retraso de publicación.
+            s = df["value"]
+            avail = s.index + pd.offsets.MonthEnd(0) + pd.Timedelta(days=int(spec.get("release_lag_days", 7)))
+            al = pit_align(pd.DataFrame({"level": s}), pd.Series(avail, index=s.index), panel_index)
+            out[f"{sid}_level"] = al["level"]
+            report[sid] = {"status": "ok", "mode": "latest_monthly", "rows": int(len(s)),
+                           "lag": f"fin de mes + {spec.get('release_lag_days', 7)} días"}
+            continue
         if spec["mode"] == "latest":
             s = df["value"]
             aligned = s.reindex(panel_index.union(s.index)).sort_index().ffill(limit=5).reindex(panel_index)
@@ -251,6 +261,43 @@ def _asia_overnight(panel_index: pd.DatetimeIndex, intl_dir) -> tuple[pd.DataFra
     df = pd.DataFrame(out, index=panel_index)
     df["asia_mean_ret"] = df.mean(axis=1, skipna=True)
     return df, rep
+
+
+def _valuation_pit(panel_index: pd.DatetimeIndex) -> tuple[pd.DataFrame | None, dict]:
+    """Valoraciones de Shiller (beneficios a 10 años, beneficios y dividendos a 12 meses) point-in-time.
+
+    El dato del mes m se usa desde el fin del mes m + `publication_lag_months` (beneficios interpolados y estimados
+    al final del fichero). El IPC se usa con 2 meses de retraso. Si el fichero deja de actualizarse, las variables
+    pasan a NaN cuando el último dato utilizable tiene más de `max_staleness_months` meses de antigüedad extra.
+    """
+    p = interim_path("shiller", "SHILLER")
+    if not p.exists():
+        return None, {"SHILLER": {"status": "missing"}}
+    cfg = get_sources()["shiller"]
+    lag = int(cfg.get("publication_lag_months", 6))
+    stale = int(cfg.get("max_staleness_months", 15))
+    m = read_parquet(p).sort_index()
+    m = m[m["earnings"].notna() & m["cpi"].notna()]
+    real_e = m["earnings"] / m["cpi"]
+    e10 = real_e.rolling(120, min_periods=120).mean() * m["cpi"]   # media real de 10 años, en dólares del mes m
+    vals = pd.DataFrame({"shiller_e10": e10, "shiller_e12": m["earnings"], "shiller_d12": m["dividend"]},
+                        index=m.index)
+    avail = m.index + pd.offsets.MonthEnd(lag)
+    al = pit_align(vals, pd.Series(avail, index=m.index), panel_index)
+    age = (panel_index - pd.DatetimeIndex(al["obs_date"])).days
+    too_old = np.asarray(age) > (lag + stale) * 31
+    out = al[["shiller_e10", "shiller_e12", "shiller_d12"]].copy()
+    out[too_old] = np.nan
+    out["shiller_age_days"] = np.where(too_old, np.nan, age)
+    cpi = read_parquet(p)["cpi"].dropna()
+    cpi_yoy = pd.DataFrame({"shiller_cpi_yoy": cpi.pct_change(12, fill_method=None)}, index=cpi.index)
+    al_cpi = pit_align(cpi_yoy, pd.Series(cpi.index + pd.offsets.MonthEnd(2), index=cpi.index), panel_index)
+    out["shiller_cpi_yoy"] = al_cpi["shiller_cpi_yoy"]
+    rep = {"SHILLER": {"status": "ok", "months": int(len(m)), "first": str(m.index.min().date()),
+                       "last_earnings": str(m.index.max().date()),
+                       "lag": f"fin de mes + {lag} meses (beneficios/dividendos), 2 meses (IPC)",
+                       "nan_after": str(panel_index[too_old].min().date()) if too_old.any() else None}}
+    return out, rep
 
 
 def _sentiment_pit(panel_index: pd.DatetimeIndex) -> tuple[pd.DataFrame | None, dict]:
@@ -412,6 +459,10 @@ def build_processed(now_utc: pd.Timestamp | None = None) -> dict:
     reports["asia_overnight"] = asia_rep
     if asia is not None:
         write_parquet(asia, proc / "asia_overnight.parquet")
+    val, val_rep = _valuation_pit(panel_index)
+    reports["valuation"] = val_rep
+    if val is not None:
+        write_parquet(val, proc / "valuation.parquet")
     sent, sent_rep = _sentiment_pit(panel_index)
     reports["sentiment"] = sent_rep
     if sent is not None:

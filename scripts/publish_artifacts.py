@@ -26,6 +26,8 @@ ARTIFACTS = [
     "data/processed/last_observation.json",
     "reports/metrics_summary.json",
     "reports/risk_summary.json",
+    "reports/reliability_summary.json",   # agregados de fiabilidad (sin series diarias)
+    "reports/current_regime.json",        # solo etiquetas del régimen actual
     "reports/feature_catalog.json",
     "reports/data_quality.json",
     "reports/monitoring/health.json",

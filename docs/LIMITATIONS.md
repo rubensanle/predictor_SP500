@@ -25,9 +25,15 @@
   Las pruebas tienen poca potencia: una mejora real pequeña podría no detectarse.
 - Cambios de régimen: los modelos entrenados en 1991-1999 fallaron en 2000-2009; los calibradores de
   2000-2009 empeoraron 2010-2020. Las relaciones históricas no son estables.
+- La ronda 5 lo confirma: los calibradores que contraen hacia 0,5 (temperatura) se eligieron en 2000-2009 y
+  costaron 10-11 puntos de log loss en 2010-2020. La probabilidad publicada falla por régimen aunque esté bien
+  calibrada en promedio: a 1 sesión, en el test, con volatilidad alta, dice 56 % y subió el 50 %. La app lo
+  muestra en la tarjeta de evidencia histórica.
 
 ## 2. Datos
 
+- Valoraciones (Shiller): el fichero público va con retraso. Los beneficios llegan hasta mediados de 2024, por lo
+  que el CAPE y sus derivados quedan sin dato desde marzo de 2026. No los usa ningún modelo de producción.
 - Solo fuentes gratuitas: sin opciones detalladas, sin constituyentes con precios históricos (no hay breadth
   real sin sesgo de supervivencia), sin intradía, sin fundamentales point-in-time, sin noticias.
 - Macro (FRED/ALFRED) evaluada con la API real desde el 1-dic-2026. Limitación: las series semanales solo

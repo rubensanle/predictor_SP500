@@ -31,6 +31,9 @@ class ModelAdapter:
         p = dict(self.params)
         if self.name == "zero":
             return ZeroBaseline(self.task)
+        from src.models import zoo
+        if self.name in zoo.ZOO_NAMES:
+            return zoo.build(self.name, self.task, p, self.seed, self.n_jobs)
         if self.name in LINEAR:
             return make_linear(self.task, p, self.seed)
         if self.name == "xgboost":

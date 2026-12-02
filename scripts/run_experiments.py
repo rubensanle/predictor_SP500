@@ -11,6 +11,13 @@ Etapas (en orden):
     report    métricas, contrastes, regímenes, selección e informes Markdown
     all       todas las anteriores
 
+Ronda 5 (5, 20 y 60 sesiones; docs/ROUND5_PREREGISTRATION.md), en orden:
+    r5_tune      Optuna/rejilla en las ventanas de ajuste (S: 2000-2009, L: 1975-1989)
+    r5_oos       predicciones walk-forward de finalistas, batería y baselines de cada protocolo
+    r5_calmix    batería promediada, mezcla online y calibración elegida en el ajuste
+    r5_evaluate  regla de decisión preregistrada, diagnósticos de fiabilidad e informe JSON
+    round5       las cuatro anteriores
+
 Uso:
     python -m scripts.run_experiments --stage all
 """
@@ -27,14 +34,19 @@ log = get_logger("run_experiments")
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--stage", choices=["tune", "tune_b", "tune_c", "ablation", "final", "round4", "risk", "report", "all"],
+    ap.add_argument("--stage", choices=["tune", "tune_b", "tune_c", "ablation", "final", "round4", "risk", "report", "all",
+                                        "r5_tune", "r5_oos", "r5_calmix", "r5_evaluate", "round5"],
                     default="all")
+    ap.add_argument("--only", nargs="*", default=None, help="ronda 5: limitar a candidatos cuyo nombre contenga...")
     args = ap.parse_args()
     from src.models import experiments as ex
 
     stages = (["tune", "tune_b", "tune_c", "ablation", "risk", "final", "round4", "report"] if args.stage == "all"
-              else [args.stage])
-    data = ex.load_dataset() if any(s != "report" for s in stages) else None
+              else ["r5_tune", "r5_oos", "r5_calmix", "r5_evaluate"] if args.stage == "round5" else [args.stage])
+    data = ex.load_dataset() if any(s not in ("report", "r5_calmix", "r5_evaluate") for s in stages) else None
+    if data is not None and any(s.startswith("r5_") for s in stages):
+        from src.models import blocke
+        data = blocke.add_round5_columns(data)
     for st in stages:
         t0 = time.time()
         log.info("=== Etapa %s ===", st)
@@ -56,6 +68,18 @@ def main() -> int:
         elif st == "round4":
             from src.models import blockd
             blockd.stage_round4(data)
+        elif st == "r5_tune":
+            from src.models import blocke
+            blocke.stage_tune(data, args.only)
+        elif st == "r5_oos":
+            from src.models import blocke
+            blocke.stage_oos(data, args.only)
+        elif st == "r5_calmix":
+            from src.models import blocke
+            blocke.stage_calibrate_and_mix(data)
+        elif st == "r5_evaluate":
+            from src.models import blocke
+            blocke.stage_evaluate()
         elif st == "report":
             from src.evaluation.reports import build_all_reports
             build_all_reports()

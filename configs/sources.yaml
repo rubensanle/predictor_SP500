@@ -35,6 +35,14 @@ yahoo:
     XLI:    {symbol: "XLI",      family: sectors,    tier: recommended, description: "Industrial Select Sector SPDR"}
     XLB:    {symbol: "XLB",      family: sectors,    tier: recommended, description: "Materials Select Sector SPDR"}
     XLU:    {symbol: "XLU",      family: sectors,    tier: recommended, description: "Utilities Select Sector SPDR"}
+    # Ronda 5: otros activos (teoría de Dow, amplitud NYSE, bonos largos, emergentes, valor/crecimiento).
+    DJI:    {symbol: "^DJI",     family: cross_asset_ext, tier: experimental, description: "Dow Jones Industrial Average"}
+    DJT:    {symbol: "^DJT",     family: cross_asset_ext, tier: experimental, description: "Dow Jones Transportation Average"}
+    NYA:    {symbol: "^NYA",     family: cross_asset_ext, tier: experimental, description: "NYSE Composite (amplitud: ~2.000 valores)"}
+    TLT:    {symbol: "TLT",      family: cross_asset_ext, tier: experimental, description: "iShares 20+ Year Treasury Bond ETF"}
+    EEM:    {symbol: "EEM",      family: cross_asset_ext, tier: experimental, description: "iShares MSCI Emerging Markets ETF"}
+    IVE:    {symbol: "IVE",      family: cross_asset_ext, tier: experimental, description: "iShares S&P 500 Value ETF"}
+    IVW:    {symbol: "IVW",      family: cross_asset_ext, tier: experimental, description: "iShares S&P 500 Growth ETF"}
   # Índices internacionales: SOLO para el experimento de panel (entrenar con varios mercados).
   # No se alinean al panel del S&P 500 ni se usan como variables.
   intl_series:
@@ -77,6 +85,14 @@ fred:
     NFCI:     {mode: alfred, family: macro, tier: recommended, frequency: weekly,  description: "Chicago Fed National Financial Conditions Index (primera publicación)"}
     BAA10Y:   {mode: latest, family: credit_fred, tier: recommended, frequency: daily, description: "Moody's Baa - 10y Treasury spread (no se revisa)"}
     T10YIE:   {mode: latest, family: credit_fred, tier: recommended, frequency: daily, description: "Breakeven de inflación a 10 años (no se revisa)"}
+    # Ronda 5: macro adicional. Las series mensuales 'latest' (Moody's) son medias del mes: solo se usan desde
+    # el fin de mes + release_lag_days (no se revisan).
+    DFF:      {mode: latest, family: macro_ext, tier: experimental, frequency: daily, description: "Tipo efectivo de fondos federales (diario, no se revisa)"}
+    BAA:      {mode: latest, family: macro_ext, tier: experimental, frequency: monthly, release_lag_days: 7, description: "Rendimiento bonos corporativos Moody's Baa (media mensual)"}
+    AAA:      {mode: latest, family: macro_ext, tier: experimental, frequency: monthly, release_lag_days: 7, description: "Rendimiento bonos corporativos Moody's Aaa (media mensual)"}
+    M2SL:     {mode: alfred, family: macro_ext, tier: experimental, frequency: monthly, description: "Oferta monetaria M2 (primera publicación)"}
+    PERMIT:   {mode: alfred, family: macro_ext, tier: experimental, frequency: monthly, description: "Permisos de construcción (primera publicación, indicador adelantado)"}
+    UMCSENT:  {mode: alfred, family: macro_ext, tier: experimental, frequency: monthly, description: "Confianza del consumidor U. Michigan (primera publicación)"}
 
 epu:
   # Economic Policy Uncertainty (Baker, Bloom & Davis), índice diario basado en prensa.
@@ -113,6 +129,21 @@ finra:
 aaii:
   url: "https://www.aaii.com/files/surveys/sentiment.xls"
   family: sentiment
+  tier: experimental
+  max_retries: 3
+  backoff_seconds: 5
+
+shiller:
+  # Datos mensuales de R. Shiller (precio, dividendos, beneficios, IPC, CAPE) desde 1871. Uso académico/interno.
+  # Los beneficios y dividendos se interpolan de datos trimestrales y se publican con retraso: se usan con un
+  # retraso conservador de `publication_lag_months` meses. El fichero público deja de actualizarse a veces:
+  # las variables quedan a NaN pasados `max_staleness_months` meses desde el último dato.
+  urls:
+    - "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/ie_data.xls"
+    - "http://www.econ.yale.edu/~shiller/data/ie_data.xls"
+  publication_lag_months: 6
+  max_staleness_months: 15
+  family: valuation
   tier: experimental
   max_retries: 3
   backoff_seconds: 5

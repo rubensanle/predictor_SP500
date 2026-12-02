@@ -2,10 +2,10 @@
 
 > Informe generado automáticamente por `python -m scripts.build_dataset` a partir de `reports/data_quality.json`. No editar a mano: se sobrescribe en cada ejecución.
 
-- Generado (UTC): **2026-12-02T10:32:05Z**
+- Generado (UTC): **2026-12-02T14:16:19Z**
 - Última sesión cerrada según calendario NYSE: **2026-12-01**
-- Versión de datos (hash del panel procesado): **`05452a5be9cd`**
-- Panel procesado: 19351 sesiones × 51 columnas (1950-01-03 → 2026-12-01)
+- Versión de datos (hash del panel procesado): **`dc3f8d6af95a`**
+- Panel procesado: 19351 sesiones × 62 columnas (1950-01-03 → 2026-12-01)
 
 ## 1. Resumen por serie
 
@@ -15,14 +15,14 @@
 | SPY | yahoo | 11 | 0 | 8518 | 8518 | - | 1993-01-29 → 2026-12-01 |
 | NDX | yahoo | 11 | 0 | 9297 | 9297 | - | 1990-01-02 → 2026-12-01 |
 | RUT | yahoo | 11 | 0 | 9297 | 9297 | - | 1990-01-02 → 2026-12-01 |
-| IRX | yahoo | 16714 | 0 | 16714 | 16714 | - | 1960-01-04 → 2026-12-01 |
-| FVX | yahoo | 16217 | 0 | 16217 | 16217 | - | 1962-01-02 → 2026-12-01 |
-| TNX | yahoo | 16217 | 0 | 16217 | 16217 | - | 1962-01-02 → 2026-12-01 |
-| TYX | yahoo | 12475 | 0 | 12475 | 12475 | - | 1977-02-15 → 2026-12-01 |
-| DXY | yahoo | 14198 | 0 | 14198 | 14197 | incomplete_or_future_session=1 | 1971-01-04 → 2026-12-01 |
-| GOLD | yahoo | 12 | 0 | 6590 | 6589 | incomplete_or_future_session=1 | 2000-08-30 → 2026-12-01 |
-| OIL | yahoo | 12 | 0 | 6598 | 6596 | incomplete_or_future_session=1, missing_close=1 | 2000-08-23 → 2026-12-01 |
-| COPPER | yahoo | 12 | 0 | 6594 | 6593 | incomplete_or_future_session=1 | 2000-08-30 → 2026-12-01 |
+| IRX | yahoo | 11 | 0 | 16714 | 16714 | - | 1960-01-04 → 2026-12-01 |
+| FVX | yahoo | 11 | 0 | 16217 | 16217 | - | 1962-01-02 → 2026-12-01 |
+| TNX | yahoo | 11 | 0 | 16217 | 16217 | - | 1962-01-02 → 2026-12-01 |
+| TYX | yahoo | 11 | 0 | 12475 | 12475 | - | 1977-02-15 → 2026-12-01 |
+| DXY | yahoo | 11 | 0 | 14198 | 14197 | incomplete_or_future_session=1 | 1971-01-04 → 2026-12-01 |
+| GOLD | yahoo | 11 | 0 | 6590 | 6589 | incomplete_or_future_session=1 | 2000-08-30 → 2026-12-01 |
+| OIL | yahoo | 11 | 0 | 6598 | 6596 | incomplete_or_future_session=1, missing_close=1 | 2000-08-23 → 2026-12-01 |
+| COPPER | yahoo | 11 | 0 | 6594 | 6593 | incomplete_or_future_session=1 | 2000-08-30 → 2026-12-01 |
 | HYG | yahoo | 11 | 0 | 4943 | 4943 | - | 2007-04-11 → 2026-12-01 |
 | LQD | yahoo | 11 | 0 | 6125 | 6125 | - | 2002-07-30 → 2026-12-01 |
 | IEF | yahoo | 11 | 0 | 6125 | 6125 | - | 2002-07-30 → 2026-12-01 |
@@ -37,6 +37,13 @@
 | XLI | yahoo | 11 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
 | XLB | yahoo | 11 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
 | XLU | yahoo | 11 | 0 | 7028 | 7028 | - | 1998-12-22 → 2026-12-01 |
+| DJI | yahoo | 8791 | 0 | 8791 | 8791 | - | 1992-01-02 → 2026-12-01 |
+| DJT | yahoo | 8791 | 0 | 8791 | 8791 | - | 1992-01-02 → 2026-12-01 |
+| NYA | yahoo | 15330 | 0 | 15330 | 15330 | - | 1965-12-31 → 2026-12-01 |
+| TLT | yahoo | 6125 | 0 | 6125 | 6125 | - | 2002-07-30 → 2026-12-01 |
+| EEM | yahoo | 5947 | 0 | 5947 | 5947 | - | 2003-04-14 → 2026-12-01 |
+| IVE | yahoo | 6668 | 0 | 6668 | 6668 | - | 2000-05-26 → 2026-12-01 |
+| IVW | yahoo | 6668 | 0 | 6668 | 6668 | - | 2000-05-26 → 2026-12-01 |
 | VIX | cboe | 9328 | 0 | 9328 | 9328 | - | 1990-01-02 → 2026-12-01 |
 | SKEW | cboe | 9281 | 0 | 9281 | 9281 | - | 1990-01-02 → 2026-12-01 |
 | VIX9D | cboe | 4001 | 0 | 4001 | 4001 | - | 2011-01-04 → 2026-12-01 |
@@ -73,6 +80,13 @@
 | XLI | - |  | 0 | 0 |  | 10 | 0 | - |
 | XLB | - |  | 0 | 0 |  | 5 | 0 | - |
 | XLU | - |  | 0 | 0 |  | 17 | 0 | - |
+| DJI | - |  | 0 | 0 |  | 18 | 0 | - |
+| DJT | - |  | 0 | 0 |  | 7 | 0 | - |
+| NYA | - |  | 0 | 0 |  | 21 | 0 | - |
+| TLT | - |  | 0 | 0 |  | 2 | 0 | - |
+| EEM | - |  | 0 | 0 |  | 7 | 0 | - |
+| IVE | - |  | 0 | 0 |  | 12 | 0 | - |
+| IVW | - |  | 0 | 0 |  | 10 | 0 | - |
 | VIX | - |  | 4 | 35 | high_below_max_oc=20, low_above_min_oc=27 | 8 | 0 | - |
 | SKEW | - |  | 16 | 0 | - | 10 | 0 | - |
 | VIX9D | - |  | 0 | 0 |  | 3 | 0 | - |
@@ -102,6 +116,13 @@
 - **XLI**: 2020-03-13: 7.52%; 2020-03-16: -12.04%; 2020-03-18: -7.65%; 2020-03-24: 11.91%; 2025-04-09: 8.51%
 - **XLB**: 2020-03-09: -9.83%; 2020-03-12: -10.12%; 2020-03-16: -11.66%; 2020-03-24: 11.12%; 2025-04-09: 8.38%
 - **XLU**: 2020-03-23: -6.23%; 2020-03-24: 10.21%; 2020-03-26: 8.18%; 2020-04-01: -6.20%; 2020-04-06: 7.44%
+- **DJI**: 2020-03-26: 6.18%; 2020-04-06: 7.45%; 2020-06-11: -7.15%; 2025-04-04: -5.66%; 2025-04-09: 7.58%
+- **DJT**: 2020-03-12: -11.28%; 2020-03-16: -12.26%; 2020-03-24: 11.77%; 2025-04-03: -9.59%; 2025-04-09: 9.62%
+- **NYA**: 2020-03-24: 9.56%; 2020-03-26: 5.61%; 2020-04-06: 6.22%; 2025-04-04: -6.32%; 2025-04-09: 6.80%
+- **TLT**: 2020-03-17: -6.90%; 2020-03-20: 7.25%
+- **EEM**: 2008-10-28: 19.01%; 2020-03-12: -10.55%; 2020-03-16: -13.33%; 2020-03-18: -9.03%; 2022-03-16: 7.75%
+- **IVE**: 2020-03-24: 9.25%; 2020-03-26: 5.99%; 2020-04-06: 6.10%; 2025-04-04: -5.98%; 2025-04-09: 7.21%
+- **IVW**: 2020-03-13: 9.11%; 2020-03-16: -12.65%; 2020-03-24: 8.81%; 2020-04-06: 7.05%; 2025-04-09: 10.69%
 - **VIX**: 2018-02-05: 76.82%; 2024-08-05: 50.02%; 2024-12-18: 55.41%; 2025-04-09: -44.24%; 2026-11-05: 52.86%
 - **SKEW**: 1998-01-12: -7.42%; 1998-10-19: -19.37%; 2004-01-07: -8.50%; 2020-03-13: 13.38%; 2020-03-16: -14.36%
 - **VIX9D**: 2017-05-17: 81.14%; 2018-02-05: 114.62%; 2024-12-18: 97.28%
@@ -168,6 +189,17 @@ Cada serie auxiliar se reindexa a las sesiones del ^GSPC con relleno hacia delan
 | XLB_adj_close | 0 | 0 | 0 |
 | XLU_close | 0 | 0 | 0 |
 | XLU_adj_close | 0 | 0 | 0 |
+| DJI_close | 0 | 0 | 0 |
+| DJT_close | 0 | 0 | 0 |
+| NYA_close | 0 | 1 | 0 |
+| TLT_close | 0 | 0 | 0 |
+| TLT_adj_close | 0 | 0 | 0 |
+| EEM_close | 0 | 0 | 0 |
+| EEM_adj_close | 0 | 0 | 0 |
+| IVE_close | 0 | 0 | 0 |
+| IVE_adj_close | 0 | 0 | 0 |
+| IVW_close | 0 | 0 | 0 |
+| IVW_adj_close | 0 | 0 | 0 |
 | VIX_close | 35 | 4 | 0 |
 | SKEW_close | 0 | 13 | 3 |
 | VIX9D_close | 0 | 0 | 0 |
@@ -180,10 +212,10 @@ Cada serie auxiliar se reindexa a las sesiones del ^GSPC con relleno hacia delan
 
 ### Comprobación de unidades de los rendimientos del Tesoro (se esperan % entre -1 y 20)
 
-- FVX: mín 0.195, máx 16.27, filas fuera de rango 0
 - IRX: mín -0.105, máx 17.14, filas fuera de rango 0
-- TYX: mín 0.937, máx 15.21, filas fuera de rango 0
 - TNX: mín 0.499, máx 15.84, filas fuera de rango 0
+- TYX: mín 0.937, máx 15.21, filas fuera de rango 0
+- FVX: mín 0.195, máx 16.27, filas fuera de rango 0
 
 ## 6. Macro (FRED/ALFRED), EPU, FOMC, posicionamiento e índices internacionales
 
@@ -195,6 +227,12 @@ Cada serie auxiliar se reindexa a las sesiones del ^GSPC con relleno hacia delan
 - NFCI: status=ok, mode=alfred_first_release, rows=809, first_publication=2011-06-02, last_publication=2026-11-25
 - BAA10Y: status=ok, mode=latest, rows=10226, lag_sessions=1
 - T10YIE: status=ok, mode=latest, rows=5981, lag_sessions=1
+- DFF: status=ok, mode=latest, rows=26451, lag_sessions=1
+- BAA: status=ok, mode=latest_monthly, rows=1295, lag=fin de mes + 7 días
+- AAA: status=ok, mode=latest_monthly, rows=1295, lag=fin de mes + 7 días
+- M2SL: status=ok, mode=alfred_first_release, rows=562, first_publication=1980-02-15, last_publication=2026-11-24
+- PERMIT: status=ok, mode=alfred_first_release, rows=327, first_publication=1999-09-17, last_publication=2026-11-18
+- UMCSENT: status=ok, mode=alfred_first_release, rows=339, first_publication=1998-08-28, last_publication=2026-10-23
 - EPU: status=ok, rows=15310, last_date=2026-12-01, last_valid_date=2026-12-01, lag_sessions=1
 - FOMC: status=ok, meetings=272, first=1994-02-04, last=2027-11-17
 - COT: status=ok, reports=1945, first=1986-01-15, last=2026-11-24, lag=sesión siguiente a fecha + 3 días (viernes)
@@ -203,15 +241,7 @@ Cada serie auxiliar se reindexa a las sesiones del ^GSPC con relleno hacia delan
 
 ## 7. Control de cambios en las fuentes
 
-Eventos registrados en `data/raw/source_changes.jsonl`: **86**.
-- 2026-12-02T10:26:30Z yahoo/XLY: value_revision (1 filas 2026-12-01..2026-12-01)
-- 2026-12-02T10:26:31Z yahoo/XLP: value_revision (1 filas 2026-12-01..2026-12-01)
-- 2026-12-02T10:26:33Z yahoo/XLI: value_revision (1 filas 2026-12-01..2026-12-01)
-- 2026-12-02T10:26:34Z yahoo/XLB: value_revision (1 filas 2026-12-01..2026-12-01)
-- 2026-12-02T10:26:35Z yahoo/XLU: value_revision (1 filas 2026-12-01..2026-12-01)
-- 2026-12-02T10:26:37Z yahoo/DAX: value_revision (1 filas 2026-12-01..2026-12-01)
-- 2026-12-02T10:26:38Z yahoo/FTSE: value_revision (1 filas 2026-12-01..2026-12-01)
-- 2026-12-02T10:26:40Z yahoo/N225: value_revision (1 filas 2026-12-01..2026-12-01)
+Eventos registrados en `data/raw/source_changes.jsonl`: **94**.
 - 2026-12-02T10:26:41Z yahoo/CAC: value_revision (1 filas 2026-12-01..2026-12-01)
 - 2026-12-02T10:26:43Z yahoo/TSX: value_revision (1 filas 2026-12-01..2026-12-01)
 - 2026-12-02T10:26:44Z yahoo/ASX: value_revision (2 filas 2026-12-01..2026-12-02)
@@ -219,6 +249,14 @@ Eventos registrados en `data/raw/source_changes.jsonl`: **86**.
 - 2026-12-02T10:26:47Z yahoo/SMI: value_revision (1 filas 2026-12-01..2026-12-01)
 - 2026-12-02T10:29:03Z yahoo/DXY: value_revision (1 filas 2026-12-02..2026-12-02)
 - 2026-12-02T10:30:38Z epu/EPU: value_revision (30 filas 2026-11-01..2026-11-30)
+- 2026-12-02T11:23:38Z yahoo/DXY: value_revision (1 filas 2026-12-02..2026-12-02)
+- 2026-12-02T11:23:39Z yahoo/GOLD: value_revision (1 filas 2026-12-02..2026-12-02)
+- 2026-12-02T11:23:41Z yahoo/OIL: value_revision (1 filas 2026-12-02..2026-12-02)
+- 2026-12-02T11:23:42Z yahoo/COPPER: value_revision (1 filas 2026-12-02..2026-12-02)
+- 2026-12-02T11:24:12Z yahoo/DAX: value_revision (1 filas 2026-12-02..2026-12-02)
+- 2026-12-02T11:24:14Z yahoo/FTSE: value_revision (1 filas 2026-12-02..2026-12-02)
+- 2026-12-02T11:24:16Z yahoo/CAC: value_revision (1 filas 2026-12-02..2026-12-02)
+- 2026-12-02T11:24:21Z yahoo/SMI: value_revision (1 filas 2026-12-02..2026-12-02)
 
 ## 8. Tratamiento de cada tipo de problema
 
