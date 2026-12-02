@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T23:33:30Z",
+  "generated_at_utc": "2026-12-02T10:32:05Z",
   "last_completed_session": "2026-12-01",
   "series": {
     "GSPC": {
@@ -201,9 +201,9 @@
     "IRX": {
       "provider": "yahoo",
       "series_id": "IRX",
-      "raw_rows_last_snapshot": 11,
+      "raw_rows_last_snapshot": 16714,
       "raw_duplicated_dates": 0,
-      "interim_rows": 9266,
+      "interim_rows": 16714,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -237,21 +237,21 @@
       },
       "extreme_moves_flagged": 0,
       "extreme_moves_examples": [],
-      "stale_runs_5plus": 27,
+      "stale_runs_5plus": 41,
       "unit_breaks_years": [],
-      "valid_rows": 9266,
+      "valid_rows": 16714,
       "removed": {},
       "transformations": [],
-      "rows": 9266,
-      "first_date": "1990-01-02",
+      "rows": 16714,
+      "first_date": "1960-01-04",
       "last_date": "2026-12-01"
     },
     "FVX": {
       "provider": "yahoo",
       "series_id": "FVX",
-      "raw_rows_last_snapshot": 11,
+      "raw_rows_last_snapshot": 16217,
       "raw_duplicated_dates": 0,
-      "interim_rows": 9266,
+      "interim_rows": 16217,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -285,21 +285,21 @@
       },
       "extreme_moves_flagged": 0,
       "extreme_moves_examples": [],
-      "stale_runs_5plus": 0,
+      "stale_runs_5plus": 28,
       "unit_breaks_years": [],
-      "valid_rows": 9266,
+      "valid_rows": 16217,
       "removed": {},
       "transformations": [],
-      "rows": 9266,
-      "first_date": "1990-01-02",
+      "rows": 16217,
+      "first_date": "1962-01-02",
       "last_date": "2026-12-01"
     },
     "TNX": {
       "provider": "yahoo",
       "series_id": "TNX",
-      "raw_rows_last_snapshot": 11,
+      "raw_rows_last_snapshot": 16217,
       "raw_duplicated_dates": 0,
-      "interim_rows": 9266,
+      "interim_rows": 16217,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -333,21 +333,21 @@
       },
       "extreme_moves_flagged": 0,
       "extreme_moves_examples": [],
-      "stale_runs_5plus": 0,
+      "stale_runs_5plus": 35,
       "unit_breaks_years": [],
-      "valid_rows": 9266,
+      "valid_rows": 16217,
       "removed": {},
       "transformations": [],
-      "rows": 9266,
-      "first_date": "1990-01-02",
+      "rows": 16217,
+      "first_date": "1962-01-02",
       "last_date": "2026-12-01"
     },
     "TYX": {
       "provider": "yahoo",
       "series_id": "TYX",
-      "raw_rows_last_snapshot": 11,
+      "raw_rows_last_snapshot": 12475,
       "raw_duplicated_dates": 0,
-      "interim_rows": 9266,
+      "interim_rows": 12475,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -381,21 +381,21 @@
       },
       "extreme_moves_flagged": 0,
       "extreme_moves_examples": [],
-      "stale_runs_5plus": 0,
+      "stale_runs_5plus": 5,
       "unit_breaks_years": [],
-      "valid_rows": 9266,
+      "valid_rows": 12475,
       "removed": {},
       "transformations": [],
-      "rows": 9266,
-      "first_date": "1990-01-02",
+      "rows": 12475,
+      "first_date": "1977-02-15",
       "last_date": "2026-12-01"
     },
     "DXY": {
       "provider": "yahoo",
       "series_id": "DXY",
-      "raw_rows_last_snapshot": 11,
+      "raw_rows_last_snapshot": 14198,
       "raw_duplicated_dates": 0,
-      "interim_rows": 9406,
+      "interim_rows": 14198,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -419,23 +419,33 @@
       "calendar_check": {
         "note": "Mercado con calendario propio (futuros/divisas); se alinea al SPX"
       },
-      "extreme_moves_flagged": 0,
-      "extreme_moves_examples": [],
-      "stale_runs_5plus": 0,
+      "extreme_moves_flagged": 42,
+      "extreme_moves_examples": [
+        "1977-12-28: -1.21%",
+        "1978-01-03: -1.28%",
+        "1978-01-05: 2.99%",
+        "1978-02-24: 1.44%",
+        "1978-11-01: 4.25%"
+      ],
+      "stale_runs_5plus": 1,
       "unit_breaks_years": [],
-      "valid_rows": 9406,
-      "removed": {},
-      "transformations": [],
-      "rows": 9406,
-      "first_date": "1990-01-01",
+      "valid_rows": 14197,
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
+      "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-12-01): sesión en curso o fecha futura"
+      ],
+      "rows": 14197,
+      "first_date": "1971-01-04",
       "last_date": "2026-12-01"
     },
     "GOLD": {
       "provider": "yahoo",
       "series_id": "GOLD",
-      "raw_rows_last_snapshot": 11,
+      "raw_rows_last_snapshot": 12,
       "raw_duplicated_dates": 0,
-      "interim_rows": 6589,
+      "interim_rows": 6590,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -470,8 +480,11 @@
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
       "valid_rows": 6589,
-      "removed": {},
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
       "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-12-01): sesión en curso o fecha futura",
         "441 filas con OHLC inconsistente: high/low puestos a NaN"
       ],
       "rows": 6589,
@@ -481,9 +494,9 @@
     "OIL": {
       "provider": "yahoo",
       "series_id": "OIL",
-      "raw_rows_last_snapshot": 11,
+      "raw_rows_last_snapshot": 12,
       "raw_duplicated_dates": 0,
-      "interim_rows": 6597,
+      "interim_rows": 6598,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -519,9 +532,11 @@
       "unit_breaks_years": [],
       "valid_rows": 6596,
       "removed": {
+        "incomplete_or_future_session": 1,
         "missing_close": 1
       },
       "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-12-01): sesión en curso o fecha futura",
         "2 filas con precio <= 0 puestas a NaN (no se puede usar logaritmo)",
         "7 filas con OHLC inconsistente: high/low puestos a NaN",
         "Eliminadas 1 filas sin precio de cierre"
@@ -533,9 +548,9 @@
     "COPPER": {
       "provider": "yahoo",
       "series_id": "COPPER",
-      "raw_rows_last_snapshot": 11,
+      "raw_rows_last_snapshot": 12,
       "raw_duplicated_dates": 0,
-      "interim_rows": 6593,
+      "interim_rows": 6594,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -567,8 +582,11 @@
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
       "valid_rows": 6593,
-      "removed": {},
+      "removed": {
+        "incomplete_or_future_session": 1
+      },
       "transformations": [
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-12-01): sesión en curso o fecha futura",
         "300 filas con OHLC inconsistente: high/low puestos a NaN"
       ],
       "rows": 6593,
@@ -1257,9 +1275,9 @@
     "VIX": {
       "provider": "cboe",
       "series_id": "VIX",
-      "raw_rows_last_snapshot": 9327,
+      "raw_rows_last_snapshot": 9328,
       "raw_duplicated_dates": 0,
-      "interim_rows": 9327,
+      "interim_rows": 9328,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1305,21 +1323,21 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 9327,
+      "valid_rows": 9328,
       "removed": {},
       "transformations": [
         "47 filas con OHLC inconsistente: high/low puestos a NaN"
       ],
-      "rows": 9327,
+      "rows": 9328,
       "first_date": "1990-01-02",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "SKEW": {
       "provider": "cboe",
       "series_id": "SKEW",
-      "raw_rows_last_snapshot": 9280,
+      "raw_rows_last_snapshot": 9281,
       "raw_duplicated_dates": 0,
-      "interim_rows": 9280,
+      "interim_rows": 9281,
       "missing_pct_interim": {
         "close": 0.0
       },
@@ -1353,12 +1371,12 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 9280,
+      "valid_rows": 9281,
       "removed": {},
       "transformations": [],
-      "rows": 9280,
+      "rows": 9281,
       "first_date": "1990-01-02",
-      "last_date": "2026-11-30"
+      "last_date": "2026-12-01"
     },
     "VIX9D": {
       "provider": "cboe",
@@ -1527,27 +1545,27 @@
     },
     "IRX_close": {
       "dates_outside_spx_calendar": 0,
-      "ffilled": 31,
+      "ffilled": 126,
       "missing_after_start": 0
     },
     "FVX_close": {
       "dates_outside_spx_calendar": 0,
-      "ffilled": 31,
+      "ffilled": 121,
       "missing_after_start": 0
     },
     "TNX_close": {
       "dates_outside_spx_calendar": 0,
-      "ffilled": 31,
+      "ffilled": 121,
       "missing_after_start": 0
     },
     "TYX_close": {
       "dates_outside_spx_calendar": 0,
-      "ffilled": 31,
+      "ffilled": 76,
       "missing_after_start": 0
     },
     "DXY_close": {
-      "dates_outside_spx_calendar": 111,
-      "ffilled": 2,
+      "dates_outside_spx_calendar": 163,
+      "ffilled": 63,
       "missing_after_start": 0
     },
     "GOLD_close": {
@@ -1707,12 +1725,12 @@
     },
     "VIX_close": {
       "dates_outside_spx_calendar": 35,
-      "ffilled": 5,
+      "ffilled": 4,
       "missing_after_start": 0
     },
     "SKEW_close": {
       "dates_outside_spx_calendar": 0,
-      "ffilled": 14,
+      "ffilled": 13,
       "missing_after_start": 3
     },
     "VIX9D_close": {
@@ -1749,22 +1767,22 @@
   "yield_units_check": {
     "FVX": {
       "min": 0.195,
-      "max": 9.1,
-      "out_of_range_rows": 0
-    },
-    "TNX": {
-      "min": 0.499,
-      "max": 9.09,
+      "max": 16.27,
       "out_of_range_rows": 0
     },
     "IRX": {
       "min": -0.105,
-      "max": 7.99,
+      "max": 17.14,
       "out_of_range_rows": 0
     },
     "TYX": {
       "min": 0.937,
-      "max": 9.18,
+      "max": 15.21,
+      "out_of_range_rows": 0
+    },
+    "TNX": {
+      "min": 0.499,
+      "max": 15.84,
       "out_of_range_rows": 0
     }
   },
@@ -1826,11 +1844,11 @@
   },
   "epu": {
     "status": "ok",
-    "rows": 15309,
-    "last_date": "2026-11-30",
-    "last_valid_date": "2026-10-31",
-    "frozen_values_set_to_nan": 30,
-    "frozen_ranges": "2026-11-01..2026-11-30",
+    "rows": 15310,
+    "last_date": "2026-12-01",
+    "last_valid_date": "2026-12-01",
+    "frozen_values_set_to_nan": 0,
+    "frozen_ranges": null,
     "lag_sessions": 1
   },
   "fomc": {
@@ -1859,63 +1877,63 @@
   "intl": {
     "DAX": {
       "status": "ok",
-      "rows": 9843,
+      "rows": 9844,
       "first": "1987-12-30",
-      "last": "2026-11-30"
+      "last": "2026-12-01"
     },
     "FTSE": {
       "status": "ok",
-      "rows": 10841,
+      "rows": 10842,
       "first": "1984-01-03",
-      "last": "2026-11-30"
+      "last": "2026-12-01"
     },
     "N225": {
       "status": "ok",
-      "rows": 15216,
+      "rows": 15218,
       "first": "1965-01-05",
-      "last": "2026-11-30"
+      "last": "2026-12-02"
     },
     "CAC": {
       "status": "ok",
-      "rows": 9335,
+      "rows": 9336,
       "first": "1990-03-01",
-      "last": "2026-11-30"
+      "last": "2026-12-01"
     },
     "TSX": {
       "status": "ok",
-      "rows": 11907,
+      "rows": 11908,
       "first": "1979-06-29",
-      "last": "2026-11-30"
+      "last": "2026-12-01"
     },
     "ASX": {
       "status": "ok",
-      "rows": 8603,
+      "rows": 8604,
       "first": "1992-11-23",
-      "last": "2026-12-01"
+      "last": "2026-12-02"
     },
     "HSI": {
       "status": "ok",
-      "rows": 9851,
+      "rows": 9852,
       "first": "1986-12-31",
-      "last": "2026-11-30"
+      "last": "2026-12-01"
     },
     "SMI": {
       "status": "ok",
-      "rows": 9055,
+      "rows": 9056,
       "first": "1990-11-09",
-      "last": "2026-11-30"
+      "last": "2026-12-01"
     },
     "KS11": {
       "status": "ok",
-      "rows": 7376,
+      "rows": 7378,
       "first": "1996-12-11",
-      "last": "2026-11-30"
+      "last": "2026-12-02"
     }
   },
   "asia_overnight": {
     "N225": {
       "status": "ok",
-      "coverage_since_1991": 0.941
+      "coverage_since_1991": 0.942
     },
     "ASX": {
       "status": "ok",
@@ -1940,7 +1958,7 @@
       "last": "2026-06-01"
     }
   },
-  "data_version": "85edfef365f7",
+  "data_version": "05452a5be9cd",
   "panel": {
     "rows": 19351,
     "columns": 51,

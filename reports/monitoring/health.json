@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-01T23:33:42Z",
-  "status": "warning",
+  "generated_at_utc": "2026-12-02T10:32:27Z",
+  "status": "ok",
   "predictions_allowed": true,
   "checks": [
     {
       "name": "ingestion",
       "status": "ok",
-      "message": "Última ingesta 2026-12-01T23:33:30Z: 54 series ok",
+      "message": "Última ingesta 2026-12-02T10:32:05Z: 54 series ok",
       "details": {}
     },
     {
@@ -19,14 +19,6 @@
       }
     },
     {
-      "name": "input_VIX_close",
-      "status": "warning",
-      "message": "VIX_close: última observación real 2026-11-30 (1 sesiones antes del último dato del índice; se rellena hacia delante)",
-      "details": {
-        "lag": 1
-      }
-    },
-    {
       "name": "anomaly",
       "status": "ok",
       "message": "Último retorno 0.81% (1.1 desv. robustas)",
@@ -34,8 +26,8 @@
     },
     {
       "name": "asia_session",
-      "status": "warning",
-      "message": "La sesión asiática posterior al último cierre aún no está disponible: las estimaciones de h=1,5,20,60 se calculan sin ella (ejecute el flujo después de las 08:00 de Madrid)",
+      "status": "ok",
+      "message": "Sesión asiática posterior al último cierre disponible",
       "details": {}
     },
     {
