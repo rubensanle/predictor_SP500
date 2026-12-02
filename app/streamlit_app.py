@@ -12,6 +12,30 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+
+def _drop_stale_src_modules() -> None:
+    """Streamlit solo recarga los módulos de app/. Tras un despliegue, los de src/ seguirían en memoria con la
+    versión anterior (p. ej. AttributeError en service). Se descargan si su fichero cambió desde que se cargaron;
+    en el primer arranque con esta función, una sola vez, todos."""
+    seen = getattr(sys, "_sp500_src_mtimes", None)
+    src_dir = str(ROOT / "src")
+    current = {}
+    for name, mod in list(sys.modules.items()):
+        f = getattr(mod, "__file__", None)
+        if not f or not (name == "src" or name.startswith("src.")) or not str(Path(f).resolve()).startswith(src_dir):
+            continue
+        try:
+            current[name] = Path(f).stat().st_mtime
+        except OSError:
+            continue
+    stale = list(current) if seen is None else [n for n, m in current.items() if seen.get(n, m) != m]
+    for n in stale:
+        sys.modules.pop(n, None)
+    sys._sp500_src_mtimes = {n: m for n, m in current.items() if n not in stale}
+
+
+_drop_stale_src_modules()
+
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
