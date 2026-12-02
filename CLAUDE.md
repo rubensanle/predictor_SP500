@@ -1,0 +1,120 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+Informative S&P 500 forecasting system for horizons h ∈ {1, 5, 20, 60} trading sessions. For each horizon it outputs:
+- P(up), where a return of exactly 0 counts as "not up";
+- the expected return;
+- risk: future volatility, an 80 % return range and the probability of a large drop.
+
+Every claim of improvement must come from walk-forward out-of-sample results versus simple baselines. The main
+conclusions so far (see `docs/IMPROVEMENT_EXPERIMENTS.md`):
+- Direction at h=1 beats the historical base rate only thanks to a **nowcast**: the Asian session that closes after the NY close.
+- Direction at 5/20/60 does not beat the base rate.
+- Risk outputs are reliably predictable.
+
+The code, docs and user-facing text are in Spanish.
+
+Live app: https://predictor-sp500.streamlit.app (public repo `rubensanle/predictor_SP500`).
+
+## Environment and commands
+
+Windows + Python 3.12 in `.venv` (created with `--system-site-packages`). Run everything from the repo root as modules:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest                                   # all tests (pytest.ini sets -q, testpaths=tests)
+.\.venv\Scripts\python.exe -m pytest tests/test_blocks.py::test_holm_adjustment   # single test
+$env:RUN_NETWORK_TESTS=1; .\.venv\Scripts\python.exe -m pytest tests/test_ingestion.py   # includes live download test
+.\.venv\Scripts\python.exe -m scripts.run_ingestion [--mode full] [--providers yahoo cboe fred ...]
+.\.venv\Scripts\python.exe -m scripts.build_dataset                    # clean/validate + features + regenerates quality/features docs
+.\.venv\Scripts\python.exe -m scripts.run_experiments --stage all      # or a single stage (see below)
+.\.venv\Scripts\python.exe -m scripts.train_production                 # trains + versions production models
+.\.venv\Scripts\python.exe -m scripts.run_daily [--force] [--skip-ingestion]
+.\.venv\Scripts\python.exe -m scripts.scheduled_daily                  # run_daily + publish_artifacts (what the Windows task runs)
+.\.venv\Scripts\python.exe -m scripts.bootstrap                        # everything from scratch
+.\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
+.\.venv\Scripts\python.exe -m uvicorn src.api.main:app --port 8000
+```
+
+Notes:
+- **Experiment stages, in order:** `tune → tune_b → tune_c → ablation → risk → final → round4 → report`. They are restartable because each persists its outputs in `reports/experiments/*.json` and `data/processed/backtest/*.parquet`. `report` alone takes about 10 minutes because of the block bootstrap.
+- **Console encoding:** when printing from ad-hoc `python -c` scripts, set `PYTHONIOENCODING=utf-8`, otherwise the Windows console crashes on non-ASCII characters.
+- **Secrets:** `.env` holds `FRED_API_KEY` and `SP500_PUBLISH=1`. It is loaded by `src/utils/config.py` and must never be printed or committed.
+- **Windows task:** `SP500-Predictor-Daily` runs Mon–Fri at 09:00 Madrid with WakeToRun. Re-register it with `scripts/register_windows_task.ps1`.
+
+## Architecture (big picture)
+
+Configuration is the source of truth: `configs/config.yaml` (paths, windows, thresholds), `configs/sources.yaml` (providers/series),
+`configs/models.yaml` (feature sets, grids, block configs). Access via `src.utils.config` (`get_config`, `path(key)`).
+
+**Data layers.**
+- `data/raw` holds immutable snapshots plus `manifest.jsonl`, written by `src/ingestion/base.RawStore`.
+- `data/interim/<provider>/<series>.parquet` holds consolidated data; revisions are logged to `data/raw/source_changes.jsonl`.
+- `data/processed/` is built by `src/preprocessing/clean.build_processed`:
+  - `market_panel.parquet` is aligned to ^GSPC sessions with bounded forward-fill;
+  - `macro_pit`, `positioning`, `sentiment` and `asia_overnight` are point-in-time panels;
+  - `dataset.parquet` holds features + targets.
+- Point-in-time rule: `clean.pit_align` makes an observation usable only from the session **after** its release date. Macro uses ALFRED first releases (`output_type=4`).
+
+**Features.**
+- Functions in `src/features/engineering.py` call `catalog.register(...)` as a side effect. The catalog (metadata, Spanish labels) is therefore only populated after `compute_features` runs; `experiments.load_dataset()` does this.
+- Feature sets in `models.yaml` are lists of *families* or `{features: [...]}`.
+- Leakage tests (`tests/test_leakage.py`) recompute features with the future tampered or truncated.
+
+**Validation.**
+- `src/validation/splits.py`: yearly folds with an expanding window and a purge `i + h + embargo < first_test_pos`.
+- `walkforward.run_walk_forward` is the single engine; `target_col` and `train_start` overrides are used by risk and long-history work.
+- Windows: tuning OOS 2000–2009, validation 2010–2020 (all decisions), test 2021+ (report only, never used for selection).
+- `long_study.py` uses its own windows (1975–1989 / 1990–2020) to gain statistical power at 20/60.
+
+**Experiments → one long OOS table.**
+- `data/processed/backtest/oos_predictions.parquet` has columns `date, horizon, task (clf|reg), model, pred, pred_{none,sigmoid,isotonic}, y, end_date, fold`.
+- Candidates come from several modules:
+  - `experiments.stage_final`: baselines + XGBoost/LightGBM with the ablation-chosen feature set;
+  - `blockb.py`: combo, shrink, parsi_*, long_*, panel_*, hist_mean_long;
+  - `blockc.py`: asia_*, dist, stack;
+  - `blockd.py`: nowcast_dist, opinion_*.
+- Candidate names in comparisons are `model` or `model+calibration`.
+- **Baselines** are `factory.BASELINES` (zero, hist_mean, hist_mean_long, logistic, linear). Linear baselines get the same data/feature sets as advanced models.
+
+**Selection** (`src/evaluation/compare.select_production`).
+- On the validation window, start from the best baseline.
+- An advanced candidate replaces it only if its loss is lower **and** its Diebold-Mariano p-value, Holm-adjusted across all advanced candidates, is below `evaluation.selection_max_dm_pvalue` (0.10).
+- Feature-set ablation uses a parsimony rule: a richer set must beat `core` by more than 0.25 % relative.
+- `reports.build_all_reports` writes `reports/metrics_summary.json` (consumed by the app), the confidence labels and `models/selection.json`.
+
+**Risk (block A)** lives in `src/models/risk.py`: targets, candidates, evaluation and production for vol, crash and range.
+
+**Production.**
+- `src/models/production.train_production` writes `models/<version>/h{h}.joblib` + `metadata.json`, `models/registry.json` and `models/production.json`.
+- Candidate routing for training/prediction goes through `blockd.D_NAMES`, `blockc.C_NAMES`, `blockb.B_NAMES` or the standard `ModelAdapter`. Prediction uses `blockb.predict_part`.
+- When adding a new candidate type, implement both `train_*_part` and the prediction branch, otherwise production breaks only if it gets selected.
+- Metadata goes through `_meta_clean`, which strips fitted objects recursively.
+
+**Daily operation.**
+- `scripts/run_daily.py` runs: calendar → incremental ingestion (re-runs if VIX/rates lag) → dataset → `monitoring.health` → `inference.predict.predict_and_register` → `registry.update_matured`.
+- `health` gates predictions: a critical check produces `invalid` rows.
+- Predictions are **nowcasts**:
+  - models that use `asia_*` features are `deferred` (not stored) until the Asian session is available;
+  - an h=1 prediction issued after the NY open of the target session is stored as `invalid`.
+- The registry is SQLite at `data/predictions/predictions.db` with `UNIQUE(as_of_date, horizon, model_version)` and append-only status updates. Schema changes go in `registry.MIGRATIONS`.
+
+**App/API.**
+- `app/streamlit_app.py` and `src/api/main.py` read only through `src/inference/service.py`.
+- The app must work without `dataset.parquet` or the backtest parquet (public deployment) and falls back to aggregated metrics.
+- `app/requirements.txt` is the slim dependency list used by Streamlit Cloud.
+
+## Rules specific to this repo
+
+- **Data licensing (public repo):**
+  - never commit `data/` contents, raw provider series, daily price/VIX history or the daily backtest file;
+  - `scripts/publish_artifacts.ARTIFACTS` is the allow-list of derived files pushed for the app.
+- **Generated docs, do not hand-edit** (regenerated by their stage): `docs/DATA_QUALITY_REPORT.md`, `FEATURES_DOCUMENTATION.md`, `BASELINE_REPORT.md`, `MODEL_COMPARISON_REPORT.md`, `VALIDATION_REPORT.md` and `RISK_REPORT.md`. Hand-written docs must quote numbers from the generated JSON reports.
+- **Reproducibility:** XGBoost with subsampling gives different results with a different thread count, so `project.model_n_jobs` is fixed in config. Use it rather than ad-hoc `n_jobs`.
+- **Timezones and calendar:**
+  - all dates are NYSE session dates without timezone;
+  - `src/utils/market_calendar.py` (exchange_calendars XNYS, range 1950 → today + 2 years) defines completed sessions as close + 45 min;
+  - Yahoo returns a partial bar for the current session, which cleaning drops.
+- **Selection discipline:** never select on the test window. When adding many candidates, the Holm adjustment already accounts for them. `docs/IMPROVEMENT_EXPERIMENTS.md` records the power analysis: the minimum detectable effect at h=20/60 in the test window is ~2.9 % / ~6.8 % of log loss.
