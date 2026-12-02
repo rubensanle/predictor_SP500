@@ -29,6 +29,20 @@
   costaron 10-11 puntos de log loss en 2010-2020. La probabilidad publicada falla por régimen aunque esté bien
   calibrada en promedio: a 1 sesión, en el test, con volatilidad alta, dice 56 % y subió el 50 %. La app lo
   muestra en la tarjeta de evidencia histórica.
+- La ronda 6 (`ROUND6_REPORT.md`) lo explica y lo amplía:
+  - el efecto de cada régimen sobre la frecuencia de subidas **cambia de signo entre décadas**. A 60 sesiones, la
+    diferencia entre volatilidad alta y baja fue +0,21, −0,18, +0,18 y −0,11 en 1975-1989, 2000-2009, 2010-2020 y
+    el test;
+  - el error dominante es el **nivel** de la tasa de subidas (54,9 % a 60 sesiones en 2000-2009 y 75,4 % en
+    2010-2020). Ningún calibrador de los 12 probados lo corrige de forma estable;
+  - el Platt sin restricción de signo invierte la mayoría de las series. Un AUC calibrado alto puede ser la
+    inversión de un modelo anti-predictivo (caso de `r5_zoo` a 60 sesiones, AUC 0,698);
+  - la logística de producción a 20 sesiones no discrimina (AUC 0,50 en 2010-2020 y 0,47 en el test). En la
+    práctica es una frecuencia histórica.
+- Las nulas por desplazamiento circular de la ronda 6 solo tienen 6 desplazamientos (p mínimo 1/7) y son poco
+  potentes con objetivos persistentes: sirven para descartar grupos de variables, no para confirmarlos.
+- La magnitud a 5 sesiones (P(subida > 1 %), escenarios) sí se predice, pero casi toda su información es
+  volatilidad. No informa de la dirección.
 
 ## 2. Datos
 
@@ -39,6 +53,11 @@
 - Macro (FRED/ALFRED) evaluada con la API real desde el 1-dic-2026. Limitación: las series semanales solo
   tienen versiones guardadas desde 2009-2011 y las mensuales anteriores a los años 90 dependen de cómo ALFRED
   reconstruyó sus primeras publicaciones.
+- **Cambios de base en las primeras publicaciones de ALFRED** (ronda 6). Cuando la agencia cambia el año base de un
+  índice (CPI en 1988, INDPRO y PAYEMS varias veces, M2 en 1983 y 1996), las variaciones calculadas sobre primeras
+  publicaciones comparan niveles de bases distintas: hay 20 casos (`reports/experiments/round6/pit_rebase_events.json`).
+  El impacto medido en producción es ≤ 0,3 % de log loss y no cambia ninguna decisión. La investigación de la ronda 6
+  usa la corrección (`src/research/r6_pit_fix.py`); producción no, porque necesita las *vintages* completas.
 - COT: la regla de publicación (+3 días) supone un pequeño adelanto de información durante los cierres del
   Gobierno de EE. UU. (oct-2013, dic-2018/ene-2019), cuando la CFTC publicó con semanas de retraso.
 - FINRA: no hay fechas de publicación históricas; se asume un retraso conservador de 50 días.

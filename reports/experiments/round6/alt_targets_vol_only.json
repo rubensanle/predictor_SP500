@@ -1,0 +1,62 @@
+{
+  "S_h5_upm": {
+    "S_decision": {
+      "skill_full_pct": 2.777231004319647,
+      "skill_vol_only_pct": 1.9849138909658781
+    },
+    "test": {
+      "skill_full_pct": 2.3255281476052603,
+      "skill_vol_only_pct": 0.8318792859210333
+    }
+  },
+  "S_h5_dnm": {
+    "S_decision": {
+      "skill_full_pct": 1.364226787603695,
+      "skill_vol_only_pct": 1.293601253064569
+    },
+    "test": {
+      "skill_full_pct": 0.5971488767586908,
+      "skill_vol_only_pct": 0.43893610998883004
+    }
+  },
+  "S_h5_scen": {
+    "S_decision": {
+      "skill_full_pct": 4.585956409105984,
+      "skill_vol_only_pct": 3.614656780920722
+    },
+    "test": {
+      "skill_full_pct": 2.8358940790896847,
+      "skill_vol_only_pct": 1.393358228935071
+    }
+  },
+  "L_h5_upm": {
+    "L_decision": {
+      "skill_full_pct": 1.3195208951382709,
+      "skill_vol_only_pct": 1.520208020511693
+    },
+    "test": {
+      "skill_full_pct": 1.6992201915502547,
+      "skill_vol_only_pct": 1.1018984997010373
+    }
+  },
+  "L_h5_scen": {
+    "L_decision": {
+      "skill_full_pct": 3.153029950782371,
+      "skill_vol_only_pct": 2.8458696083219936
+    },
+    "test": {
+      "skill_full_pct": 1.9016876335105848,
+      "skill_vol_only_pct": 1.4221190581844123
+    }
+  },
+  "L_h20_scen": {
+    "L_decision": {
+      "skill_full_pct": 1.827160104322112,
+      "skill_vol_only_pct": 1.7859142322007582
+    },
+    "test": {
+      "skill_full_pct": 2.8782233767591925,
+      "skill_vol_only_pct": 2.1381903572785688
+    }
+  }
+}

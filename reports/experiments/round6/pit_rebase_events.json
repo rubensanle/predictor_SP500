@@ -1,0 +1,358 @@
+{
+  "events": {
+    "CPIAUCSL": [
+      {
+        "obs_month": "1988-01-01",
+        "first_release_change": -1.0934219655974173,
+        "revised_change": 0.003454234868087269,
+        "persistent_shift": -1.0968756079007185
+      }
+    ],
+    "UNRATE": [],
+    "PAYEMS": [
+      {
+        "obs_month": "1956-05-01",
+        "first_release_change": 0.017297962624736485,
+        "revised_change": 0.0024980705394472835,
+        "persistent_shift": 0.018573138345117535
+      },
+      {
+        "obs_month": "1958-11-01",
+        "first_release_change": 0.002228072653815971,
+        "revised_change": 0.008875712097472288,
+        "persistent_shift": -0.016095960824097588
+      },
+      {
+        "obs_month": "1961-10-01",
+        "first_release_change": 0.02608109073863396,
+        "revised_change": 0.002460748647825639,
+        "persistent_shift": 0.018789503951352593
+      },
+      {
+        "obs_month": "1974-11-01",
+        "first_release_change": 0.011925151107952559,
+        "revised_change": -0.0046528016632390035,
+        "persistent_shift": 0.017575220319140605
+      }
+    ],
+    "INDPRO": [
+      {
+        "obs_month": "1952-06-01",
+        "first_release_change": -0.0577083176206461,
+        "revised_change": -0.009449094448761741,
+        "persistent_shift": -0.05790923967209238
+      },
+      {
+        "obs_month": "1953-10-01",
+        "first_release_change": -0.5639354490799393,
+        "revised_change": -0.008403565759769638,
+        "persistent_shift": -0.5743237334818811
+      },
+      {
+        "obs_month": "1959-12-01",
+        "first_release_change": -0.30770093934227205,
+        "revised_change": 0.05998175204088696,
+        "persistent_shift": -0.3661583319426882
+      },
+      {
+        "obs_month": "1971-07-01",
+        "first_release_change": -0.4599294699714287,
+        "revised_change": -0.0029080490690374106,
+        "persistent_shift": -0.47205209767952083
+      },
+      {
+        "obs_month": "1976-06-01",
+        "first_release_change": 0.05295587257713397,
+        "revised_change": 0.0008944523804839122,
+        "persistent_shift": 0.056858721629743814
+      },
+      {
+        "obs_month": "1985-06-01",
+        "first_release_change": -0.28265339847362636,
+        "revised_change": -0.0008010086106602365,
+        "persistent_shift": -0.2802930708455582
+      },
+      {
+        "obs_month": "1990-03-01",
+        "first_release_change": -0.2649062796761843,
+        "revised_change": 0.004966349463891184,
+        "persistent_shift": -0.27496397845640796
+      },
+      {
+        "obs_month": "1997-01-01",
+        "first_release_change": -0.09254174589775666,
+        "revised_change": 0.0018070671007439643,
+        "persistent_shift": -0.10147546383311212
+      },
+      {
+        "obs_month": "2002-11-01",
+        "first_release_change": -0.2288889556883511,
+        "revised_change": 0.005388715711096559,
+        "persistent_shift": -0.24347389533243868
+      },
+      {
+        "obs_month": "2005-10-01",
+        "first_release_change": -0.08982851928552016,
+        "revised_change": 0.012137989592220677,
+        "persistent_shift": -0.09363158076225009
+      },
+      {
+        "obs_month": "2010-06-01",
+        "first_release_change": -0.11234742107181628,
+        "revised_change": 0.0017848639075808137,
+        "persistent_shift": -0.1145650659904005
+      },
+      {
+        "obs_month": "2021-05-01",
+        "first_release_change": -0.06265360032680167,
+        "revised_change": 0.008240244407943464,
+        "persistent_shift": -0.06473521065536625
+      }
+    ],
+    "ICSA": [],
+    "M2SL": [
+      {
+        "obs_month": "1983-01-01",
+        "first_release_change": 0.0020962275593729984,
+        "revised_change": 0.0276839659699446,
+        "persistent_shift": -0.025750301595429903
+      },
+      {
+        "obs_month": "1996-01-01",
+        "first_release_change": -0.024871303974283165,
+        "revised_change": 0.004837034660431172,
+        "persistent_shift": -0.03311643498638883
+      }
+    ],
+    "PERMIT": [],
+    "UMCSENT": []
+  },
+  "correction": {
+    "cpi_yoy": {
+      "sessions_set_nan": 250,
+      "non_nan_before": 13432
+    },
+    "indpro_yoy": {
+      "sessions_set_nan": 2909,
+      "non_nan_before": 18603
+    },
+    "payems_chg_3m": {
+      "sessions_set_nan": 246,
+      "non_nan_before": 17927
+    },
+    "m2_yoy": {
+      "sessions_set_nan": 503,
+      "non_nan_before": 11541
+    },
+    "real_fed_funds": {
+      "sessions_set_nan": 250
+    }
+  },
+  "share_of_sessions_affected": {
+    "cpi_yoy": {
+      "L_tune": 0.06594566077552097,
+      "S_tune": 0.0,
+      "S_decision": 0.0,
+      "L_decision": 0.0,
+      "test": 0.0,
+      "train_L_1955_1974": 0.0
+    },
+    "indpro_yoy": {
+      "L_tune": 0.13189132155104194,
+      "S_tune": 0.1996023856858847,
+      "S_decision": 0.09136872517154207,
+      "L_decision": 0.16116231438812084,
+      "test": 0.1717171717171717,
+      "train_L_1955_1974": 0.10095770151636073
+    },
+    "payems_chg_3m": {
+      "L_tune": 0.012134001582695859,
+      "S_tune": 0.0,
+      "S_decision": 0.0,
+      "L_decision": 0.0,
+      "test": 0.0,
+      "train_L_1955_1974": 0.03990422984836393
+    },
+    "m2_yoy": {
+      "L_tune": 0.06620944341862306,
+      "S_tune": 0.0,
+      "S_decision": 0.0,
+      "L_decision": 0.03225806451612903,
+      "test": 0.0,
+      "train_L_1955_1974": 0.0
+    },
+    "real_fed_funds": {
+      "L_tune": 0.06594566077552097,
+      "S_tune": 0.0,
+      "S_decision": 0.0,
+      "L_decision": 0.0,
+      "test": 0.0,
+      "train_L_1955_1974": 0.0
+    }
+  },
+  "note": "Corrección aplicada solo en investigación (src/research). Producción sin cambios.",
+  "impact": {
+    "production_models": {
+      "clf|logistic|20": {
+        "features_afectadas": [
+          "cpi_yoy",
+          "unrate_chg_3m",
+          "payems_chg_3m",
+          "indpro_yoy",
+          "claims_yoy"
+        ],
+        "S_decision": {
+          "loss_original": 0.6348173240734727,
+          "loss_corregido": 0.6345627073463191,
+          "pct": -0.040108660790749706,
+          "dm_p": 0.5166927582116276,
+          "max_abs_pred_diff": 0.00787274366667945
+        },
+        "test": {
+          "loss_original": 0.6492443301622199,
+          "loss_corregido": 0.6486363267926776,
+          "pct": -0.0936478520175088,
+          "dm_p": 0.13974868785605166,
+          "max_abs_pred_diff": 0.01086229398318228
+        }
+      },
+      "reg|linear|20": {
+        "features_afectadas": [
+          "cpi_yoy",
+          "unrate_chg_3m",
+          "payems_chg_3m",
+          "indpro_yoy",
+          "claims_yoy"
+        ],
+        "S_decision": {
+          "loss_original": 0.0017577962999954727,
+          "loss_corregido": 0.0017574008045232437,
+          "pct": -0.022499505331197156,
+          "dm_p": 0.5434065942650455,
+          "max_abs_pred_diff": 0.0006089359563267518
+        },
+        "test": {
+          "loss_original": 0.0016630623765526542,
+          "loss_corregido": 0.0016625836514959113,
+          "pct": -0.02878575473129752,
+          "dm_p": 0.5119491607308986,
+          "max_abs_pred_diff": 0.0005018460566489184
+        }
+      },
+      "reg|linear|60": {
+        "features_afectadas": [
+          "cpi_yoy",
+          "unrate_chg_3m",
+          "payems_chg_3m",
+          "indpro_yoy",
+          "claims_yoy"
+        ],
+        "S_decision": {
+          "loss_original": 0.0040461807506269,
+          "loss_corregido": 0.004044436778776823,
+          "pct": -0.04310167927636943,
+          "dm_p": 0.7062604887904911,
+          "max_abs_pred_diff": 0.0014271471159181537
+        },
+        "test": {
+          "loss_original": 0.004070512066945233,
+          "loss_corregido": 0.00406422379618512,
+          "pct": -0.15448353073750365,
+          "dm_p": 0.19778276498280323,
+          "max_abs_pred_diff": 0.0012675863342913388
+        }
+      },
+      "clf|logistic|60": {
+        "features_afectadas": [
+          "cpi_yoy",
+          "unrate_chg_3m",
+          "payems_chg_3m",
+          "indpro_yoy",
+          "claims_yoy"
+        ],
+        "S_decision": {
+          "loss_original": 0.5743479817526607,
+          "loss_corregido": 0.5737042272780437,
+          "pct": -0.11208439745056253,
+          "dm_p": 0.33863601219335204,
+          "max_abs_pred_diff": 0.009468579112306585
+        },
+        "test": {
+          "loss_original": 0.5724122894926733,
+          "loss_corregido": 0.570793467833413,
+          "pct": -0.2828069363596364,
+          "dm_p": 0.04688460362492819,
+          "max_abs_pred_diff": 0.009389398843904773
+        }
+      }
+    },
+    "univariate_L": {
+      "5": {
+        "cpi_yoy": {
+          "original": -0.3101718758209193,
+          "corregido": -0.24641794989501697
+        },
+        "indpro_yoy": {
+          "original": 0.2977566668871945,
+          "corregido": 0.3510347171440942
+        },
+        "real_fed_funds": {
+          "original": -0.12063039749059534,
+          "corregido": -0.04223600129049654
+        },
+        "payems_chg_3m": {
+          "original": -0.39934952591502704,
+          "corregido": -0.4999275947682458
+        },
+        "m2_yoy": {
+          "original": -0.0835828205670408,
+          "corregido": -0.13998208695782388
+        }
+      },
+      "20": {
+        "cpi_yoy": {
+          "original": -2.1178559295478294,
+          "corregido": -2.0085874501565737
+        },
+        "indpro_yoy": {
+          "original": 0.8618092872903715,
+          "corregido": 0.8100866182269906
+        },
+        "real_fed_funds": {
+          "original": -2.8516419084111178,
+          "corregido": -2.67435907344582
+        },
+        "payems_chg_3m": {
+          "original": -0.641584071478829,
+          "corregido": -0.7196967870537918
+        },
+        "m2_yoy": {
+          "original": -1.208517159928335,
+          "corregido": -1.6468074629902185
+        }
+      },
+      "60": {
+        "cpi_yoy": {
+          "original": -6.885688492593478,
+          "corregido": -8.359156792085876
+        },
+        "indpro_yoy": {
+          "original": 2.9832123517942066,
+          "corregido": 1.8312136825964664
+        },
+        "real_fed_funds": {
+          "original": -4.103405631257884,
+          "corregido": -2.7395745423856477
+        },
+        "payems_chg_3m": {
+          "original": -3.4806350875744796,
+          "corregido": -2.6523781622602716
+        },
+        "m2_yoy": {
+          "original": -1.0566673784837555,
+          "corregido": -1.3779258888268808
+        }
+      }
+    }
+  }
+}

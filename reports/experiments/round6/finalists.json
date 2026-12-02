@@ -1,0 +1,131 @@
+{
+  "frozen_at_utc": "2026-12-02T15:31:06Z",
+  "direction": {
+    "5": {
+      "r6_recal_S": {
+        "protocol": "S",
+        "config": {
+          "kind": "recal",
+          "series": "r14:panel_xgboost",
+          "calibration": "none"
+        }
+      }
+    },
+    "20": {
+      "r6_recal_S": {
+        "protocol": "S",
+        "config": {
+          "kind": "recal",
+          "series": "r14:long_xgboost",
+          "calibration": "none"
+        }
+      },
+      "r6_recal_L": {
+        "protocol": "L",
+        "config": {
+          "kind": "recal",
+          "series": "r5:r5_voltrend",
+          "calibration": "none"
+        }
+      }
+    },
+    "60": {
+      "r6_recal_S": {
+        "protocol": "S",
+        "config": {
+          "kind": "recal",
+          "series": "r14:long_xgboost",
+          "calibration": "platt_bayes_regime"
+        }
+      },
+      "r6_recal_L": {
+        "protocol": "L",
+        "config": {
+          "kind": "recal",
+          "series": "r5:r5_voltrend",
+          "calibration": "none"
+        }
+      },
+      "r6_selective_L": {
+        "protocol": "L",
+        "config": {
+          "kind": "selective",
+          "base": "r6_struct_L",
+          "tau": 0.10231821278879644,
+          "tau_pct": 75
+        }
+      }
+    }
+  },
+  "return": {
+    "5": {},
+    "20": {},
+    "60": {}
+  },
+  "alt_targets": {
+    "S_h5": {
+      "upm": {
+        "C": 0.001
+      },
+      "dnm": {
+        "C": 0.001
+      },
+      "ext": {
+        "C": 0.01
+      },
+      "scen": {
+        "C": 0.001
+      }
+    },
+    "S_h20": {
+      "dnm": {
+        "C": 0.001
+      },
+      "ext": {
+        "C": 0.001
+      },
+      "scen": {
+        "C": 0.001
+      }
+    },
+    "S_h60": {
+      "dnm": {
+        "C": 0.001
+      },
+      "ext": {
+        "C": 0.001
+      }
+    },
+    "L_h5": {
+      "upm": {
+        "C": 0.001
+      },
+      "ext": {
+        "C": 0.001
+      },
+      "scen": {
+        "C": 0.001
+      }
+    },
+    "L_h20": {
+      "upm": {
+        "C": 0.001
+      },
+      "dnm": {
+        "C": 0.001
+      },
+      "scen": {
+        "C": 0.001
+      }
+    },
+    "L_h60": {
+      "upm": {
+        "C": 0.001
+      },
+      "drift": {
+        "C": 0.001
+      }
+    }
+  },
+  "sha256": "13c387d016f960a6776573ca481309e6eb33e40f48ee6aff89b1a567f0464329"
+}

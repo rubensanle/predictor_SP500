@@ -13,6 +13,7 @@ Every claim of improvement must come from walk-forward out-of-sample results ver
 conclusions so far (see `docs/IMPROVEMENT_EXPERIMENTS.md`):
 - Direction at h=1 beats the historical base rate only thanks to a **nowcast**: the Asian session that closes after the NY close.
 - Direction at 5/20/60 does not beat the base rate. Round 5 (pre-registered; 186 features, Optuna model zoo, regimes, online mixture) confirmed this; see `docs/ROUND5_REPORT.md`.
+- Round 6 (pre-registered research, `docs/ROUND6_REPORT.md`) confirmed it again and found method defects: unconstrained Platt inverts most series (the r5 AUC of 0.698 at 60 was an inversion artefact), regime effects flip sign between decades, and ALFRED first releases mix base years. Only magnitude targets at 5 sessions (mostly volatility) pass the rule for new informative outputs.
 - Risk outputs are reliably predictable.
 
 The code, docs and user-facing text are in Spanish.
@@ -41,6 +42,7 @@ $env:RUN_NETWORK_TESTS=1; .\.venv\Scripts\python.exe -m pytest tests/test_ingest
 Notes:
 - **Experiment stages, in order:** `tune → tune_b → tune_c → ablation → risk → final → round4 → report`. They are restartable because each persists its outputs in `reports/experiments/*.json` and `data/processed/backtest/*.parquet`. `report` alone takes about 10 minutes because of the block bootstrap.
 - **Round 5 (h=5/20/60, `src/models/blocke.py`):** `r5_tune → r5_oos → r5_calmix → r5_evaluate` (or `--stage round5`; `--only <substring>` restricts tune/oos to matching candidate keys). Tuning keys live in `reports/experiments/round5_tuning.json` (delete a key to re-tune it); OOS in `data/processed/backtest/round5_oos.parquet` and `round5_final.parquet`. `r5_evaluate` applies the pre-registered rule of `docs/ROUND5_PREREGISTRATION.md`, then regenerates `reports/reliability_summary.json` and `docs/ROUND5_REPORT.md`.
+- **Round 6 (research only, `src/research/`, never imported by production):** `.\.venv\Scripts\python.exe -m scripts.run_round6 --stage <stage>` with stages `audit → pit → calib_tune → calib_eval → tune → lines_tune → decide → lines_eval → posthoc → figures → tracker`. Outputs go to `reports/experiments/round6/` (incl. `registry.jsonl`, exported to `docs/ROUND6_EXPERIMENT_TRACKER.csv`), `data/processed/backtest/round6_*.parquet` and `docs/figures/round6/`. `decide` verifies the SHA-256 of the frozen `finalists.json` recorded in `docs/ROUND6_PREREGISTRATION.md` Annex A; do not edit that file after decisions. ROUND6_* docs are hand-written from those JSONs.
 - **Console encoding:** when printing from ad-hoc `python -c` scripts, set `PYTHONIOENCODING=utf-8`, otherwise the Windows console crashes on non-ASCII characters.
 - **Secrets:** `.env` holds `FRED_API_KEY` and `SP500_PUBLISH=1`. It is loaded by `src/utils/config.py` and must never be printed or committed.
 - **Windows task:** `SP500-Predictor-Daily` runs Mon–Fri at 09:00 Madrid with WakeToRun. Re-register it with `scripts/register_windows_task.ps1`.
@@ -119,4 +121,5 @@ Configuration is the source of truth: `configs/config.yaml` (paths, windows, thr
   - all dates are NYSE session dates without timezone;
   - `src/utils/market_calendar.py` (exchange_calendars XNYS, range 1950 → today + 2 years) defines completed sessions as close + 45 min;
   - Yahoo returns a partial bar for the current session, which cleaning drops.
+- **Calibration rule (round 6):** never use unconstrained Platt (it can invert a model) or temperature scaling without intercept (shrinks toward 0.5, not the base rate). If recalibrating, use a sign-constrained method such as `r6_calib` `platt_bayes`.
 - **Selection discipline:** never select on the test window. When adding many candidates, the Holm adjustment already accounts for them. `docs/IMPROVEMENT_EXPERIMENTS.md` records the power analysis: the minimum detectable effect at h=20/60 in the test window is ~2.9 % / ~6.8 % of log loss.

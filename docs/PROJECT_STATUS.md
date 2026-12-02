@@ -1,6 +1,6 @@
 # PROJECT_STATUS
 
-Registro del estado del proyecto por fases (actualizado el 1-dic-2026).
+Registro del estado del proyecto por fases (actualizado el 2-dic-2026).
 
 | Fase | Estado | Evidencia |
 |---|---|---|
@@ -17,6 +17,7 @@ Registro del estado del proyecto por fases (actualizado el 1-dic-2026).
 | K. Despliegue y documentación | **Desplegado**: <https://predictor-sp500.streamlit.app> (modo público) | `docs/DEPLOYMENT.md`, `scripts/publish_artifacts.py` |
 | Mejora — Bloque A (riesgo) | Hecho y adoptado | `src/models/risk.py`, `docs/RISK_REPORT.md`: confianza Alta en 8 de 12 salidas |
 | Mejora — Bloque B (dirección) | Hecho; solo se adoptan las nuevas fuentes donde la validación las justifica | `src/models/blockb.py`, `docs/IMPROVEMENT_EXPERIMENTS.md` |
+| Mejora — Ronda 6 (5-60 sesiones, preregistrada) | Hecho: **sin mejora en dirección ni retorno**. Explica el AUC de 0,698 (inversión del Platt), descarta 12 calibradores, encuentra que los regímenes cambian de signo entre décadas y un error de cambios de base en ALFRED. Seis salidas de magnitud cumplen la regla para salidas informativas (pendientes de autorización) | `src/research/`, `scripts/run_round6.py`, `docs/ROUND6_REPORT.md`, `docs/ROUND6_FINAL_RECOMMENDATIONS.md` |
 | Mejora — Ronda 5 (5-60 sesiones, preregistrada) | Hecho: **sin mejora demostrable** con 186 variables, una docena de familias de modelos (Optuna), regímenes y mezcla online; añade evidencia histórica y calibración por régimen en la app | `src/models/blocke.py`, `src/models/zoo.py`, `src/evaluation/reliability.py`, `docs/ROUND5_REPORT.md` |
 | Mejora — Ronda 4 (5-60 sesiones) | Hecho: **sin mejora demostrable**; análisis de potencia y validación de 30 años | `src/models/blockd.py`, `src/models/long_study.py`, `docs/IMPROVEMENT_EXPERIMENTS.md` |
 | Mejora — Ronda 3 | **Hecho: a 1 sesión se supera la frecuencia histórica en validación y test** (nowcast con la sesión asiática) | `src/models/blockc.py`, `docs/IMPROVEMENT_EXPERIMENTS.md` |
@@ -27,6 +28,10 @@ Registro del estado del proyecto por fases (actualizado el 1-dic-2026).
 2. ~~Despliegue~~: hecho el 2-dic-2026 (Streamlit Cloud + GitHub público, modo público).
 3. ~~Programar el flujo diario~~: tarea de Windows registrada (lunes a viernes, 09:00).
 4. **Experimentos premium** (opciones SPX, breadth sin sesgo): solo con autorización y presupuesto.
+5. **Ronda 6, recomendaciones pendientes de autorización** (`docs/ROUND6_FINAL_RECOMMENDATIONS.md`):
+   - salidas informativas de magnitud a 5 sesiones;
+   - seguimiento en vivo del conformal de Mondrian a 5 sesiones;
+   - reingesta de la macro con las *vintages* completas de ALFRED.
 
 ## Pendiente técnico (mejoras posibles, no bloqueantes)
 
@@ -61,3 +66,6 @@ Registro del estado del proyecto por fases (actualizado el 1-dic-2026).
 | 2026-12-02 | Salvaguarda de apertura | Predicción a 1 sesión emitida tras la apertura de Nueva York = no válida |
 | 2026-12-02 | Ronda 4 (5-60 sesiones) sin mejora | Nowcast propagado, opinión e historia larga (validación 1990-2020): ninguno supera la frecuencia histórica |
 | 2026-12-02 | Ronda 5 (5-60 sesiones) sin mejora | Regla preregistrada; ningún finalista supera al baseline tras Holm; las únicas diferencias significativas son empeoramientos (valoraciones, batería, mezcla) |
+| 2026-12-02 | Ronda 6 (5-60 sesiones) sin mejora en dirección ni retorno | Ningún modelo nuevo pasa el filtro de ajuste; los finalistas S son significativamente peores y con pendiente de calibración negativa; producción sin cambios |
+| 2026-12-02 | Calibradores con pendiente ≥ 0 y condición 5 en la regla | El Platt sin restricción invierte 91 de 120 series y fabricó el AUC de 0,698 |
+| 2026-12-02 | Corrección ALFRED solo en investigación | 20 cambios de base en primeras publicaciones; impacto en producción ≤ 0,3 %; la corrección completa necesita *vintages* y autorización |

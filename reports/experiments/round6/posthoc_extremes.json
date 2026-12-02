@@ -1,0 +1,77 @@
+{
+  "20": {
+    "extreme_days_by_year": {
+      "2020": 191
+    },
+    "S_tune": {
+      "n": 2515,
+      "n_top": 252,
+      "episodes": 9,
+      "delta_pct_vs_base": 7.287777974201792,
+      "freq_up": 0.6547619047619048,
+      "mean_p": 0.5407825148476669,
+      "mean_base": 0.6093934199954716,
+      "share_p_above_base": 0.23809523809523808
+    },
+    "S_decision": {
+      "n": 2769,
+      "n_top": 277,
+      "episodes": 17,
+      "delta_pct_vs_base": -6.2924865245962085,
+      "freq_up": 0.7978339350180506,
+      "mean_p": 0.8192249402649383,
+      "mean_base": 0.6281396800069989,
+      "share_p_above_base": 0.9133574007220217
+    },
+    "test": {
+      "n": 1465,
+      "n_top": 147,
+      "episodes": 13,
+      "delta_pct_vs_base": 1.2016718490696965,
+      "freq_up": 0.6530612244897959,
+      "mean_p": 0.6749006159499441,
+      "mean_base": 0.638598509372393,
+      "share_p_above_base": 0.9115646258503401
+    },
+    "confirmed": false
+  },
+  "60": {
+    "extreme_days_by_year": {
+      "2000": 107,
+      "2001": 138,
+      "2009": 80,
+      "2020": 194
+    },
+    "S_tune": {
+      "n": 2515,
+      "n_top": 252,
+      "episodes": 5,
+      "delta_pct_vs_base": 41.19368198798412,
+      "freq_up": 0.8134920634920635,
+      "mean_p": 0.4759236379634927,
+      "mean_base": 0.6658405357064328,
+      "share_p_above_base": 0.03571428571428571
+    },
+    "S_decision": {
+      "n": 2769,
+      "n_top": 277,
+      "episodes": 4,
+      "delta_pct_vs_base": -27.52619812654784,
+      "freq_up": 0.9855595667870036,
+      "mean_p": 0.7924484016287378,
+      "mean_base": 0.6837451903737213,
+      "share_p_above_base": 0.7003610108303249
+    },
+    "test": {
+      "n": 1425,
+      "n_top": 143,
+      "episodes": 8,
+      "delta_pct_vs_base": -4.619399225673282,
+      "freq_up": 0.8951048951048951,
+      "mean_p": 0.6983020352975007,
+      "mean_base": 0.6966489211817688,
+      "share_p_above_base": 0.5104895104895105
+    },
+    "confirmed": false
+  }
+}
