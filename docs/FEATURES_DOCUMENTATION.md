@@ -2,7 +2,7 @@
 
 > Generado automáticamente por `python -m scripts.build_dataset` (fuente: `reports/feature_catalog.json` y `src/features/engineering.py`).
 
-- Versión del dataset: **`8f8ccb1eb59d`** (datos `85edfef365f7`)
+- Versión del dataset: **`39e3bd22f943`** (datos `05452a5be9cd`)
 - Número de variables: **100**
 
 ## Principios
@@ -81,15 +81,15 @@
 | `vix9d_vix` | implied_vol_ext | Cboe VIX9D/VIX | diaria | VIX9D / VIX | 1 sesión | cierre de t | 2011-01-04 | 55.76 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `vvix_level` | implied_vol_ext | Cboe VVIX | diaria | VVIX_t | 1 sesión | cierre de t | 2006-03-06 | 42.56 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `vvix_vix` | implied_vol_ext | Cboe VVIX/VIX | diaria | VVIX / VIX | 1 sesión | cierre de t | 2006-03-06 | 42.56 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `y3m` | rates | Yahoo ^IRX/^FVX/^TNX/^TYX | diaria | Rendimiento T-bill 13 semanas (%) | 1 sesión | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `y10y` | rates | Yahoo ^IRX/^FVX/^TNX/^TYX | diaria | Rendimiento Tesoro 10 años (%) | 1 sesión | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `term_10y_3m` | rates | Yahoo ^IRX/^FVX/^TNX/^TYX | diaria | y10 - y3m (puntos %) | 1 sesión | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `term_30y_5y` | rates | Yahoo ^IRX/^FVX/^TNX/^TYX | diaria | y30 - y5 (puntos %) | 1 sesión | cierre de t | 1990-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `y10y_chg_20` | rates | Yahoo ^IRX/^FVX/^TNX/^TYX | diaria | y10_t - y10_(t-20) | 20 sesiones | cierre de t | 1990-01-30 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `y10y_chg_60` | rates | Yahoo ^IRX/^FVX/^TNX/^TYX | diaria | y10_t - y10_(t-60) | 60 sesiones | cierre de t | 1990-03-28 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `y3m_chg_60` | rates | Yahoo ^IRX/^FVX/^TNX/^TYX | diaria | y3m_t - y3m_(t-60) | 60 sesiones | cierre de t | 1990-03-28 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `dxy_ret_20` | fx | Yahoo DX-Y.NYB | diaria | log(DXY_t/DXY_(t-20)) | 20 sesiones | cierre de t | 1990-01-30 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `dxy_ret_60` | fx | Yahoo DX-Y.NYB | diaria | log(DXY_t/DXY_(t-60)) | 60 sesiones | cierre de t | 1990-03-28 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `y3m` | rates | Yahoo ^IRX/^FVX/^TNX/^TYX | diaria | Rendimiento T-bill 13 semanas (%) | 1 sesión | cierre de t | 1960-01-04 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `y10y` | rates | Yahoo ^IRX/^FVX/^TNX/^TYX | diaria | Rendimiento Tesoro 10 años (%) | 1 sesión | cierre de t | 1962-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `term_10y_3m` | rates | Yahoo ^IRX/^FVX/^TNX/^TYX | diaria | y10 - y3m (puntos %) | 1 sesión | cierre de t | 1962-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `term_30y_5y` | rates | Yahoo ^IRX/^FVX/^TNX/^TYX | diaria | y30 - y5 (puntos %) | 1 sesión | cierre de t | 1977-02-15 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `y10y_chg_20` | rates | Yahoo ^IRX/^FVX/^TNX/^TYX | diaria | y10_t - y10_(t-20) | 20 sesiones | cierre de t | 1962-01-30 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `y10y_chg_60` | rates | Yahoo ^IRX/^FVX/^TNX/^TYX | diaria | y10_t - y10_(t-60) | 60 sesiones | cierre de t | 1962-03-28 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `y3m_chg_60` | rates | Yahoo ^IRX/^FVX/^TNX/^TYX | diaria | y3m_t - y3m_(t-60) | 60 sesiones | cierre de t | 1960-03-29 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `dxy_ret_20` | fx | Yahoo DX-Y.NYB | diaria | log(DXY_t/DXY_(t-20)) | 20 sesiones | cierre de t | 1971-02-01 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `dxy_ret_60` | fx | Yahoo DX-Y.NYB | diaria | log(DXY_t/DXY_(t-60)) | 60 sesiones | cierre de t | 1971-03-30 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `ndx_spx_rel_20` | indices | Yahoo ^NDX | diaria | ret_20(NDX) - ret_20(SPX) | 20 sesiones | cierre de t | 1990-01-30 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `rut_spx_rel_20` | indices | Yahoo ^RUT | diaria | ret_20(RUT) - ret_20(SPX) | 20 sesiones | cierre de t | 1990-01-30 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `rut_spx_rel_60` | indices | Yahoo ^RUT | diaria | ret_60(RUT) - ret_60(SPX) | 60 sesiones | cierre de t | 1990-03-28 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
@@ -114,9 +114,9 @@
 | `pre_holiday` | calendar | Calendario NYSE | diaria | 1 si la próxima sesión está a > 1 día hábil | - | conocido de antemano | 1953-01-02 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `sessions_to_fomc` | events | federalreserve.gov | diaria | Sesiones hasta la próxima decisión programada (máx 60) | - | calendario publicado de antemano | 1993-12-06 | 8.19 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `sessions_since_fomc` | events | federalreserve.gov | diaria | Sesiones desde la última decisión (máx 60) | - | calendario publicado de antemano | 1994-02-04 | 8.67 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `epu_log_ma5` | uncertainty | policyuncertainty.com | diaria | log(media 5 sesiones EPU) | 5 sesiones | t-1 (publicación al día siguiente) | 1985-01-07 | 0.18 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `epu_chg_20` | uncertainty | policyuncertainty.com | diaria | Δ20 de log(media5 EPU) | 25 sesiones | t-1 | 1985-02-04 | 0.18 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
-| `epu_z_250` | uncertainty | policyuncertainty.com | diaria | z-score anual de log(media5 EPU) | 252 sesiones | t-1 | 1985-10-21 | 0.18 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `epu_log_ma5` | uncertainty | policyuncertainty.com | diaria | log(media 5 sesiones EPU) | 5 sesiones | t-1 (publicación al día siguiente) | 1985-01-07 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `epu_chg_20` | uncertainty | policyuncertainty.com | diaria | Δ20 de log(media5 EPU) | 25 sesiones | t-1 | 1985-02-04 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
+| `epu_z_250` | uncertainty | policyuncertainty.com | diaria | z-score anual de log(media5 EPU) | 252 sesiones | t-1 | 1985-10-21 | 0.0 | NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train |
 | `cpi_yoy` | macro | FRED/ALFRED | mensual/semanal | Inflación interanual IPC (primera publicación) | según publicación | sesión siguiente a la primera publicación (ALFRED) | 1973-08-22 | 0.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
 | `unrate` | macro | FRED/ALFRED | mensual/semanal | Tasa de paro (primera publicación) | según publicación | sesión siguiente a la primera publicación (ALFRED) | 1960-04-13 | 0.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
 | `unrate_chg_3m` | macro | FRED/ALFRED | mensual/semanal | Cambio de la tasa de paro en 3 meses | según publicación | sesión siguiente a la primera publicación (ALFRED) | 1960-07-13 | 0.0 | NaN si no hay FRED_API_KEY o antes del primer vintage |
@@ -133,10 +133,10 @@
 | `cot_nc_net_chg_4w` | positioning | CFTC COT | semanal | cambio de la posición neta en 4 semanas | 4 semanas | sesión siguiente a la publicación (viernes tras el martes del dato) | 1986-03-18 | 0.0 | NaN antes de 1987 (COT) / 1998 (FINRA) |
 | `margin_debt_yoy` | positioning | FINRA | mensual | Δ12 meses de log(deuda en margen) | 12 meses | fin de mes + 50 días (conservador) | 1998-03-23 | 20.18 | NaN antes de 1987 (COT) / 1998 (FINRA) |
 | `margin_debt_chg_3m` | positioning | FINRA | mensual | Δ3 meses de log(deuda en margen) | 3 meses | fin de mes + 50 días (conservador) | 1997-06-20 | 18.09 | NaN antes de 1987 (COT) / 1998 (FINRA) |
-| `asia_n225_ret` | asia_overnight | Yahoo (índices asiáticos) | diaria | log-retorno de Nikkei 225 en su primera sesión posterior al cierre de EE. UU. en t | 1 sesión | siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t) | 1965-01-05 | 5.87 | NaN si esa sesión no había cerrado a la hora de ejecución (festivos) |
-| `asia_asx_ret` | asia_overnight | Yahoo (índices asiáticos) | diaria | log-retorno de S&P/ASX 200 en su primera sesión posterior al cierre de EE. UU. en t | 1 sesión | siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t) | 1992-11-23 | 7.62 | NaN si esa sesión no había cerrado a la hora de ejecución (festivos) |
-| `asia_ks11_ret` | asia_overnight | Yahoo (índices asiáticos) | diaria | log-retorno de KOSPI en su primera sesión posterior al cierre de EE. UU. en t | 1 sesión | siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t) | 1996-12-11 | 21.49 | NaN si esa sesión no había cerrado a la hora de ejecución (festivos) |
-| `asia_mean_ret` | asia_overnight | Yahoo (índices asiáticos) | diaria | log-retorno de media de los mercados asiáticos en su primera sesión posterior al cierre de EE. UU. en t | 1 sesión | siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t) | 1965-01-05 | 0.61 | NaN si esa sesión no había cerrado a la hora de ejecución (festivos) |
+| `asia_n225_ret` | asia_overnight | Yahoo (índices asiáticos) | diaria | log-retorno de Nikkei 225 en su primera sesión posterior al cierre de EE. UU. en t | 1 sesión | siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t) | 1965-01-05 | 5.85 | NaN si esa sesión no había cerrado a la hora de ejecución (festivos) |
+| `asia_asx_ret` | asia_overnight | Yahoo (índices asiáticos) | diaria | log-retorno de S&P/ASX 200 en su primera sesión posterior al cierre de EE. UU. en t | 1 sesión | siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t) | 1992-11-23 | 7.61 | NaN si esa sesión no había cerrado a la hora de ejecución (festivos) |
+| `asia_ks11_ret` | asia_overnight | Yahoo (índices asiáticos) | diaria | log-retorno de KOSPI en su primera sesión posterior al cierre de EE. UU. en t | 1 sesión | siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t) | 1996-12-11 | 21.47 | NaN si esa sesión no había cerrado a la hora de ejecución (festivos) |
+| `asia_mean_ret` | asia_overnight | Yahoo (índices asiáticos) | diaria | log-retorno de media de los mercados asiáticos en su primera sesión posterior al cierre de EE. UU. en t | 1 sesión | siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t) | 1965-01-05 | 0.6 | NaN si esa sesión no había cerrado a la hora de ejecución (festivos) |
 | `aaii_bull_bear` | sentiment | AAII | semanal | % alcistas - % bajistas | semanal | viernes tras la publicación del jueves | 1987-07-27 | 0.0 | NaN antes de 1987 (AAII) / 1990 (Livingston) |
 | `aaii_bull_bear_ma8` | sentiment | AAII | semanal | media de 8 semanas de alcistas - bajistas | 8 semanas | viernes tras la publicación del jueves | 1987-08-31 | 0.0 | NaN antes de 1987 (AAII) / 1990 (Livingston) |
 | `aaii_bullish` | sentiment | AAII | semanal | % de inversores alcistas | semanal | viernes tras la publicación del jueves | 1987-07-27 | 0.0 | NaN antes de 1987 (AAII) / 1990 (Livingston) |

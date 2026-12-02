@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T23:17:15Z",
+  "generated_at_utc": "2026-12-02T10:35:50Z",
   "selection": {
     "1": {
       "clf_candidate": "combo+sigmoid",
@@ -17,8 +17,8 @@
       "reg_best_advanced": "asia_linear",
       "clf_is_baseline": false,
       "reg_is_baseline": false,
-      "n_candidates_clf": 39,
-      "n_candidates_reg": 12,
+      "n_candidates_clf": 42,
+      "n_candidates_reg": 13,
       "rule": "mejor baseline salvo mejora significativa de un avanzado (DM p ajustado por Holm < 0.1 sobre todos los candidatos avanzados)"
     },
     "5": {
@@ -28,8 +28,8 @@
       "clf_val_log_loss": 0.672607098689624,
       "clf_best_baseline": "hist_mean",
       "clf_dm_p_vs_baseline": null,
-      "clf_best_advanced": "asia_logistic",
-      "clf_best_advanced_val_log_loss": 0.6716599230137321,
+      "clf_best_advanced": "opinion_logistic",
+      "clf_best_advanced_val_log_loss": 0.6714368913132933,
       "reg_model": "linear",
       "reg_val_mse": 0.0005041529001049392,
       "reg_best_baseline": "linear",
@@ -37,8 +37,8 @@
       "reg_best_advanced": "xgboost",
       "clf_is_baseline": true,
       "reg_is_baseline": true,
-      "n_candidates_clf": 39,
-      "n_candidates_reg": 12,
+      "n_candidates_clf": 45,
+      "n_candidates_reg": 13,
       "rule": "mejor baseline salvo mejora significativa de un avanzado (DM p ajustado por Holm < 0.1 sobre todos los candidatos avanzados)"
     },
     "20": {
@@ -54,11 +54,11 @@
       "reg_val_mse": 0.0017577962999954727,
       "reg_best_baseline": "linear",
       "reg_dm_p_vs_baseline": null,
-      "reg_best_advanced": "asia_linear",
+      "reg_best_advanced": "opinion_linear",
       "clf_is_baseline": true,
       "reg_is_baseline": true,
-      "n_candidates_clf": 39,
-      "n_candidates_reg": 12,
+      "n_candidates_clf": 45,
+      "n_candidates_reg": 13,
       "rule": "mejor baseline salvo mejora significativa de un avanzado (DM p ajustado por Holm < 0.1 sobre todos los candidatos avanzados)"
     },
     "60": {
@@ -77,8 +77,8 @@
       "reg_best_advanced": "combo",
       "clf_is_baseline": true,
       "reg_is_baseline": true,
-      "n_candidates_clf": 39,
-      "n_candidates_reg": 12,
+      "n_candidates_clf": 45,
+      "n_candidates_reg": 13,
       "rule": "mejor baseline salvo mejora significativa de un avanzado (DM p ajustado por Holm < 0.1 sobre todos los candidatos avanzados)"
     }
   },

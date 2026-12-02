@@ -324,7 +324,9 @@ def train_b_part(data: pd.DataFrame, name: str, task: str, h: int, train_standar
 def predict_part(part: dict, x: pd.DataFrame, task: str, data: pd.DataFrame | None = None) -> float:
     """Predicción de un componente de producción (estándar, bloque B o ronda 3) para una fila."""
     m = part["model"]
-    from src.models import blockc
+    from src.models import blockc, blockd
+    if m in blockd.D_NAMES:
+        return blockd.predict_d_part(part, x, task, lambda p, xx, t: predict_part(p, xx, t, data), data)
     if m in blockc.C_NAMES:
         return blockc.predict_c_part(part, x, task, lambda p, xx, t: predict_part(p, xx, t, data), data)
     if m == "zero":

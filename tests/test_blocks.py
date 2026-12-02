@@ -151,3 +151,24 @@ def test_stack_falls_back_to_hist_mean_without_history(monkeypatch):
     out = blockc.stack_candidates(pd.concat(rows, ignore_index=True))
     st = out[0]
     np.testing.assert_allclose(st["pred"].values, 0.55)  # < 750 muestras pasadas: baseline
+
+
+def test_nowcast_dist_formula(tmp_path, monkeypatch):
+    """P(subida en h) = Φ((m1 + (h-1)·deriva) / (exp(logvol_HAR)·sqrt(h/252)))."""
+    from scipy.stats import norm
+    from src.models import blockd
+    idx = pd.bdate_range("2010-01-04", periods=5)
+    rows = []
+    for h, task, model, pred in ((1, "reg", "xgboost", 0.004), (1, "reg", "hist_mean", 0.0003),
+                                 (5, "clf", "hist_mean", 0.58)):
+        rows.append(pd.DataFrame({"date": idx, "pred": pred, "y": 1.0, "end_date": idx + pd.Timedelta(days=7),
+                                  "fold": "2010", "horizon": h, "task": task, "model": model}))
+    long = pd.concat(rows, ignore_index=True)
+    risk = pd.DataFrame({"date": idx, "pred": np.log(0.16), "horizon": 5, "target": "vol", "model": "har"})
+    (tmp_path / "backtest").mkdir()
+    risk.to_parquet(tmp_path / "backtest" / "risk_oos.parquet")
+    monkeypatch.setattr(blockd, "path", lambda key: tmp_path)
+    monkeypatch.setattr(blockd, "horizons", lambda: [1, 5])
+    out = blockd.nowcast_dist_candidates(long)
+    expected = norm.cdf((0.004 + 4 * 0.0003) / (0.16 * np.sqrt(5 / 252)))
+    np.testing.assert_allclose(out[0]["pred"].values, expected, rtol=1e-9)

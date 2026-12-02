@@ -1,0 +1,500 @@
+{
+  "generated_at_utc": "2026-12-02T10:34:04Z",
+  "features": [
+    "mom_12_1",
+    "dist_sma200",
+    "ret_20d",
+    "rv_20",
+    "drawdown_52w",
+    "term_10y_3m",
+    "y3m_chg_60",
+    "y10y_chg_60",
+    "unrate_chg_3m",
+    "payems_chg_3m",
+    "indpro_yoy"
+  ],
+  "windows": {
+    "tuning": [
+      "1975-01-01",
+      "1989-12-31"
+    ],
+    "validation": [
+      "1990-01-01",
+      "2020-12-31"
+    ],
+    "test": [
+      "2021-01-01",
+      null
+    ]
+  },
+  "horizons": {
+    "5": {
+      "params": {
+        "clf|logistic": {
+          "C": 0.001
+        },
+        "clf|xgboost": {
+          "learning_rate": 0.03,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "tree_method": "hist",
+          "max_depth": 2,
+          "n_estimators": 50,
+          "min_child_weight": 200
+        },
+        "reg|linear": {
+          "alpha": 10000.0
+        },
+        "reg|xgboost": {
+          "learning_rate": 0.03,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "tree_method": "hist",
+          "max_depth": 1,
+          "n_estimators": 50,
+          "min_child_weight": 200
+        }
+      },
+      "clf": {
+        "validation": {
+          "n": 7812,
+          "n_eff": 1562,
+          "period": [
+            "1990-01-02",
+            "2020-12-31"
+          ],
+          "ref_loss": 0.6823842138160899,
+          "candidates": {
+            "longmacro_logistic": {
+              "loss": 0.6841735581214763,
+              "d_pct": 0.26221947535682855,
+              "p": 0.1858708087423886,
+              "p_holm": 0.5576124262271658
+            },
+            "longmacro_xgboost": {
+              "loss": 0.6814263696558307,
+              "d_pct": -0.14036728002582155,
+              "p": 0.40570451717235745,
+              "p_holm": 0.8114090343447149
+            },
+            "combo": {
+              "loss": 0.6820160473545982,
+              "d_pct": -0.0539529570053876,
+              "p": 0.5823102405031082,
+              "p_holm": 0.8114090343447149
+            }
+          }
+        },
+        "test": {
+          "n": 1480,
+          "n_eff": 296,
+          "period": [
+            "2021-01-04",
+            "2026-11-23"
+          ],
+          "ref_loss": 0.6801508067523693,
+          "candidates": {
+            "longmacro_logistic": {
+              "loss": 0.6770420338332487,
+              "d_pct": -0.4570711213244816,
+              "p": 0.1528062193422548,
+              "p_holm": 0.3056124386845096
+            },
+            "longmacro_xgboost": {
+              "loss": 0.6774511258267073,
+              "d_pct": -0.3969238731852176,
+              "p": 0.2079514374420386,
+              "p_holm": 0.3056124386845096
+            },
+            "combo": {
+              "loss": 0.6778469256748876,
+              "d_pct": -0.3387309188799481,
+              "p": 0.08846510462739188,
+              "p_holm": 0.26539531388217563
+            }
+          }
+        },
+        "selected": null,
+        "confirmed_in_test": false,
+        "not_worse_in_test": false
+      },
+      "reg": {
+        "validation": {
+          "n": 7812,
+          "n_eff": 1562,
+          "period": [
+            "1990-01-02",
+            "2020-12-31"
+          ],
+          "ref_loss": 0.0005531494186734685,
+          "candidates": {
+            "longmacro_linear": {
+              "loss": 0.0005551812564752588,
+              "d_pct": 0.3673216916078248,
+              "p": 0.3943980234094857,
+              "p_holm": 1.0
+            },
+            "longmacro_xgboost": {
+              "loss": 0.0005545477047513745,
+              "d_pct": 0.25278632331555695,
+              "p": 0.3460847566877412,
+              "p_holm": 1.0
+            },
+            "combo": {
+              "loss": 0.0005537597553490829,
+              "d_pct": 0.11033848269752511,
+              "p": 0.5955165154670157,
+              "p_holm": 1.0
+            }
+          }
+        },
+        "test": {
+          "n": 1480,
+          "n_eff": 296,
+          "period": [
+            "2021-01-04",
+            "2026-11-23"
+          ],
+          "ref_loss": 0.0004871807170304735,
+          "candidates": {
+            "longmacro_linear": {
+              "loss": 0.0004848054565262213,
+              "d_pct": -0.48755224113348206,
+              "p": 0.3673667132456069,
+              "p_holm": 1.0
+            },
+            "longmacro_xgboost": {
+              "loss": 0.0004864011749603912,
+              "d_pct": -0.16001086308051748,
+              "p": 0.6149562957946486,
+              "p_holm": 1.0
+            },
+            "combo": {
+              "loss": 0.00048590837532502796,
+              "d_pct": -0.2611642170898931,
+              "p": 0.33863251737054423,
+              "p_holm": 1.0
+            }
+          }
+        },
+        "selected": null,
+        "confirmed_in_test": false,
+        "not_worse_in_test": false
+      }
+    },
+    "20": {
+      "params": {
+        "clf|logistic": {
+          "C": 0.001
+        },
+        "clf|xgboost": {
+          "learning_rate": 0.03,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "tree_method": "hist",
+          "max_depth": 2,
+          "n_estimators": 50,
+          "min_child_weight": 50
+        },
+        "reg|linear": {
+          "alpha": 10000.0
+        },
+        "reg|xgboost": {
+          "learning_rate": 0.03,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "tree_method": "hist",
+          "max_depth": 2,
+          "n_estimators": 50,
+          "min_child_weight": 200
+        }
+      },
+      "clf": {
+        "validation": {
+          "n": 7812,
+          "n_eff": 390,
+          "period": [
+            "1990-01-02",
+            "2020-12-31"
+          ],
+          "ref_loss": 0.6597529977470963,
+          "candidates": {
+            "longmacro_logistic": {
+              "loss": 0.6656067332290375,
+              "d_pct": 0.887261672463846,
+              "p": 0.1248985309679993,
+              "p_holm": 0.3746955929039979
+            },
+            "longmacro_xgboost": {
+              "loss": 0.6582525498056899,
+              "d_pct": -0.22742571030825998,
+              "p": 0.50726491609775,
+              "p_holm": 1.0
+            },
+            "combo": {
+              "loss": 0.6598212052263924,
+              "d_pct": 0.010338335639104024,
+              "p": 0.9642653068396094,
+              "p_holm": 1.0
+            }
+          }
+        },
+        "test": {
+          "n": 1465,
+          "n_eff": 73,
+          "period": [
+            "2021-01-04",
+            "2026-11-02"
+          ],
+          "ref_loss": 0.6492741674385509,
+          "candidates": {
+            "longmacro_logistic": {
+              "loss": 0.6428207075283154,
+              "d_pct": -0.9939498957266424,
+              "p": 0.33489523242185726,
+              "p_holm": 1.0
+            },
+            "longmacro_xgboost": {
+              "loss": 0.6488888716332841,
+              "d_pct": -0.059342543503126954,
+              "p": 0.9532196307698468,
+              "p_holm": 1.0
+            },
+            "combo": {
+              "loss": 0.6459922409846593,
+              "d_pct": -0.5054762099713783,
+              "p": 0.3937144270264532,
+              "p_holm": 1.0
+            }
+          }
+        },
+        "selected": null,
+        "confirmed_in_test": false,
+        "not_worse_in_test": false
+      },
+      "reg": {
+        "validation": {
+          "n": 7812,
+          "n_eff": 390,
+          "period": [
+            "1990-01-02",
+            "2020-12-31"
+          ],
+          "ref_loss": 0.0019441469967959306,
+          "candidates": {
+            "longmacro_linear": {
+              "loss": 0.0019954165079225485,
+              "d_pct": 2.637121123614272,
+              "p": 0.039578231966819644,
+              "p_holm": 0.11873469590045893
+            },
+            "longmacro_xgboost": {
+              "loss": 0.001970510484124796,
+              "d_pct": 1.3560439294103777,
+              "p": 0.241115090116095,
+              "p_holm": 0.3548447762854634
+            },
+            "combo": {
+              "loss": 0.0019614017097449774,
+              "d_pct": 0.8875210041979109,
+              "p": 0.1774223881427317,
+              "p_holm": 0.3548447762854634
+            }
+          }
+        },
+        "test": {
+          "n": 1465,
+          "n_eff": 73,
+          "period": [
+            "2021-01-04",
+            "2026-11-02"
+          ],
+          "ref_loss": 0.001684205492771041,
+          "candidates": {
+            "longmacro_linear": {
+              "loss": 0.001668815054095572,
+              "d_pct": -0.9138100274300287,
+              "p": 0.5446481066561462,
+              "p_holm": 1.0
+            },
+            "longmacro_xgboost": {
+              "loss": 0.0017384151305094072,
+              "d_pct": 3.2187068603590996,
+              "p": 0.05425347992162277,
+              "p_holm": 0.16276043976486831
+            },
+            "combo": {
+              "loss": 0.0016927302091397306,
+              "d_pct": 0.5061565471244034,
+              "p": 0.5566482500825929,
+              "p_holm": 1.0
+            }
+          }
+        },
+        "selected": null,
+        "confirmed_in_test": false,
+        "not_worse_in_test": false
+      }
+    },
+    "60": {
+      "params": {
+        "clf|logistic": {
+          "C": 0.001
+        },
+        "clf|xgboost": {
+          "learning_rate": 0.03,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "tree_method": "hist",
+          "max_depth": 2,
+          "n_estimators": 50,
+          "min_child_weight": 50
+        },
+        "reg|linear": {
+          "alpha": 10000.0
+        },
+        "reg|xgboost": {
+          "learning_rate": 0.03,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "tree_method": "hist",
+          "max_depth": 1,
+          "n_estimators": 150,
+          "min_child_weight": 200
+        }
+      },
+      "clf": {
+        "validation": {
+          "n": 7812,
+          "n_eff": 130,
+          "period": [
+            "1990-01-02",
+            "2020-12-31"
+          ],
+          "ref_loss": 0.621047547821409,
+          "candidates": {
+            "longmacro_logistic": {
+              "loss": 0.6454997731547711,
+              "d_pct": 3.937254952400804,
+              "p": 0.146120406084165,
+              "p_holm": 0.43836121825249497
+            },
+            "longmacro_xgboost": {
+              "loss": 0.6239324740003116,
+              "d_pct": 0.46452581433140683,
+              "p": 0.7176647112826238,
+              "p_holm": 1.0
+            },
+            "combo": {
+              "loss": 0.6238261965477581,
+              "d_pct": 0.4474132030786171,
+              "p": 0.5475927401517819,
+              "p_holm": 1.0
+            }
+          }
+        },
+        "test": {
+          "n": 1425,
+          "n_eff": 23,
+          "period": [
+            "2021-01-04",
+            "2026-09-04"
+          ],
+          "ref_loss": 0.5844990855231043,
+          "candidates": {
+            "longmacro_logistic": {
+              "loss": 0.5838489787572172,
+              "d_pct": -0.11122459931741657,
+              "p": 0.9408911666476474,
+              "p_holm": 0.9408911666476474
+            },
+            "longmacro_xgboost": {
+              "loss": 0.6197639022355789,
+              "d_pct": 6.033339929165837,
+              "p": 0.0389940474953705,
+              "p_holm": 0.1169821424861115
+            },
+            "combo": {
+              "loss": 0.5941596638294819,
+              "d_pct": 1.6527961370088162,
+              "p": 0.18906565633283945,
+              "p_holm": 0.3781313126656789
+            }
+          }
+        },
+        "selected": null,
+        "confirmed_in_test": false,
+        "not_worse_in_test": false
+      },
+      "reg": {
+        "validation": {
+          "n": 7812,
+          "n_eff": 130,
+          "period": [
+            "1990-01-02",
+            "2020-12-31"
+          ],
+          "ref_loss": 0.005343503945391192,
+          "candidates": {
+            "longmacro_linear": {
+              "loss": 0.005623005871410999,
+              "d_pct": 5.230686247754712,
+              "p": 0.042564856871644796,
+              "p_holm": 0.1276945706149344
+            },
+            "longmacro_xgboost": {
+              "loss": 0.0054721476755335155,
+              "d_pct": 2.4074789025519516,
+              "p": 0.5039649108662934,
+              "p_holm": 0.8636846033503915
+            },
+            "combo": {
+              "loss": 0.005419451969023514,
+              "d_pct": 1.4213150099351424,
+              "p": 0.43184230167519577,
+              "p_holm": 0.8636846033503915
+            }
+          }
+        },
+        "test": {
+          "n": 1425,
+          "n_eff": 23,
+          "period": [
+            "2021-01-04",
+            "2026-09-04"
+          ],
+          "ref_loss": 0.00417658098537861,
+          "candidates": {
+            "longmacro_linear": {
+              "loss": 0.004139779199445235,
+              "d_pct": -0.8811462309053941,
+              "p": 0.7050802881287384,
+              "p_holm": 0.7050802881287384
+            },
+            "longmacro_xgboost": {
+              "loss": 0.004674756061636081,
+              "d_pct": 11.927820339207695,
+              "p": 0.007442627780081201,
+              "p_holm": 0.022327883340243604
+            },
+            "combo": {
+              "loss": 0.004306767930431383,
+              "d_pct": 3.1170698116122164,
+              "p": 0.07884825740845258,
+              "p_holm": 0.15769651481690516
+            }
+          }
+        },
+        "selected": null,
+        "confirmed_in_test": false,
+        "not_worse_in_test": false
+      }
+    }
+  }
+}

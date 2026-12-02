@@ -113,3 +113,26 @@ block_c:
   stack_inputs:
     clf: [hist_mean, logistic, xgboost, lightgbm, asia_logistic, combo, dist]
     reg: [hist_mean, linear, xgboost, lightgbm, asia_linear, combo]
+
+# Ronda 4 (5-60 sesiones): nowcast propagado y modelos de opinión.
+block_d:
+  nowcast_source_model: xgboost      # modelo de retorno a 1 sesión (con sesión asiática) usado como μ del día siguiente
+  logistic_grid: {C: [0.001, 0.01, 0.1, 1.0]}
+  linear_grid: {alpha: [1.0, 10.0, 100.0, 1000.0, 10000.0]}
+
+# Estudio de historia larga (20 y 60 sesiones): ventanas propias para ganar potencia estadística.
+long_study:
+  horizons: [5, 20, 60]
+  train_start: "1962-06-01"
+  baseline_start: "1953-06-01"
+  oos_start: "1975-01-01"
+  tuning_end: "1989-12-31"
+  validation_start: "1990-01-01"
+  validation_end: "2020-12-31"
+  test_start: "2021-01-01"
+  features: [mom_12_1, dist_sma200, ret_20d, rv_20, drawdown_52w, term_10y_3m, y3m_chg_60, y10y_chg_60,
+             unrate_chg_3m, payems_chg_3m, indpro_yoy]
+  logistic_grid: {C: [0.001, 0.01, 0.1, 1.0]}
+  linear_grid: {alpha: [10.0, 100.0, 1000.0, 10000.0]}
+  xgboost_fixed: {learning_rate: 0.03, subsample: 0.8, colsample_bytree: 0.8, reg_lambda: 1.0, tree_method: hist}
+  xgboost_grid: {max_depth: [1, 2], n_estimators: [50, 150], min_child_weight: [50, 200]}

@@ -18,6 +18,9 @@
 - Los hiperparámetros óptimos están en el extremo de máxima regularización de la rejilla (árboles de 1 nivel,
   50 iteraciones; C = 1e-4; alpha = 1e5). Ampliar la rejilla en esa dirección solo acercaría los modelos a una
   predicción constante, es decir, al baseline.
+- Potencia estadística (ver `IMPROVEMENT_EXPERIMENTS.md`, ronda 4): con el test 2021-2026 la mejora mínima
+  demostrable es ~0,5 % (h=5), ~2,9 % (h=20) y ~6,8 % (h=60) del log loss. Con una validación de 1990-2020 tampoco
+  se encontró ninguna mejora a 5-60 sesiones.
 - Muestras efectivas pequeñas a 20 y 60 sesiones: en el test (~6 años) hay ~75 y ~25 periodos independientes.
   Las pruebas tienen poca potencia: una mejora real pequeña podría no detectarse.
 - Cambios de régimen: los modelos entrenados en 1991-1999 fallaron en 2000-2009; los calibradores de
@@ -61,6 +64,10 @@
   configuración. Resultados idénticos requieren la misma configuración y versiones de librerías.
 
 ## 4. Operación y despliegue
+
+- Si el equipo está suspendido a las 09:00, la tarea se ejecuta al despertarlo (2-dic-2026: a las 11:26). Si eso
+  ocurre tras la apertura de Nueva York, la predicción a 1 sesión se registra como no válida (no sería ex ante) y
+  el resto lleva un aviso. La opción «activar el equipo para ejecutar la tarea» (WakeToRun) no está activada.
 
 - No se ha desplegado en ningún servicio público (requiere decisión y cuentas del usuario). Docker no está
   instalado en el equipo de desarrollo: `Dockerfile` y `docker-compose.yml` **no se han probado**.

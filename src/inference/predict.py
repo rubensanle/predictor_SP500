@@ -45,6 +45,12 @@ def make_predictions(health: dict | None = None, now_utc: str | None = None,
     meta, arts = load_production()
     t = data.index.max()
     asia_ok = "asia_mean_ret" in data.columns and pd.notna(data.loc[t, "asia_mean_ret"])
+    # ¿Se emite antes de la apertura de la primera sesión objetivo? Si no, no es una predicción ex ante.
+    from src.utils.market_calendar import add_sessions, get_calendar
+    now = pd.Timestamp(now_utc) if now_utc else pd.Timestamp.now(tz="UTC")
+    now = now.tz_localize("UTC") if now.tzinfo is None else now
+    first_target = add_sessions(t, 1)
+    after_open = now >= pd.Timestamp(get_calendar().session_open(first_target))
     x = data.loc[[t]]
     ref_price = float(data.loc[t, "close"])
     health = health or {}
@@ -64,6 +70,13 @@ def make_predictions(health: dict | None = None, now_utc: str | None = None,
                         + "; ".join(warnings)[:500]})
             out.append(rec)
             continue
+        if after_open:
+            rec["warnings"] = list(warnings) + [f"Emitida después de la apertura de Nueva York del {first_target.date()}: "
+                                                "no es una predicción ex ante para esa sesión"]
+            if h == 1:
+                rec.update({"status": "invalid", "invalid_reason": "Emitida después de la apertura de la sesión objetivo"})
+                out.append(rec)
+                continue
         if hm.get("nowcast") and not asia_ok and not allow_missing_asia:
             rec.update({"status": "deferred", "invalid_reason": "Sesión asiática posterior al cierre aún no disponible"})
             out.append(rec)

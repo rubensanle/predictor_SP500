@@ -130,3 +130,48 @@ En el riesgo, la sesión asiática mejora la probabilidad de caída fuerte a 1 s
 - **Riesgo:** caída fuerte a 1 sesión y volatilidad a 5 sesiones con XGBoost más la sesión asiática.
 - **Operación:** el flujo diario pasa a las **09:00 de Madrid**; la app marca las estimaciones que usan la sesión asiática y avisa si no estaba disponible.
 - **Confianza en la dirección a 1 sesión:** sube a **Moderada**. Supera con significación a la frecuencia histórica en validación y test, con el IC95 % del AUC por encima de 0,5. No llega a "Alta" porque frente al mejor baseline (la logística, que ya incluye la sesión asiática) la ventaja adicional en el test no es significativa.
+
+---
+
+## Ronda 4 (2-dic-2026): horizontes de 5, 20 y 60 sesiones
+
+### Análisis de potencia: qué mejora se puede llegar a demostrar
+
+Es la mejora mínima detectable en log loss (5 % bilateral, potencia 80 %, varianza HAC del diferencial de pérdidas):
+
+| Horizonte | Observaciones independientes en validación (2010-2020) | Mejora detectable en validación | Observaciones independientes en test (2021-2026) | Mejora detectable en test |
+|---:|---:|---:|---:|---:|
+| 1 | ~2.770 | 0,37 % | ~1.480 | 0,60 % |
+| 5 | ~550 | 0,41 % | ~300 | 0,53 % |
+| 20 | ~140 | 1,60 % | ~73 | 2,85 % |
+| 60 | ~46 | 3,92 % | ~23 | 6,81 % |
+
+En la literatura, las mejoras realistas a 1-3 meses rondan el 1 %. **A 20 y 60 sesiones ninguna mejora realista
+puede confirmarse con 6 años de test**, aunque existiera. Por eso esta ronda amplía la validación hacia atrás.
+
+### Qué se probó
+
+| Idea | Resultado frente a la frecuencia histórica |
+|---|---|
+| *Nowcast* propagado: P = Φ((E[r₁ | Asia] + (h−1)·deriva) / σ̂ₕ), con σ̂ₕ de la volatilidad HAR | **Peor**: validación +0,6 % (h=5), +2,6 % (h=20), +5,2 % (h=60); también calibrado. Los retornos no son gaussianos (muchas subidas pequeñas, pocas caídas grandes) y el modelo infravalora la frecuencia de subidas |
+| Modelos de opinión (AAII medio y relativo, distancia al objetivo Livingston, tendencia) | Sin mejora significativa (mejor caso −0,39 % a 20 sesiones en validación, p = 0,36; peor en test) |
+| **Historia larga**: precio, tipos del Tesoro y macro point-in-time desde 1962; ajuste 1975-1989, **validación 1990-2020** (≈1.560 / 390 / 130 observaciones independientes) | **Ningún candidato supera al baseline tras Holm.** A 20-60 sesiones, la Ridge macro es peor (+2,6 % / +5,2 % de MSE) y la logística también (+0,9 % / +3,9 %) |
+
+### Conclusión de la ronda 4
+
+Tras cuatro rondas, unos 40 candidatos por horizonte, 12 fuentes de datos y una validación de 30 años, **la
+dirección del S&P 500 a 5, 20 y 60 sesiones no es predecible mejor que su frecuencia histórica con datos
+públicos.** Es el resultado esperable en un mercado eficiente y coincide con la literatura (Welch y Goyal, 2008).
+
+Lo que sí aporta valor a esos horizontes es el **riesgo**:
+- volatilidad con confianza Alta a 5 y 20 sesiones;
+- rango del 80 % con confianza Alta a 5 y 20 y Moderada a 60;
+- caída fuerte con confianza Alta a 5 sesiones.
+
+La probabilidad de subida que se muestra a esos plazos es una frecuencia histórica **bien calibrada** (ECE de 0,004
+a 5 sesiones y 0,02 a 20 en el test): es fiable como referencia, pero no contiene una señal sobre el momento actual.
+
+Vías que podrían cambiar esta conclusión, todas fuera del alcance gratuito:
+- datos de opciones detallados (skew y flujos);
+- datos de flujos y posicionamiento institucional;
+- un registro en vivo de varios años.

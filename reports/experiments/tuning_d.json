@@ -1,0 +1,59 @@
+{
+  "generated_at_utc": "2026-12-02T10:33:54Z",
+  "best": {
+    "clf|opinion_logistic|1": {
+      "params": {
+        "C": 0.001
+      },
+      "tuning_loss": 0.6934215632759584
+    },
+    "reg|opinion_linear|1": {
+      "params": {
+        "alpha": 10000.0
+      },
+      "tuning_loss": 0.00019643810092675798
+    },
+    "clf|opinion_logistic|5": {
+      "params": {
+        "C": 0.001
+      },
+      "tuning_loss": 0.702908890006463
+    },
+    "reg|opinion_linear|5": {
+      "params": {
+        "alpha": 10000.0
+      },
+      "tuning_loss": 0.0007784920464474985
+    },
+    "clf|opinion_logistic|20": {
+      "params": {
+        "C": 0.001
+      },
+      "tuning_loss": 0.7032889446283739
+    },
+    "reg|opinion_linear|20": {
+      "params": {
+        "alpha": 10000.0
+      },
+      "tuning_loss": 0.002835059424954936
+    },
+    "clf|opinion_logistic|60": {
+      "params": {
+        "C": 0.01
+      },
+      "tuning_loss": 0.7562351240864895
+    },
+    "reg|opinion_linear|60": {
+      "params": {
+        "alpha": 10000.0
+      },
+      "tuning_loss": 0.008680726563919829
+    }
+  },
+  "features": [
+    "aaii_bull_bear_ma8",
+    "aaii_bull_bear_z52",
+    "liv_target_gap_12m",
+    "dist_sma200"
+  ]
+}

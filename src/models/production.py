@@ -36,7 +36,9 @@ def _version_id(payload: dict) -> str:
 
 def _train(data: pd.DataFrame, model: str, task: str, h: int) -> dict:
     """Entrena un modelo con todos los objetivos vencidos. Devuelve artefacto + metadatos."""
-    from src.models import blockb, blockc
+    from src.models import blockb, blockc, blockd
+    if model in blockd.D_NAMES:
+        return blockd.train_d_part(data, model, task, h, _train)
     if model in blockc.C_NAMES:
         return blockc.train_c_part(data, model, task, h, _train)
     if model in blockb.B_NAMES:

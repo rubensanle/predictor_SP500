@@ -4,6 +4,7 @@ Etapas (en orden):
     tune      ajuste de hiperparámetros en la ventana 2000-2009
     tune_b    ajuste de los modelos del bloque B (parsimonioso, historia larga, panel) en 2000-2009
     tune_c    ajuste de los modelos de la ronda 3 (solo sesión asiática) en 2000-2009
+    round4    candidatos de la ronda 4 (nowcast propagado, opinión) añadidos al backtest existente
     risk      bloque A: volatilidad futura, rango probable y caídas fuertes (ajuste, backtest e informe)
     ablation  selección de familias de variables/fuentes en la ventana 2010-2020
     final     backtest walk-forward de todos los candidatos 2000-hoy + calibración
@@ -26,12 +27,12 @@ log = get_logger("run_experiments")
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--stage", choices=["tune", "tune_b", "tune_c", "ablation", "final", "risk", "report", "all"],
+    ap.add_argument("--stage", choices=["tune", "tune_b", "tune_c", "ablation", "final", "round4", "risk", "report", "all"],
                     default="all")
     args = ap.parse_args()
     from src.models import experiments as ex
 
-    stages = (["tune", "tune_b", "tune_c", "ablation", "risk", "final", "report"] if args.stage == "all"
+    stages = (["tune", "tune_b", "tune_c", "ablation", "risk", "final", "round4", "report"] if args.stage == "all"
               else [args.stage])
     data = ex.load_dataset() if any(s != "report" for s in stages) else None
     for st in stages:
@@ -52,6 +53,9 @@ def main() -> int:
             ex.stage_ablation(data)
         elif st == "final":
             ex.stage_final(data)
+        elif st == "round4":
+            from src.models import blockd
+            blockd.stage_round4(data)
         elif st == "report":
             from src.evaluation.reports import build_all_reports
             build_all_reports()
