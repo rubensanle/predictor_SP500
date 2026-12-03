@@ -1,6 +1,6 @@
 # MODEL_COMPARISON_REPORT
 
-> Generado automáticamente por `python -m scripts.run_experiments --stage report` el 2026-12-02T10:47:35Z a partir de `data/processed/backtest/oos_predictions.parquet`. Las cifras son resultados reales fuera de muestra; no editar a mano.
+> Generado automáticamente por `python -m scripts.run_experiments --stage report` el 2026-12-02T23:03:53Z a partir de `data/processed/backtest/oos_predictions.parquet`. Las cifras son resultados reales fuera de muestra; no editar a mano.
 
 ## Cómo leer este informe
 
@@ -196,6 +196,7 @@
 
 | Candidato | N | Acierto direccional | ROC-AUC | Brier | Log loss | Precisión | Recall | ECE | Δ log loss vs ref | Δ% log loss | p DM (log loss) | Δ acierto | IC95% AUC | IC95% ΔAUC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| asia_shift | 2769 | 60.96% | 0.5541 | 0.2386 | 0.6702 | 0.6096 | 0.9988 | 0.0433 | -0.0024 | -0.36 | 0.000 | 0.04% | [0.533, 0.578] | [0.024, 0.092] |
 | opinion_logistic | 2769 | 60.92% | 0.5176 | 0.2392 | 0.6714 | 0.6092 | 1.0000 | 0.0360 | -0.0012 | -0.17 | 0.136 | 0.00% | [0.480, 0.551] | [-0.019, 0.054] |
 | asia_logistic | 2769 | 60.92% | 0.5362 | 0.2393 | 0.6717 | 0.6092 | 1.0000 | 0.0427 | -0.0009 | -0.14 | 0.009 | 0.00% | [0.508, 0.561] | [0.008, 0.071] |
 | hist_mean | 2769 | 60.92% | 0.4991 | 0.2398 | 0.6726 | 0.6092 | 1.0000 | 0.0418 | 0.0000 | 0.00 | - | 0.00% | [0.453, 0.536] | - |
@@ -275,6 +276,7 @@
 | Candidato | N | Acierto direccional | ROC-AUC | Brier | Log loss | Precisión | Recall | ECE | Δ log loss vs ref | Δ% log loss | p DM (log loss) | Δ acierto | IC95% AUC | IC95% ΔAUC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | nowcast_dist+isotonic | 1480 | 58.51% | 0.4912 | 0.2421 | 0.6765 | 0.5844 | 0.9965 | 0.0154 | -0.0032 | -0.48 | 0.126 | 0.27% | [0.451, 0.537] | [-0.001, 0.083] |
+| asia_shift | 1480 | 58.72% | 0.5386 | 0.2422 | 0.6774 | 0.5860 | 0.9919 | 0.0083 | -0.0023 | -0.34 | 0.088 | 0.47% | [0.509, 0.570] | [0.035, 0.137] |
 | logistic | 1480 | 58.24% | 0.5259 | 0.2426 | 0.6783 | 0.5824 | 1.0000 | 0.0038 | -0.0014 | -0.21 | 0.281 | 0.00% | [0.476, 0.572] | [0.023, 0.123] |
 | asia_logistic | 1480 | 58.11% | 0.5188 | 0.2428 | 0.6788 | 0.5822 | 0.9942 | 0.0118 | -0.0010 | -0.14 | 0.318 | -0.14% | [0.488, 0.552] | [0.017, 0.118] |
 | combo | 1480 | 58.24% | 0.5183 | 0.2429 | 0.6789 | 0.5824 | 1.0000 | 0.0049 | -0.0008 | -0.12 | 0.350 | 0.00% | [0.462, 0.573] | [0.024, 0.120] |
@@ -352,19 +354,19 @@
 
 **Tendencia (retorno 60 sesiones en t)**
 
-| Régimen | N | hist_mean | opinion_logistic | xgboost+isotonic | lightgbm+isotonic |
+| Régimen | N | asia_shift | hist_mean | xgboost+isotonic | lightgbm+isotonic |
 |---|---:|---:|---:|---:|---:|
-| alcista | 645 | 0.6861 | 0.6868 | 0.6864 | 0.6855 |
-| bajista | 171 | 0.6567 | 0.6541 | 0.6560 | 0.6576 |
-| lateral | 664 | 0.6795 | 0.6834 | 0.6811 | 0.6811 |
+| alcista | 645 | 0.6812 | 0.6861 | 0.6864 | 0.6855 |
+| bajista | 171 | 0.6547 | 0.6567 | 0.6560 | 0.6576 |
+| lateral | 664 | 0.6796 | 0.6795 | 0.6811 | 0.6811 |
 
 **Volatilidad (VIX en t)**
 
-| Régimen | N | hist_mean | opinion_logistic | xgboost+isotonic | lightgbm+isotonic |
+| Régimen | N | asia_shift | hist_mean | xgboost+isotonic | lightgbm+isotonic |
 |---|---:|---:|---:|---:|---:|
-| vol_alta | 198 | 0.6722 | 0.6779 | 0.6724 | 0.6734 |
-| vol_baja | 276 | 0.6742 | 0.6723 | 0.6757 | 0.6753 |
-| vol_media | 1006 | 0.6828 | 0.6848 | 0.6834 | 0.6830 |
+| vol_alta | 198 | 0.6704 | 0.6722 | 0.6724 | 0.6734 |
+| vol_baja | 276 | 0.6725 | 0.6742 | 0.6757 | 0.6753 |
+| vol_media | 1006 | 0.6801 | 0.6828 | 0.6834 | 0.6830 |
 
 ![Fiabilidad h=5](../reports/figures/reliability_h5.png)
 ![Log loss por año h=5](../reports/figures/logloss_by_year_h5.png)
@@ -734,7 +736,7 @@ Las respuestas se derivan automáticamente de las tablas anteriores (validación
 | h | 1. Mejor baseline (clf / reg) | 2-4. Mejor avanzado y veredicto (clf) | Regresión: mejor avanzado vs ref | 5. Años en que el avanzado bate al baseline (2000-hoy) | 7. Seleccionado para producción (clf / reg) |
 |---:|---|---|---|---|---|
 | 1 | `logistic+sigmoid` / `linear` | `xgboost+isotonic`: validación: mejora significativa; test: no mejora | `asia_linear`: validación Δ%MSE -4.20% (p DM 0.008); test Δ%MSE +0.20% (p DM 0.885) | 15/27 | `combo+sigmoid` / `asia_linear` |
-| 5 | `hist_mean` / `linear` | `opinion_logistic`: validación: mejora no significativa; test: no mejora | `xgboost`: validación Δ%MSE -0.48% (p DM 0.227); test Δ%MSE +0.09% (p DM 0.815) | 14/27 | `hist_mean` / `linear` |
+| 5 | `hist_mean` / `linear` | `asia_shift`: validación: mejora significativa; test: mejora no significativa | `xgboost`: validación Δ%MSE -0.48% (p DM 0.227); test Δ%MSE +0.09% (p DM 0.815) | 20/27 | `asia_shift` / `linear` |
 | 20 | `logistic` / `linear` | `combo`: validación: mejora no significativa; test: mejora no significativa | `opinion_linear`: validación Δ%MSE +0.29% (p DM 0.707); test Δ%MSE +1.85% (p DM 0.088) | 16/27 | `logistic` / `linear` |
 | 60 | `hist_mean` / `linear` | `asia_logistic`: validación: no mejora; test: no mejora | `combo`: validación Δ%MSE +1.72% (p DM 0.552); test Δ%MSE +0.58% (p DM 0.548) | 15/27 | `hist_mean` / `linear` |
 

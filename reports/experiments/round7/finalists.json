@@ -1,0 +1,52 @@
+{
+  "frozen_at_utc": "2026-12-02T22:18:06Z",
+  "direction": {
+    "5": {
+      "r7_nowcast_S": {
+        "protocol": "S",
+        "variant": "orth_vol"
+      },
+      "r7_nowcast_L": {
+        "protocol": "L",
+        "variant": "raw_vol"
+      }
+    },
+    "20": {
+      "r7_nowcast_S": {
+        "protocol": "S",
+        "variant": "orth"
+      }
+    },
+    "60": {
+      "r7_nowcast_S": {
+        "protocol": "S",
+        "variant": "orth"
+      }
+    }
+  },
+  "return": {
+    "5": {
+      "r7_nowcast_S": {
+        "protocol": "S",
+        "variant": "orth"
+      },
+      "r7_nowcast_L": {
+        "protocol": "L",
+        "variant": "raw_vol"
+      }
+    },
+    "20": {
+      "r7_nowcast_S": {
+        "protocol": "S",
+        "variant": "orth"
+      }
+    },
+    "60": {
+      "r7_nowcast_S": {
+        "protocol": "S",
+        "variant": "orth"
+      }
+    }
+  },
+  "sha256": "251b8e679bd834479e7b297b69a2b4a620e24a1413a87eff6a91e1ee37cd1187"
+}

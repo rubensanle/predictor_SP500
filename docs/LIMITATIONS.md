@@ -11,6 +11,12 @@
   siquiera con combinación de modelos, contracción, modelos parsimoniosos, historia desde 1953, panel de 9 índices,
   macro point-in-time, COT ni margen (ver `IMPROVEMENT_EXPERIMENTS.md`). Las probabilidades mostradas equivalen
   en la práctica a la frecuencia histórica de subidas o a logísticas muy regularizadas.
+  **Excepción a 5 sesiones (ronda 7, en producción desde el 2-dic-2026):** la sesión asiática posterior al cierre, ortogonalizada
+  frente al retorno de Nueva York del día, mejora la frecuencia histórica un 0,36 % de log loss en 2010-2020 y un 0,34 %
+  en el test (`ROUND7_REPORT.md`). Es una mejora pequeña (la probabilidad se mueve 1,2 puntos de media) y de
+  *nowcast*: solo vale antes de la apertura de EE. UU. Si falta el dato asiático, la predicción se aplaza; si se
+  emite igualmente, equivale a la frecuencia histórica. La validación 2010-2020 ya se había consultado en rondas
+  anteriores, así que la prueba definitiva serán las predicciones en vivo.
 - **Riesgo**: la volatilidad, el rango y las caídas fuertes sí son predecibles a 1-20 sesiones, pero:
   - las caídas fuertes son raras, de modo que sus métricas descansan en pocos episodios (entre el 3 % y el 9 % de los días del test según el horizonte);
   - a 60 sesiones nada supera a la referencia de forma significativa;

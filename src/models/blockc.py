@@ -158,13 +158,17 @@ def stack_candidates(long: pd.DataFrame) -> list[pd.DataFrame]:
 # Producción (se usa si algún candidato de la ronda 3 resulta seleccionado)
 # ---------------------------------------------------------------------------------------------
 
-C_NAMES = {"asia_logistic", "asia_linear", "dist", "stack"}
+# asia_shift (ronda 7) vive en src/models/asia_shift.py y se enruta desde aquí.
+C_NAMES = {"asia_logistic", "asia_linear", "dist", "stack", "asia_shift"}
 
 
 def train_c_part(data: pd.DataFrame, name: str, task: str, h: int, train_standard) -> dict:
     from src.models.factory import ModelAdapter
     ycol = f"up_{h}" if task == "clf" else f"ret_{h}"
     start = pd.Timestamp(get_config()["validation"]["train_start"])
+    if name == "asia_shift":
+        from src.models import asia_shift
+        return asia_shift.train_part(data, task, h)
     if name in ("asia_logistic", "asia_linear"):
         tuning = read_json(path("reports") / "experiments" / "tuning_c.json")
         params, feats = tuning["best"][f"{task}|{name}|{h}"]["params"], tuning["features"]
@@ -204,6 +208,9 @@ def train_c_part(data: pd.DataFrame, name: str, task: str, h: int, train_standar
 
 def predict_c_part(part: dict, x: pd.DataFrame, task: str, predict_any, data: pd.DataFrame | None = None) -> float:
     m = part["model"]
+    if m == "asia_shift":
+        from src.models import asia_shift
+        return asia_shift.predict_part(part, x)
     if m in ("asia_logistic", "asia_linear"):
         return float(part["adapter"].predict(x[part["features"]])[0])
     if m == "dist":

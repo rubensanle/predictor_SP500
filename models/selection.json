@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-02T10:35:50Z",
+  "generated_at_utc": "2026-12-02T22:44:33Z",
   "selection": {
     "1": {
       "clf_candidate": "combo+sigmoid",
@@ -22,22 +22,22 @@
       "rule": "mejor baseline salvo mejora significativa de un avanzado (DM p ajustado por Holm < 0.1 sobre todos los candidatos avanzados)"
     },
     "5": {
-      "clf_candidate": "hist_mean",
-      "clf_model": "hist_mean",
+      "clf_candidate": "asia_shift",
+      "clf_model": "asia_shift",
       "calibration": "none",
-      "clf_val_log_loss": 0.672607098689624,
+      "clf_val_log_loss": 0.6702105905013205,
       "clf_best_baseline": "hist_mean",
-      "clf_dm_p_vs_baseline": null,
-      "clf_best_advanced": "opinion_logistic",
-      "clf_best_advanced_val_log_loss": 0.6714368913132933,
+      "clf_dm_p_vs_baseline": 0.0015090260716299486,
+      "clf_best_advanced": "asia_shift",
+      "clf_best_advanced_val_log_loss": 0.6702105905013205,
       "reg_model": "linear",
       "reg_val_mse": 0.0005041529001049392,
       "reg_best_baseline": "linear",
       "reg_dm_p_vs_baseline": null,
       "reg_best_advanced": "xgboost",
-      "clf_is_baseline": true,
+      "clf_is_baseline": false,
       "reg_is_baseline": true,
-      "n_candidates_clf": 45,
+      "n_candidates_clf": 46,
       "n_candidates_reg": 13,
       "rule": "mejor baseline salvo mejora significativa de un avanzado (DM p ajustado por Holm < 0.1 sobre todos los candidatos avanzados)"
     },

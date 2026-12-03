@@ -55,7 +55,12 @@ HORIZON_HELP = {1: "la próxima sesión bursátil", 5: "las próximas 5 sesiones
                 20: "las próximas 20 sesiones (≈ 1 mes)", 60: "las próximas 60 sesiones (≈ 3 meses)"}
 MODEL_NAMES = {"hist_mean": "Frecuencia histórica (referencia)", "zero": "Sin información (50 %)",
                "logistic": "Regresión logística", "linear": "Regresión lineal", "xgboost": "XGBoost",
-               "lightgbm": "LightGBM"}
+               "lightgbm": "LightGBM",
+               "asia_shift": "Frecuencia histórica ajustada por la sesión asiática"}
+ASIA_SHIFT_TXT = ("Parte de la **frecuencia histórica de subidas** a este plazo y la desplaza según la **sesión "
+                  "asiática posterior al cierre de Nueva York**, descontada la parte que solo reacciona al día que ya "
+                  "ha cerrado y escalada por la volatilidad. Tiene un único parámetro y cambia la probabilidad poco "
+                  "(1,2 puntos de media).")
 
 
 @st.cache_data(ttl=300)
@@ -234,13 +239,19 @@ with tab_dash:
             st.markdown("#### Principales factores")
             factors = show.get("top_factors") or {}
             sel_f = factors.get("selected", []) if isinstance(factors, dict) else factors
-            if not sel_f:
+            if not sel_f and show.get("clf_model") == "asia_shift":
+                st.markdown(f"El modelo seleccionado para este plazo es **{model_label(show['clf_model'])}**. "
+                            + ASIA_SHIFT_TXT + " Hoy la sesión asiática no desplaza la estimación.")
+            elif not sel_f:
                 st.markdown(
                     f"El modelo seleccionado para este plazo es **{model_label(show['clf_model'])}**: en la "
                     "validación ningún modelo con variables mejoró de forma fiable a esta referencia, así que la "
                     "estimación se basa en la **frecuencia histórica de subidas** a este plazo y no depende de "
                     "factores concretos del mercado actual.")
             else:
+                if show.get("clf_model") == "asia_shift":
+                    st.markdown(f"El modelo seleccionado para este plazo es **{model_label(show['clf_model'])}**. "
+                                + ASIA_SHIFT_TXT)
                 st.markdown("".join(f'<div class="sp-factor"><span>{ui.esc(f["label"])}</span><span>empuja '
                                     f'<b>{f["direction"]}</b></span></div>' for f in sel_f), unsafe_allow_html=True)
             ch_f = factors.get("challenger", []) if isinstance(factors, dict) else []
@@ -458,6 +469,8 @@ with tab_perf:
                 if gi:
                     st.plotly_chart(ui.importance_chart(gi), config={"displayModeBar": False},
                                     key=f"imp_{hp}_{title}")
+                elif part.get("model") == "asia_shift":
+                    st.markdown(ASIA_SHIFT_TXT)
                 else:
                     st.markdown("Este modelo no usa variables (frecuencia histórica de subidas).")
 
@@ -469,7 +482,9 @@ with tab_method:
         "materias primas, bonos corporativos, sectores y calendario de la Reserva Federal.\n"
         "2. **Variables**: se calculan solo con información disponible al cierre de cada día (sin mirar al futuro).\n"
         "3. **Modelos**: para cada plazo se comparan referencias simples (frecuencia histórica, regresión "
-        "logística/lineal) con modelos de árboles (XGBoost, LightGBM).\n"
+        "logística/lineal) con modelos de árboles (XGBoost, LightGBM) y modelos que usan la sesión asiática "
+        "posterior al cierre de Nueva York. Un modelo avanzado solo sustituye a la referencia si su mejora es "
+        "estadísticamente significativa.\n"
         "4. **Validación walk-forward**: cada año se reentrena solo con el pasado y se predice el año siguiente. "
         "Los modelos se eligen con 2010-2020 y se confirman en 2021-hoy, un periodo que no se usó para decidir.\n"
         "5. **Calibración**: las probabilidades se ajustan con predicciones pasadas para que un 60 % signifique "

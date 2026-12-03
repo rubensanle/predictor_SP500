@@ -26,6 +26,16 @@ def _predict_one(part: dict, x: pd.DataFrame, task: str, data: pd.DataFrame | No
     return predict_part(part, x, task, data)
 
 
+def _factors(part: dict, x: pd.DataFrame) -> list[dict]:
+    """Principales factores de la predicción del modelo de dirección (vacío si no usa variables)."""
+    if part.get("adapter") is not None:
+        return top_factors(part["adapter"], x)
+    if part.get("model") == "asia_shift":
+        from src.models.asia_shift import factors
+        return factors(part, x)
+    return []
+
+
 def _prob(art_clf: dict, cal, x: pd.DataFrame) -> float:
     p = _predict_one(art_clf, x, "clf")
     if cal is not None:
@@ -85,7 +95,7 @@ def make_predictions(health: dict | None = None, now_utc: str | None = None,
             p_up = _prob(art["clf"], art["calibrator"], x)
             exp_ret = _predict_one(art["reg"], x, "reg")
             q = hm.get("residual_q10_q90") or [np.nan, np.nan]
-            factors = top_factors(art["clf"]["adapter"], x) if art["clf"].get("adapter") is not None else []
+            factors = _factors(art["clf"], x)
             rec.update({"prob_up": p_up, "prob_down": 1.0 - p_up, "expected_return": exp_ret,
                         "return_low": exp_ret + q[0], "return_high": exp_ret + q[1],
                         "top_factors": {"selected": factors, "challenger": []}, "status": "pending"})

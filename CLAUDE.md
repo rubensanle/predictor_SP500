@@ -14,6 +14,7 @@ conclusions so far (see `docs/IMPROVEMENT_EXPERIMENTS.md`):
 - Direction at h=1 beats the historical base rate only thanks to a **nowcast**: the Asian session that closes after the NY close.
 - Direction at 5/20/60 does not beat the base rate. Round 5 (pre-registered; 186 features, Optuna model zoo, regimes, online mixture) confirmed this; see `docs/ROUND5_REPORT.md`.
 - Round 6 (pre-registered research, `docs/ROUND6_REPORT.md`) confirmed it again and found method defects: unconstrained Platt inverts most series (the r5 AUC of 0.698 at 60 was an inversion artefact), regime effects flip sign between decades, and ALFRED first releases mix base years. Only magnitude targets at 5 sessions (mostly volatility) pass the rule for new informative outputs.
+- Round 7 (`docs/ROUND7_REPORT.md`): at h=5 the post-close Asian session, orthogonalised to the NY return of t and used as a one-parameter shift of the base rate, beats production (−0.36 % log loss 2010-2020, Holm p 0.0001, −0.34 % in test). **In production since 2026-12-02** as `asia_shift` (`src/models/asia_shift.py`), so the h=5 P(up) is now a nowcast like h=1 (every horizon was already deferred until the Asian session because the risk models use it). 20/60 still show no gain.
 - Risk outputs are reliably predictable.
 
 The code, docs and user-facing text are in Spanish.
@@ -40,9 +41,10 @@ $env:RUN_NETWORK_TESTS=1; .\.venv\Scripts\python.exe -m pytest tests/test_ingest
 ```
 
 Notes:
-- **Experiment stages, in order:** `tune → tune_b → tune_c → ablation → risk → final → round4 → report`. They are restartable because each persists its outputs in `reports/experiments/*.json` and `data/processed/backtest/*.parquet`. `report` alone takes about 10 minutes because of the block bootstrap.
+- **Experiment stages, in order:** `tune → tune_b → tune_c → ablation → risk → final → round4 → round7 → report` (`final` rewrites the OOS table, so `round4` and `round7` must run after it). They are restartable because each persists its outputs in `reports/experiments/*.json` and `data/processed/backtest/*.parquet`. `report` alone takes about 10 minutes because of the block bootstrap.
 - **Round 5 (h=5/20/60, `src/models/blocke.py`):** `r5_tune → r5_oos → r5_calmix → r5_evaluate` (or `--stage round5`; `--only <substring>` restricts tune/oos to matching candidate keys). Tuning keys live in `reports/experiments/round5_tuning.json` (delete a key to re-tune it); OOS in `data/processed/backtest/round5_oos.parquet` and `round5_final.parquet`. `r5_evaluate` applies the pre-registered rule of `docs/ROUND5_PREREGISTRATION.md`, then regenerates `reports/reliability_summary.json` and `docs/ROUND5_REPORT.md`.
 - **Round 6 (research only, `src/research/`, never imported by production):** `.\.venv\Scripts\python.exe -m scripts.run_round6 --stage <stage>` with stages `audit → pit → calib_tune → calib_eval → tune → lines_tune → decide → lines_eval → posthoc → figures → tracker`. Outputs go to `reports/experiments/round6/` (incl. `registry.jsonl`, exported to `docs/ROUND6_EXPERIMENT_TRACKER.csv`), `data/processed/backtest/round6_*.parquet` and `docs/figures/round6/`. `decide` verifies the SHA-256 of the frozen `finalists.json` recorded in `docs/ROUND6_PREREGISTRATION.md` Annex A; do not edit that file after decisions. ROUND6_* docs are hand-written from those JSONs.
+- **Round 7 (research only, `src/research/r7_nowcast.py`):** `.\.venv\Scripts\python.exe -m scripts.run_round7 --stage tune` then `--stage decide`. Tests whether the Asian-session nowcast, as a one-parameter shift of the base rate, improves h=5/20/60 (rules in `docs/ROUND7_PREREGISTRATION.md`; frozen `reports/experiments/round7/finalists.json` with its SHA-256 in Annex A).
 - **Console encoding:** when printing from ad-hoc `python -c` scripts, set `PYTHONIOENCODING=utf-8`, otherwise the Windows console crashes on non-ASCII characters.
 - **Secrets:** `.env` holds `FRED_API_KEY` and `SP500_PUBLISH=1`. It is loaded by `src/utils/config.py` and must never be printed or committed.
 - **Windows task:** `SP500-Predictor-Daily` runs Mon–Fri at 09:00 Madrid with WakeToRun. Re-register it with `scripts/register_windows_task.ps1`.
@@ -79,6 +81,7 @@ Configuration is the source of truth: `configs/config.yaml` (paths, windows, thr
   - `blockb.py`: combo, shrink, parsi_*, long_*, panel_*, hist_mean_long;
   - `blockc.py`: asia_*, dist, stack;
   - `blockd.py`: nowcast_dist, opinion_*;
+  - `asia_shift.py` (round 7, stage `round7`): asia_shift, h=5 clf only, `pred_none` only (no Platt). Production reimplementation of the r7 `orth_vol` variant; `tests/test_asia_shift.py` checks it matches `src/research/r7_nowcast.py`;
   - `blocke.py` (round 5, separate OOS file): r5_* finalists, zoo_* models (`src/models/zoo.py`), r5_zoo, r5_mix.
 - Candidate names in comparisons are `model` or `model+calibration`.
 - **Baselines** are `factory.BASELINES` (zero, hist_mean, hist_mean_long, logistic, linear). Linear baselines get the same data/feature sets as advanced models.
@@ -93,7 +96,7 @@ Configuration is the source of truth: `configs/config.yaml` (paths, windows, thr
 
 **Production.**
 - `src/models/production.train_production` writes `models/<version>/h{h}.joblib` + `metadata.json`, `models/registry.json` and `models/production.json`.
-- Candidate routing for training/prediction goes through `blockd.D_NAMES`, `blockc.C_NAMES`, `blockb.B_NAMES` or the standard `ModelAdapter`. Prediction uses `blockb.predict_part`.
+- Candidate routing for training/prediction goes through `blockd.D_NAMES`, `blockc.C_NAMES` (which also routes `asia_shift`), `blockb.B_NAMES` or the standard `ModelAdapter`. Prediction uses `blockb.predict_part`.
 - When adding a new candidate type, implement both `train_*_part` and the prediction branch, otherwise production breaks only if it gets selected.
 - Metadata goes through `_meta_clean`, which strips fitted objects recursively.
 

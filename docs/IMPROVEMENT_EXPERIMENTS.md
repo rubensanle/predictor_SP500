@@ -316,3 +316,19 @@ Vías pendientes:
 - el registro en vivo (la única validación limpia que queda);
 - datos de opciones detallados y flujos;
 - una fuente de beneficios más actual que Shiller, cuyas valoraciones llegan solo hasta marzo de 2026.
+
+## Rondas 6 y 7 (2-dic-2026): investigación preregistrada a 5, 20 y 60 sesiones
+
+Detalle en `ROUND6_REPORT.md` y `ROUND7_REPORT.md`. Resumen:
+- **Ronda 6:** ninguna mejora en dirección ni retorno. Encontró defectos de método: el Platt sin restricciones
+  invierte la mayoría de las series (el AUC de 0,698 a 60 sesiones de la ronda 5 era un artefacto de esa inversión),
+  los efectos de régimen cambian de signo entre décadas y las primeras publicaciones de ALFRED mezclan años base.
+- **Ronda 7: primera mejora a 5 sesiones.** La sesión asiática posterior al cierre de Nueva York, descontada su
+  reacción al retorno de t y escalada por la volatilidad, entra como desplazamiento de un único parámetro sobre la
+  frecuencia histórica. Resultados (`reports/experiments/round7/decision.json`):
+  - −0,36 % de log loss frente a la frecuencia histórica en 2010-2020, con p Holm de 0,0001;
+  - −0,34 % frente a producción en el test.
+
+  La selección estándar también lo elige (`models/selection.json`). **Está en producción desde el 2-dic-2026**
+  como `asia_shift`. Es una mejora pequeña: la probabilidad se mueve 1,2 puntos de media. A 20 y 60 sesiones sigue
+  sin haber mejora.

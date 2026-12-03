@@ -1,6 +1,6 @@
 # BASELINE_REPORT
 
-> Generado automáticamente por `python -m scripts.run_experiments --stage report` el 2026-12-02T10:47:35Z a partir de `data/processed/backtest/oos_predictions.parquet`. Las cifras son resultados reales fuera de muestra; no editar a mano.
+> Generado automáticamente por `python -m scripts.run_experiments --stage report` el 2026-12-02T23:03:53Z a partir de `data/processed/backtest/oos_predictions.parquet`. Las cifras son resultados reales fuera de muestra; no editar a mano.
 
 ## 1. Metodología
 
