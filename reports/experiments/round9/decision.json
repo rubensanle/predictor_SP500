@@ -1,0 +1,80 @@
+{
+  "generated_at_utc": "2026-12-03T11:37:47Z",
+  "sha256_finalists": "1221cb62c4780404922257a971a4daf794b6300f7eebf24873334190b36490ab",
+  "range60": {
+    "finalists": {
+      "r9_range_L": {
+        "protocol": "L",
+        "variant": "qr_all",
+        "decision_window": [
+          "1990-01-01",
+          "2020-12-31"
+        ],
+        "n": 7812,
+        "n_eff": 130,
+        "loss": 0.025909274970648728,
+        "best_baseline": "uncond_L",
+        "best_baseline_loss": 0.02665142264159015,
+        "pct_vs_best_baseline": -2.7846456113126417,
+        "dm_p": 0.19009754472632112,
+        "mde_pct": 5.904758091416687,
+        "decision_coverage": {
+          "coverage": 0.8453661034306196,
+          "below": 0.0985663082437276,
+          "above": 0.05606758832565284,
+          "mean_width": 0.18708425675183993
+        },
+        "reference_decision_coverage": {
+          "coverage": 0.8118279569892473,
+          "below": 0.10112647209421403,
+          "above": 0.08704557091653865,
+          "mean_width": 0.16952082980070332
+        },
+        "loss_2010_2020": 0.022536672022853994,
+        "production_loss_2010_2020": 0.023501319304777675,
+        "vs_production_2010_2020": {
+          "n": 2769,
+          "pinball": 0.022536672022853994,
+          "production_pinball": 0.023501319304777675,
+          "coverage": 0.8916576381365113,
+          "below": 0.07222824124232576,
+          "above": 0.03611412062116288,
+          "mean_width": 0.1807386828607996,
+          "production_coverage": 0.8165402672444926,
+          "pct_vs_production": -4.104651613016353
+        },
+        "test": {
+          "n": 1426,
+          "pinball": 0.022307989440903384,
+          "production_pinball": 0.02262664914574396,
+          "coverage": 0.8513323983169705,
+          "below": 0.07152875175315568,
+          "above": 0.07713884992987377,
+          "mean_width": 0.18185746846899467,
+          "production_coverage": 0.791023842917251,
+          "pct_vs_production": -1.4083380300282666
+        },
+        "cond5": true,
+        "dm_p_holm": 0.19009754472632112,
+        "dm_p_bonferroni_global": 0.5702926341789634,
+        "cond1": true,
+        "cond2": false,
+        "cond3": true
+      }
+    },
+    "eligible_1_3_5": [],
+    "test_veto": null,
+    "adopted": null,
+    "m_global": 3
+  },
+  "crash60": {
+    "finalists": {},
+    "adopted": null,
+    "note": "ningún candidato pasó el filtro"
+  },
+  "clf60": {
+    "finalists": {},
+    "adopted": null,
+    "note": "ningún candidato pasó el filtro"
+  }
+}

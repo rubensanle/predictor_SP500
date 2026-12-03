@@ -1,0 +1,12 @@
+{
+  "frozen_at_utc": "2026-12-03T11:37:10Z",
+  "range60": {
+    "r9_range_L": {
+      "protocol": "L",
+      "variant": "qr_all"
+    }
+  },
+  "crash60": {},
+  "clf60": {},
+  "sha256": "1221cb62c4780404922257a971a4daf794b6300f7eebf24873334190b36490ab"
+}
