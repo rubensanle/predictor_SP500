@@ -433,6 +433,10 @@ with tab_perf:
             vt = pd.DataFrame(rs["vol"][wl]["table"]).T[["n", "rmse_log", "r2_vs_ref", "r2_vs_hist", "corr", "dm_p"]]
             st.caption(f"Volatilidad futura — seleccionado `{rs['vol']['selected']}` (confianza {rs['vol']['confidence']}); "
                        f"referencia `{rs['vol'][wl]['ref']}`. R² > 0 = mejor que la referencia.")
+            if rs["vol"].get("adopted_by"):
+                st.caption(f"`{rs['vol']['selected']}` se adoptó por la regla preregistrada de una ronda de "
+                           f"investigación ({rs['vol']['adopted_by']}), validada con datos desde 1990; con la regla "
+                           f"general de este bloque se habría quedado `{rs['vol'].get('rule_selected')}`.")
             st.dataframe(vt.rename(columns={"n": "N", "rmse_log": "RMSE (log)", "r2_vs_ref": "R² vs ref",
                                             "r2_vs_hist": "R² vs media", "corr": "Correlación", "dm_p": "p-valor DM"})
                          .sort_values("RMSE (log)"))

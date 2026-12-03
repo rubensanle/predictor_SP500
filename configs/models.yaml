@@ -102,6 +102,18 @@ block_a:
   logistic_grid: {C: [0.001, 0.01, 0.1, 1.0]}
   xgboost_fixed: {learning_rate: 0.03, subsample: 0.8, colsample_bytree: 0.7, reg_lambda: 1.0, tree_method: hist}
   xgboost_grid: {max_depth: [2, 3], n_estimators: [100, 300], min_child_weight: [20, 100]}
+  # Ronda 8 (docs/ROUND8_REPORT.md): HAR de volatilidad realizada (sin VIX) entrenado desde 1955. Es el finalista
+  # congelado de la regla preregistrada (`r8_har_rv_L`): parámetros fijos, no se reajustan en la etapa 'risk'.
+  har_long:
+    horizons: [60]
+    features: [log_rv_5, log_rv_20, log_rv_60, log_rv_250]
+    params: {alpha: 100.0}
+    train_start: "1955-01-01"
+  # Adopciones por la regla preregistrada de una ronda de investigación, autorizadas por el usuario. Sustituyen a la
+  # regla de selección del bloque A solo en la salida indicada (objetivo -> horizonte).
+  adopted:
+    vol:
+      60: {model: har_long, by: "Ronda 8, regla preregistrada (docs/ROUND8_REPORT.md); autorizada el 2026-12-03"}
 
 # Ronda 3 (dirección): modelos solo-Asia, distribucional y stacking.
 block_c:

@@ -36,7 +36,7 @@ log = get_logger("run_experiments")
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--stage", choices=["tune", "tune_b", "tune_c", "ablation", "final", "round4", "round7", "risk",
+    ap.add_argument("--stage", choices=["tune", "tune_b", "tune_c", "ablation", "final", "round4", "round7", "round8", "risk",
                                         "report", "all",
                                         "r5_tune", "r5_oos", "r5_calmix", "r5_evaluate", "round5"],
                     default="all")
@@ -75,6 +75,9 @@ def main() -> int:
         elif st == "round7":
             from src.models import asia_shift
             asia_shift.stage_round7(data)
+        elif st == "round8":
+            from src.models import risk
+            risk.stage_round8(data)
         elif st == "r5_tune":
             from src.models import blocke
             blocke.stage_tune(data, args.only)

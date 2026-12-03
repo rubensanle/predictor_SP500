@@ -11,6 +11,10 @@ Para cada horizonte h ∈ {1, 5, 20, 60}:
 
 Mismo protocolo que el resto del sistema: walk-forward anual con purgado/embargo, ajuste 2000-2009,
 selección 2010-2020 (un candidato sustituye al baseline solo si mejora con p DM < 0,10) y test 2021-hoy.
+
+Excepción (`block_a.adopted` en models.yaml): una salida puede fijarse a un candidato que haya cumplido la regla
+preregistrada de una ronda de investigación, con autorización del usuario. Hoy, la volatilidad a 60 sesiones usa
+`har_long` (ronda 8): el HAR de volatilidad realizada sin VIX entrenado desde 1955, con parámetros congelados.
 """
 from __future__ import annotations
 
@@ -34,6 +38,7 @@ EPS = 1e-3
 VOL_BASELINES = {"hist_mean", "persistence"}
 CRASH_BASELINES = {"hist_mean"}
 RANGE_BASELINES = {"uncond"}
+HAR_LONG = "har_long"
 
 
 def acfg() -> dict:
@@ -53,10 +58,22 @@ def add_risk_columns(data: pd.DataFrame) -> pd.DataFrame:
         d[f"logvol_{h}"] = np.log(vol.clip(lower=floor))
         thr = float(acfg()["crash_thresholds"][h])
         d[f"crash_{h}"] = (d[f"ret_{h}"] < thr).astype(float).where(d[f"ret_{h}"].notna())
-    for n in (5, 20, 60):
-        d[f"log_rv_{n}"] = np.log(d[f"rv_{n}"].clip(lower=floor))
+    for n in (5, 20, 60, 250):
+        if f"rv_{n}" in d:
+            d[f"log_rv_{n}"] = np.log(d[f"rv_{n}"].clip(lower=floor))
     d["log_vix"] = np.log(d["vix_level"])
     return d
+
+
+def har_long_cfg() -> dict:
+    """HAR de volatilidad realizada entrenado desde 1955 (ronda 8): rasgos, parámetros e inicio congelados."""
+    return acfg()["har_long"]
+
+
+def adoption(target: str, h: int) -> dict | None:
+    """Candidato adoptado por la regla preregistrada de una ronda de investigación ({model, by}) o None."""
+    a = (acfg().get("adopted") or {}).get(target) or {}
+    return a.get(h) or a.get(str(h))
 
 
 def _grid(kind: str) -> list[dict]:
@@ -85,6 +102,10 @@ def _candidate_run(d, h, target, model, params, folds) -> pd.DataFrame:
         gap = (d[ycol] - d["log_rv_20"]).where(d.index >= pd.Timestamp(train_start))
         bias = gap.shift(h).expanding(min_periods=250).mean()  # sesgo medio con objetivos ya vencidos
         return _wrap(d, d["log_rv_20"] + bias, ycol, h, folds)
+    if model == HAR_LONG:
+        c = har_long_cfg()
+        return run_walk_forward(d, c["features"], h, task, "linear", c["params"], folds, target_col=ycol,
+                                train_start=c["train_start"])
     if model == "har":
         feats, base = acfg()["har_features"], "linear"
     elif model == "logit_vol":
@@ -157,7 +178,10 @@ def stage_risk(data: pd.DataFrame) -> dict:
     folds = yearly_folds(d.index, v["oos_start"])
     tuning, parts, rng_parts = {}, [], []
     for h in horizons():
-        for target, models in (("vol", ["hist_mean", "persistence", "har", "xgboost", "xgboost_asia"]),
+        vol_models = ["hist_mean", "persistence", "har", "xgboost", "xgboost_asia"]
+        if h in har_long_cfg()["horizons"]:
+            vol_models.append(HAR_LONG)  # parámetros congelados en la ronda 8: sin ajuste
+        for target, models in (("vol", vol_models),
                                ("crash", ["hist_mean", "logit_vol", "xgboost", "xgboost_asia"])):
             for model in models:
                 params = {}
@@ -181,6 +205,30 @@ def stage_risk(data: pd.DataFrame) -> dict:
     bt.mkdir(parents=True, exist_ok=True)
     write_parquet(long, bt / "risk_oos.parquet")
     write_json({"generated_at_utc": utc_now_str(), "best": tuning}, path("reports") / "experiments" / "risk_tuning.json")
+    summary = evaluate_risk(long)
+    from src.evaluation.risk_report import write_risk_report
+    write_risk_report(summary, long)
+    return summary
+
+
+def stage_round8(data: pd.DataFrame) -> dict:
+    """Añade `har_long` (ronda 8) al backtest de riesgo existente sin repetir el ajuste del resto y reevalúa.
+
+    Idempotente: sustituye las filas previas de `har_long`. La etapa 'risk' completa ya lo incluye."""
+    d = add_risk_columns(data)
+    v = get_config()["validation"]
+    folds = yearly_folds(d.index, v["oos_start"])
+    bt = path("data_processed") / "backtest" / "risk_oos.parquet"
+    long = read_parquet(bt)
+    long = long[long["model"] != HAR_LONG]
+    parts = [long]
+    for h in har_long_cfg()["horizons"]:
+        oos = _candidate_run(d, h, "vol", HAR_LONG, {}, folds)
+        oos["horizon"], oos["target"], oos["model"] = h, "vol", HAR_LONG
+        parts.append(oos.reset_index())
+        log.info("riesgo h=%d vol %s n=%d", h, HAR_LONG, len(oos))
+    long = pd.concat(parts, ignore_index=True)
+    write_parquet(long, bt)
     summary = evaluate_risk(long)
     from src.evaluation.risk_report import write_risk_report
     write_risk_report(summary, long)
@@ -245,6 +293,14 @@ def evaluate_risk(long: pd.DataFrame) -> dict:
             if tv[c]["mse_log"] < tv[ref]["mse_log"] and tv[c]["dm_p"] < max_p:
                 sel = c
                 break
+        res["rule_selected"] = sel
+        ad = adoption("vol", h)
+        if ad is not None:
+            if ad["model"] not in tv:
+                raise ValueError(f"Adopción vol h={h}: '{ad['model']}' no está en el backtest de riesgo "
+                                 "(ejecuta la etapa 'risk' o 'round8')")
+            sel = ad["model"]
+            res["adopted_by"] = ad["by"]
         res["selected"] = sel
         res["confidence"] = _confidence_vol(tv, res["test"]["table"], sel)
         hs["vol"] = res
@@ -356,6 +412,15 @@ def _train_part(d: pd.DataFrame, target: str, model: str, h: int) -> dict:
     if model == "persistence":
         return {**info, "bias": float((rows[ycol] - rows["log_rv_20"]).mean()), "features": ["log_rv_20"],
                 "adapter": None}
+    if model == HAR_LONG:
+        c = har_long_cfg()
+        rows = d[(d.index >= pd.Timestamp(c["train_start"])) & d[ycol].notna()]
+        adapter = ModelAdapter("linear", "reg", c["params"], seed=int(get_config()["project"]["seed"]),
+                               n_jobs=int(get_config()["project"].get("model_n_jobs", 4))).fit(rows[c["features"]],
+                                                                                              rows[ycol])
+        return {"model": model, "target": target, "n_train": int(len(rows)), "train_end": str(rows.index.max().date()),
+                "train_start": str(rows.index.min().date()), "params": c["params"], "features": c["features"],
+                "adapter": adapter}
     params = risk_tuning()[f"{target}|{model}|{h}"]["params"]
     if model == "har":
         feats, base = acfg()["har_features"], "linear"

@@ -1,0 +1,205 @@
+{
+  "generated_at_utc": "2026-12-03T10:45:19Z",
+  "sha256_finalists": "4fb417ee7d820f6823f523dccb4067de37acc44e729d5e416f9fc01ab501886e",
+  "vol60": {
+    "finalists": {
+      "r8_har_rv_L": {
+        "protocol": "L",
+        "variant": "rv4",
+        "alpha": 100.0,
+        "decision_window": [
+          "1990-01-01",
+          "2020-12-31"
+        ],
+        "n": 7812,
+        "n_eff": 130,
+        "loss": 0.11644590809011815,
+        "best_baseline": "persistence_L",
+        "best_baseline_loss": 0.17137831144594642,
+        "baseline_losses": {
+          "hist_mean_L": 0.22680799594895934,
+          "persistence_L": 0.17137831144594642
+        },
+        "pct_vs_best_baseline": -32.05329944749411,
+        "r2_vs_best_baseline": 0.3205329944749411,
+        "dm_p": 2.022498168940956e-09,
+        "mde_pct": 14.836640671015399,
+        "loss_2010_2020": 0.17605520196529853,
+        "production_loss_2010_2020": 0.20117302176965984,
+        "n_2010_2020": 2769,
+        "r2_vs_production_2010_2020": 0.1248568002976107,
+        "mz_slope_decision": 0.9571611125990521,
+        "test_pct_vs_reference": -32.73409959647681,
+        "test_dm_p_vs_reference": 0.029836603063787548,
+        "cond5": true,
+        "dm_p_holm": 2.022498168940956e-09,
+        "dm_p_bonferroni_global": 8.089992675763824e-09,
+        "cond1": true,
+        "cond2": true,
+        "cond3": true
+      }
+    },
+    "eligible_1_3_5": [
+      "r8_har_rv_L"
+    ],
+    "test_veto": {
+      "candidate": "r8_har_rv_L",
+      "n": 1426,
+      "test_loss": 0.09580840653090424,
+      "production_test_loss": 0.11012613115579627,
+      "pct": -13.001205503747915,
+      "passes": true
+    },
+    "adopted": "r8_har_rv_L",
+    "m_global": 4
+  },
+  "range60": {
+    "n": 7812,
+    "pinball": 0.025667048513546887,
+    "ref_pinball": 0.02665142264159015,
+    "pct_vs_reference": -3.6935143811314797,
+    "dm_p": 0.09386107227568297,
+    "coverage_decision": 0.8598310291858678,
+    "vs_production_2010_2020": {
+      "n": 2769,
+      "pinball": 0.023319500652771295,
+      "production_pinball": 0.023501319304777675,
+      "coverage": 0.879378837125316,
+      "production_coverage": 0.8165402672444926
+    },
+    "test": {
+      "n": 1426,
+      "pinball": 0.022493431544662778,
+      "production_pinball": 0.02262664914574396,
+      "coverage": 0.8478260869565217,
+      "production_coverage": 0.791023842917251
+    },
+    "cond1": true,
+    "cond2": true,
+    "cond3": true,
+    "cond5_coverage": false,
+    "test_veto_passes": true,
+    "adopted": false
+  },
+  "base60": {
+    "finalists": {
+      "r8_base_S": {
+        "protocol": "S",
+        "variant": "roll10",
+        "decision_window": [
+          "2010-01-01",
+          "2020-12-31"
+        ],
+        "n": 2769,
+        "n_eff": 46,
+        "loss": 0.5807907036004389,
+        "best_baseline": "r14:hist_mean",
+        "best_baseline_loss": 0.5729686507754399,
+        "baseline_losses": {
+          "zero": 0.6931471805599454,
+          "hist(in-fold)": 0.5732354247480793,
+          "r5:r5_logistic_rich": 0.5746437618311958,
+          "r14:hist_mean": 0.5729686507754399,
+          "r14:logistic": 0.574349910727627
+        },
+        "pct_vs_best_baseline": 1.3651798949930072,
+        "dm_p": 0.5281802937348337,
+        "pct_vs_direct_reference": 1.3180062721489971,
+        "dm_p_vs_direct_reference": 0.5335398679557284,
+        "mde_pct": 5.928939978552373,
+        "loss_2010_2020": 0.5807907036004389,
+        "production_loss_2010_2020": 0.5729686507754399,
+        "n_2010_2020": 2769,
+        "test_pct_vs_direct_reference": 1.7117997759434012,
+        "test_dm_p_vs_direct_reference": 0.69102245483351,
+        "ece_decision": 0.09726062930288287,
+        "production_ece_decision": 0.07646124038909186,
+        "ece_dates": [
+          "2010-01-04",
+          "2020-12-31"
+        ],
+        "cond5": false,
+        "dm_p_holm": 0.5281802937348337,
+        "dm_p_bonferroni_global": 1.0,
+        "cond1": false,
+        "cond2": false,
+        "cond3": false
+      }
+    },
+    "eligible_1_3_5": [],
+    "test_veto": null,
+    "adopted": null,
+    "m_global": 59
+  },
+  "now20": {
+    "finalists": {
+      "r8_now20_S": {
+        "protocol": "S",
+        "variant": "orth",
+        "decision_window": [
+          "2010-01-01",
+          "2020-12-31"
+        ],
+        "n": 2769,
+        "n_eff": 138,
+        "loss": 0.6338305663917406,
+        "best_baseline": "r5:r5_logistic_rich",
+        "best_baseline_loss": 0.6327516718542778,
+        "baseline_losses": {
+          "zero": 0.6931471805599454,
+          "hist(in-fold)": 0.6354519487641298,
+          "r5:r5_logistic_rich": 0.6327516718542778,
+          "r14:hist_mean": 0.6352890698872832,
+          "r14:logistic": 0.6344030522276863
+        },
+        "pct_vs_best_baseline": 0.17050836614955767,
+        "dm_p": 0.8839015380768944,
+        "pct_vs_direct_reference": -0.1554396271671199,
+        "dm_p_vs_direct_reference": 0.020300274444232214,
+        "mde_pct": 3.2461364933061003,
+        "loss_2010_2020": 0.6338305663917406,
+        "production_loss_2010_2020": 0.6344030522276863,
+        "n_2010_2020": 2769,
+        "test_pct_vs_direct_reference": -0.01888689002411681,
+        "test_dm_p_vs_direct_reference": 0.8639725786866368,
+        "cal_slope_decision": 0.34312911229506715,
+        "cond5": true,
+        "mean_abs_shift_pts": 0.8431988415011262,
+        "frac_days_shift_ge_5pts": 0.00577825929938606,
+        "coef_by_fold": {
+          "2010": 0.06947520459897051,
+          "2011": 0.07301723034731332,
+          "2012": 0.07004044796637213,
+          "2013": 0.06949624297483804,
+          "2014": 0.07205710911231598,
+          "2015": 0.07243385883192419,
+          "2016": 0.07562718775416319,
+          "2017": 0.07201527724322512,
+          "2018": 0.07238909574415918,
+          "2019": 0.07167122431689958,
+          "2020": 0.07013733543178212,
+          "2021": 0.07286567764317342,
+          "2022": 0.07042561165856427,
+          "2023": 0.0700444687381861,
+          "2024": 0.06929434103980746,
+          "2025": 0.06743459339820962,
+          "2026": 0.06878114755824036
+        },
+        "dm_p_holm": 0.8839015380768944,
+        "dm_p_bonferroni_global": 1.0,
+        "cond1": false,
+        "cond2": false,
+        "cond3": true
+      }
+    },
+    "eligible_1_3_5": [],
+    "test_veto": null,
+    "adopted": null,
+    "m_global": 58,
+    "check_logistic_vs_standard_backtest": {
+      "n": 4254,
+      "max_abs_diff": 0.002263817637340515,
+      "mean_abs_diff": 3.395820244157935e-06
+    }
+  }
+}

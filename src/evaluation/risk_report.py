@@ -46,13 +46,16 @@ def write_risk_report(summary: dict, long: pd.DataFrame) -> None:
          f"> Generado automáticamente por `python -m scripts.run_experiments --stage risk` el {utc_now_str()} a partir "
          "de `data/processed/backtest/risk_oos.parquet`. Cifras reales fuera de muestra.", "",
          "Protocolo idéntico al de la dirección: walk-forward anual con purgado/embargo, ajuste 2000-2009, selección "
-         "2010-2020 (un candidato sustituye al baseline solo si mejora con p DM < 0,10) y test 2021-hoy.", "",
+         "2010-2020 (un candidato sustituye al baseline solo si mejora con p DM < 0,10) y test 2021-hoy. "
+         "Excepción: las salidas marcadas con * se adoptaron por la regla preregistrada de una ronda de investigación "
+         "(ver notas).", "",
          "## Resumen de la selección", "",
          "| h | Volatilidad (confianza) | Caída fuerte (umbral, confianza) | Rango 80 % (confianza) |",
          "|---:|---|---|---|"]
     for h in horizons():
         hs = summary["horizons"][str(h)]
-        L.append(f"| {h} | `{hs['vol']['selected']}` ({hs['vol']['confidence']}) | `{hs['crash']['selected']}` "
+        star = r"\*" if hs["vol"].get("adopted_by") else ""
+        L.append(f"| {h} | `{hs['vol']['selected']}`{star} ({hs['vol']['confidence']}) | `{hs['crash']['selected']}` "
                  f"({thr[h]:.0%}, {hs['crash']['confidence']}) | `{hs['range']['selected']}` "
                  f"({hs['range']['confidence']}) |")
     for h in horizons():
@@ -91,7 +94,13 @@ def write_risk_report(summary: dict, long: pd.DataFrame) -> None:
             L.append("")
         _fig_vol(long, h, hs["vol"]["selected"], fig_dir / f"risk_vol_h{h}.png")
         L.append(f"![Volatilidad h={h}](../reports/figures/risk_vol_h{h}.png)")
-    L += ["", "## Notas", "",
+    L += ["", "## Notas", ""]
+    for h in horizons():
+        v = summary["horizons"][str(h)]["vol"]
+        if v.get("adopted_by"):
+            L.append(rf"- \* Volatilidad a {h} sesiones: `{v['selected']}` adoptado por {v['adopted_by']}. La regla del "
+                     f"bloque A habría elegido `{v.get('rule_selected')}`.")
+    L += [
           "- La volatilidad realizada a 1 sesión es |r|·√252: muy ruidosa; su R² es necesariamente bajo.",
           "- Una caída fuerte es un suceso poco frecuente: el log loss y el Brier están dominados por la tasa base; el "
           "AUC (con su IC por bloques) indica la capacidad de ordenar los días de mayor riesgo.",

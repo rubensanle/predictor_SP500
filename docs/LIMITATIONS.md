@@ -19,7 +19,10 @@
   anteriores, así que la prueba definitiva serán las predicciones en vivo.
 - **Riesgo**: la volatilidad, el rango y las caídas fuertes sí son predecibles a 1-20 sesiones, pero:
   - las caídas fuertes son raras, de modo que sus métricas descansan en pocos episodios (entre el 3 % y el 9 % de los días del test según el horizonte);
-  - a 60 sesiones nada supera a la referencia de forma significativa;
+  - a 60 sesiones, la volatilidad usa desde el 3-dic-2026 un HAR de volatilidad realizada entrenado desde 1955
+    (ronda 8, `ROUND8_REPORT.md`). Su ventaja está demostrada en 1990-2020, pero frente a la media histórica en
+    2010-2020 y en el test, por separado, la mejora (−12,5 % y −13 % de error) no es significativa: confianza Moderada.
+    El rango y la probabilidad de caída a 60 sesiones no superan a la referencia de forma demostrable;
   - una probabilidad de caída elevada no anticipa la dirección del mercado.
 - Los hiperparámetros óptimos están en el extremo de máxima regularización de la rejilla (árboles de 1 nivel,
   50 iteraciones; C = 1e-4; alpha = 1e5). Ampliar la rejilla en esa dirección solo acercaría los modelos a una

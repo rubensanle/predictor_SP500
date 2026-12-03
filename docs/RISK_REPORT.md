@@ -1,8 +1,8 @@
 # RISK_REPORT (bloque A: volatilidad, rango probable y caídas fuertes)
 
-> Generado automáticamente por `python -m scripts.run_experiments --stage risk` el 2026-12-01T23:08:47Z a partir de `data/processed/backtest/risk_oos.parquet`. Cifras reales fuera de muestra.
+> Generado automáticamente por `python -m scripts.run_experiments --stage risk` el 2026-12-03T11:01:02Z a partir de `data/processed/backtest/risk_oos.parquet`. Cifras reales fuera de muestra.
 
-Protocolo idéntico al de la dirección: walk-forward anual con purgado/embargo, ajuste 2000-2009, selección 2010-2020 (un candidato sustituye al baseline solo si mejora con p DM < 0,10) y test 2021-hoy.
+Protocolo idéntico al de la dirección: walk-forward anual con purgado/embargo, ajuste 2000-2009, selección 2010-2020 (un candidato sustituye al baseline solo si mejora con p DM < 0,10) y test 2021-hoy. Excepción: las salidas marcadas con * se adoptaron por la regla preregistrada de una ronda de investigación (ver notas).
 
 ## Resumen de la selección
 
@@ -11,7 +11,7 @@ Protocolo idéntico al de la dirección: walk-forward anual con purgado/embargo,
 | 1 | `xgboost` (Alta) | `xgboost_asia` (-2%, Alta) | `vol_scaled` (Alta) |
 | 5 | `xgboost_asia` (Alta) | `logit_vol` (-3%, Alta) | `vol_scaled` (Alta) |
 | 20 | `har` (Alta) | `hist_mean` (-5%, Baja) | `vol_scaled` (Alta) |
-| 60 | `hist_mean` (Baja) | `hist_mean` (-10%, Baja) | `uncond` (Moderada) |
+| 60 | `har_long`\* (Moderada) | `hist_mean` (-10%, Baja) | `uncond` (Moderada) |
 
 ## Horizonte 1 sesiones
 
@@ -188,6 +188,7 @@ Protocolo idéntico al de la dirección: walk-forward anual con purgado/embargo,
 | Candidato | N | RMSE (log) | R² vs ref | R² vs media | Correlación | p DM |
 |---|---:|---:|---:|---:|---:|---:|
 | har | 2769 | 0.4074 | 0.175 | 0.175 | 0.472 | 0.230 |
+| har_long | 2769 | 0.4196 | 0.125 | 0.125 | 0.413 | 0.384 |
 | xgboost | 2769 | 0.4353 | 0.058 | 0.058 | 0.286 | 0.569 |
 | xgboost_asia | 2769 | 0.4356 | 0.057 | 0.057 | 0.278 | 0.564 |
 | hist_mean | 2769 | 0.4485 | 0.000 | 0.000 | -0.110 | - |
@@ -198,6 +199,7 @@ Protocolo idéntico al de la dirección: walk-forward anual con purgado/embargo,
 | Candidato | N | RMSE (log) | R² vs ref | R² vs media | Correlación | p DM |
 |---|---:|---:|---:|---:|---:|---:|
 | har | 1425 | 0.2836 | 0.269 | 0.269 | 0.521 | 0.130 |
+| har_long | 1425 | 0.3093 | 0.131 | 0.131 | 0.402 | 0.443 |
 | xgboost_asia | 1425 | 0.3104 | 0.125 | 0.125 | 0.454 | 0.483 |
 | xgboost | 1425 | 0.3147 | 0.101 | 0.101 | 0.437 | 0.576 |
 | hist_mean | 1425 | 0.3318 | 0.000 | 0.000 | -0.398 | - |
@@ -239,6 +241,7 @@ Protocolo idéntico al de la dirección: walk-forward anual con purgado/embargo,
 
 ## Notas
 
+- \* Volatilidad a 60 sesiones: `har_long` adoptado por Ronda 8, regla preregistrada (docs/ROUND8_REPORT.md); autorizada el 2026-12-03. La regla del bloque A habría elegido `hist_mean`.
 - La volatilidad realizada a 1 sesión es |r|·√252: muy ruidosa; su R² es necesariamente bajo.
 - Una caída fuerte es un suceso poco frecuente: el log loss y el Brier están dominados por la tasa base; el AUC (con su IC por bloques) indica la capacidad de ordenar los días de mayor riesgo.
 - La cobertura del rango se evalúa con observaciones solapadas: con h = 60 hay pocas ventanas independientes en el test.

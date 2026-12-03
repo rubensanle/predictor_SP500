@@ -1,6 +1,6 @@
 # PROJECT_STATUS
 
-Registro del estado del proyecto por fases (actualizado el 2-dic-2026).
+Registro del estado del proyecto por fases (actualizado el 3-dic-2026).
 
 | Fase | Estado | Evidencia |
 |---|---|---|
@@ -13,10 +13,11 @@ Registro del estado del proyecto por fases (actualizado el 2-dic-2026).
 | G. Comparación y selección | Hecho | `docs/MODEL_COMPARISON_REPORT.md`, `models/selection.json` |
 | H. Registro histórico y explicabilidad | Hecho | `data/predictions/predictions.db`, SHAP/contribuciones lineales |
 | I. Aplicación web | Hecho y verificada en navegador (escritorio y móvil) | `app/streamlit_app.py` |
-| J. Automatización, tests, monitorización | Hecho | `scripts/run_daily.py`, 98 tests (97 sin red + 1 con descarga real), `docs/MONITORING.md` |
+| J. Automatización, tests, monitorización | Hecho | `scripts/run_daily.py`, 104 tests (103 sin red + 1 con descarga real), `docs/MONITORING.md` |
 | K. Despliegue y documentación | **Desplegado**: <https://predictor-sp500.streamlit.app> (modo público) | `docs/DEPLOYMENT.md`, `scripts/publish_artifacts.py` |
 | Mejora — Bloque A (riesgo) | Hecho y adoptado | `src/models/risk.py`, `docs/RISK_REPORT.md`: confianza Alta en 8 de 12 salidas |
 | Mejora — Bloque B (dirección) | Hecho; solo se adoptan las nuevas fuentes donde la validación las justifica | `src/models/blockb.py`, `docs/IMPROVEMENT_EXPERIMENTS.md` |
+| Mejora — Ronda 8 (20 y 60 sesiones, preregistrada) | Hecho: **la volatilidad a 60 sesiones cumple la regla** con un HAR de volatilidad realizada entrenado desde 1955 (`r8_har_rv_L`): −32,1 % de MSE frente a la persistencia en 1990-2020 (p Holm < 0,0001) y −13,0 % frente a la media histórica en el test. **En producción desde el 3-dic-2026** (`har_long` del bloque A, versión `v20261203-2e2e8480`, autorizado por el usuario; confianza Moderada). El rango escalado a 60 no se adopta (cobertura del 86 %); la frecuencia base móvil a 60 y el *nowcast* a 20 no mejoran | `src/research/r8.py`, `scripts/run_round8.py`, `docs/ROUND8_REPORT.md` |
 | Mejora — Ronda 7 (*nowcast* asiático a 5-60 sesiones, preregistrada) | Hecho: **a 5 sesiones la dirección supera a producción** (−0,36 % de log loss en 2010-2020, p Holm 0,0001; −0,34 % en el test) con la sesión asiática ortogonalizada como desplazamiento de un parámetro sobre la frecuencia histórica. Mejora pequeña (1,2 puntos de media). **En producción desde el 2-dic-2026** (`asia_shift`, versión `v20261202-d132a026`, autorizado por el usuario); la P(subida) a 5 sesiones pasa a ser un *nowcast*. A 20 y 60 sesiones, sin mejora | `src/research/r7_nowcast.py`, `src/models/asia_shift.py`, `scripts/run_round7.py`, `docs/ROUND7_REPORT.md` |
 | Mejora — Ronda 6 (5-60 sesiones, preregistrada) | Hecho: **sin mejora en dirección ni retorno**. Explica el AUC de 0,698 (inversión del Platt), descarta 12 calibradores, encuentra que los regímenes cambian de signo entre décadas y un error de cambios de base en ALFRED. Seis salidas de magnitud cumplen la regla para salidas informativas (pendientes de autorización) | `src/research/`, `scripts/run_round6.py`, `docs/ROUND6_REPORT.md`, `docs/ROUND6_FINAL_RECOMMENDATIONS.md` |
 | Mejora — Ronda 5 (5-60 sesiones, preregistrada) | Hecho: **sin mejora demostrable** con 186 variables, una docena de familias de modelos (Optuna), regímenes y mezcla online; añade evidencia histórica y calibración por régimen en la app | `src/models/blocke.py`, `src/models/zoo.py`, `src/evaluation/reliability.py`, `docs/ROUND5_REPORT.md` |
@@ -35,7 +36,11 @@ Registro del estado del proyecto por fases (actualizado el 2-dic-2026).
    - reingesta de la macro con las *vintages* completas de ALFRED.
 6. ~~Ronda 7: adoptar la dirección a 5 sesiones con el *nowcast* asiático~~: hecho el 2-dic-2026 (`docs/ROUND7_REPORT.md` §8).
 7. **Ronda 7, pendientes**: retorno esperado a 5 sesiones (cumple la regla pero depende de 2020; revisar con más datos
-   en vivo) y ronda 8 preregistrada (*nowcast* ortogonalizado a 1 sesión; ventana más corta para θ).
+   en vivo) y otra ronda preregistrada para el *nowcast* ortogonalizado a 1 sesión y una ventana más corta para θ.
+8. **Ronda 8 (20 y 60 sesiones), ejecutada el 3-dic-2026** (`docs/ROUND8_REPORT.md`):
+   - ~~adoptar la volatilidad a 60 sesiones de `r8_har_rv_L`~~: hecho el 3-dic-2026 (`har_long`, versión `v20261203-2e2e8480`);
+   - el HAR con VIX parece mejor *post hoc*, pero compararlo de forma limpia exige datos en vivo o un preregistro nuevo;
+   - la dirección a 20 y 60 sesiones queda cerrada con datos gratuitos.
 
 ## Pendiente técnico (mejoras posibles, no bloqueantes)
 
@@ -74,4 +79,6 @@ Registro del estado del proyecto por fases (actualizado el 2-dic-2026).
 | 2026-12-02 | Calibradores con pendiente ≥ 0 y condición 5 en la regla | El Platt sin restricción invierte 91 de 120 series y fabricó el AUC de 0,698 |
 | 2026-12-02 | Corrección ALFRED solo en investigación | 20 cambios de base en primeras publicaciones; impacto en producción ≤ 0,3 %; la corrección completa necesita *vintages* y autorización |
 | 2026-12-02 | Ronda 7: el *nowcast* asiático mejora la dirección a 5 sesiones | Cumple las cinco condiciones de la regla y el veto de test; placebo nulo; estable por años |
+| 2026-12-03 | Ronda 8: la volatilidad a 60 sesiones es predecible con historia desde 1955 | `r8_har_rv_L` cumple la regla (−32,1 % frente a la persistencia en 1990-2020, p Holm < 0,0001; −13,0 % frente a producción en el test); Rango a 60, frecuencia base a 60 y *nowcast* a 20: no |
+| 2026-12-03 | Volatilidad a 60 sesiones en producción con `har_long` (versión `v20261203-2e2e8480`) | Autorizado por el usuario; adopción explícita en `block_a.adopted`, porque la regla general del bloque A (solo 2010-2020) no tiene potencia a 60 sesiones |
 | 2026-12-02 | Adoptar `asia_shift` en la dirección a 5 sesiones (autorizado por el usuario) | La selección estándar lo elige también (p Holm 0,0015 entre 46 candidatos avanzados). La predicción a 5 sesiones ya se aplazaba hasta el cierre asiático por los modelos de riesgo |

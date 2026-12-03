@@ -65,7 +65,8 @@ gratuitos. La confianza en la dirección se mantiene **Baja** en los cuatro hori
 
 Se adopta **A + B, tal como lo decide el protocolo automático**:
 - **Riesgo (A):**
-  - volatilidad: XGBoost a 1 y 5 sesiones, HAR a 20 y media histórica a 60;
+  - volatilidad: XGBoost a 1 y 5 sesiones, HAR a 20 y media histórica a 60 (desde el 3-dic-2026, a 60 sesiones, HAR
+    de volatilidad realizada entrenado desde 1955: ronda 8, `ROUND8_REPORT.md`);
   - caída fuerte: XGBoost a 1 sesión, logística de volatilidad a 5 y frecuencia histórica a 20 y 60;
   - rango: condicionado a la volatilidad a 1, 5 y 20 sesiones e incondicional a 60.
 - **Dirección (B):**

@@ -1,0 +1,23 @@
+{
+  "frozen_at_utc": "2026-12-03T10:44:34Z",
+  "vol60": {
+    "r8_har_rv_L": {
+      "protocol": "L",
+      "variant": "rv4",
+      "alpha": 100.0
+    }
+  },
+  "base60": {
+    "r8_base_S": {
+      "protocol": "S",
+      "variant": "roll10"
+    }
+  },
+  "now20": {
+    "r8_now20_S": {
+      "protocol": "S",
+      "variant": "orth"
+    }
+  },
+  "sha256": "4fb417ee7d820f6823f523dccb4067de37acc44e729d5e416f9fc01ab501886e"
+}
