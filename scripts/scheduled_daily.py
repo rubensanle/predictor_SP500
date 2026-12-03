@@ -6,8 +6,18 @@ Uso:
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
-from scripts import publish_artifacts, run_daily
+# Con pythonw.exe (tarea programada sin ventana) no hay consola: stdout/stderr son None y cualquier print
+# fallaría. Se redirigen a un fichero de log.
+if sys.stdout is None or sys.stderr is None:
+    _log = Path(__file__).resolve().parents[1] / "logs" / "scheduled_daily.out"
+    _log.parent.mkdir(parents=True, exist_ok=True)
+    _fh = open(_log, "a", encoding="utf-8", buffering=1)  # noqa: SIM115 - abierto durante todo el proceso
+    sys.stdout = sys.stdout or _fh
+    sys.stderr = sys.stderr or _fh
+
+from scripts import publish_artifacts, run_daily  # noqa: E402
 
 
 def main() -> int:

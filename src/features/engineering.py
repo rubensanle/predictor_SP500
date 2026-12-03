@@ -349,7 +349,7 @@ def asia_features(asia: pd.DataFrame | None, index: pd.DatetimeIndex) -> pd.Data
         register(name, "asia_overnight", "Yahoo (índices asiáticos)",
                  f"log-retorno de {lab} en su primera sesión posterior al cierre de EE. UU. en t", "1 sesión",
                  f"Sesión asiática posterior al cierre ({lab})",
-                 availability="siguiente día laborable antes de las 09:00 de Madrid (no al cierre de t)",
+                 availability="siguiente día laborable, ejecución a las 11:30 de Madrid (no al cierre de t)",
                  missing="NaN si esa sesión no había cerrado a la hora de ejecución (festivos)")
         f[name] = asia[name].reindex(index) if asia is not None and name in asia.columns else np.nan
     return f

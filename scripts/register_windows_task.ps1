@@ -1,5 +1,5 @@
 # Registra la tarea programada de Windows "SP500-Predictor-Daily":
-#   - lunes a viernes a las 09:00 (hora local, Madrid ~ 03:00 en Nueva York): los datos de la sesión anterior
+#   - lunes a viernes a las 11:30 (hora local, Madrid ~ 05:30 en Nueva York): los datos de la sesión anterior
 #     ya están publicados (Cboe publica el VIX después de las 17:30 ET), ya han cerrado Tokio, Sídney y Seúl
 #     (sesión asiática usada por el modelo a 1 sesión) y aún no ha abierto la siguiente sesión de Nueva York.
 #     El lunes procesa el cierre del viernes.
@@ -9,9 +9,11 @@
 # Uso:      powershell -ExecutionPolicy Bypass -File scripts\register_windows_task.ps1
 # Eliminar: Unregister-ScheduledTask -TaskName "SP500-Predictor-Daily" -Confirm:$false
 $project = Split-Path -Parent $PSScriptRoot
-$python = Join-Path $project ".venv\Scripts\python.exe"
+# pythonw.exe: sin ventana de consola (cerrarla mataba el proceso a mitad de ejecución). La salida va a
+# logs\scheduled_daily.out y logs\pipeline.log.
+$python = Join-Path $project ".venv\Scripts\pythonw.exe"
 $action = New-ScheduledTaskAction -Execute $python -Argument "-m scripts.scheduled_daily" -WorkingDirectory $project
-$trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Tuesday, Wednesday, Thursday, Friday -At 09:00
+$trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Tuesday, Wednesday, Thursday, Friday -At 11:30
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -WakeToRun -ExecutionTimeLimit (New-TimeSpan -Hours 1) `
     -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 Register-ScheduledTask -TaskName "SP500-Predictor-Daily" -Action $action -Trigger $trigger -Settings $settings `

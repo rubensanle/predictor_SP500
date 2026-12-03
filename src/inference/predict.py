@@ -48,7 +48,7 @@ def make_predictions(health: dict | None = None, now_utc: str | None = None,
     """Calcula las predicciones de los 4 horizontes para la última fila del dataset.
 
     Si un horizonte usa la sesión asiática posterior al cierre (nowcast) y esta aún no está disponible, la
-    predicción se marca 'deferred' y NO se registra: la ejecución de las 09:00 la registrará con la
+    predicción se marca 'deferred' y NO se registra: la ejecución programada (11:30) la registrará con la
     información completa (el registro no admite duplicados por fecha, horizonte y versión).
     """
     data = load_dataset()

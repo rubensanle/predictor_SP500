@@ -51,7 +51,7 @@ Notes:
 - **Round 8 (research only, `src/research/r8.py`):** `.\.venv\Scripts\python.exe -m scripts.run_round8 --stage tune`, then `--stage decide`, then `--stage posthoc` (post hoc checks never decide). Lines: 60-day vol with protocol L (+ range H8-1b), rolling/EWM base rate at 60, Asian nowcast on the production logistic at 20. Rules in `docs/ROUND8_PREREGISTRATION.md`; frozen `reports/experiments/round8/finalists.json` with its SHA-256 in Annex A; decision in `reports/experiments/round8/decision.json` and `data/processed/backtest/round8_eval.parquet`.
 - **Console encoding:** when printing from ad-hoc `python -c` scripts, set `PYTHONIOENCODING=utf-8`, otherwise the Windows console crashes on non-ASCII characters.
 - **Secrets:** `.env` holds `FRED_API_KEY` and `SP500_PUBLISH=1`. It is loaded by `src/utils/config.py` and must never be printed or committed.
-- **Windows task:** `SP500-Predictor-Daily` runs Mon–Fri at 09:00 Madrid with WakeToRun. Re-register it with `scripts/register_windows_task.ps1`.
+- **Windows task:** `SP500-Predictor-Daily` runs Mon–Fri at 11:30 Madrid (pythonw.exe, no console window) with WakeToRun. Re-register it with `scripts/register_windows_task.ps1`.
 
 ## Architecture (big picture)
 

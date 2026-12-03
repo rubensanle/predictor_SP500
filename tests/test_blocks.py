@@ -113,7 +113,7 @@ def test_registry_migration_adds_columns(tmp_path):
 
 def test_asia_overnight_uses_next_session_only_if_closed_before_run(tmp_path, monkeypatch):
     """Para el cierre de EE. UU. en t se usa la primera sesión asiática POSTERIOR a t, solo si cerró antes de la
-    ejecución del flujo (siguiente día laborable a las 09:00 de Madrid)."""
+    ejecución del flujo (siguiente día laborable, 11:30 de Madrid)."""
     from src.preprocessing import clean
     monkeypatch.setattr(clean, "get_sources", lambda: {"asia_overnight": {"markets": {"N225": "06:30"}}})
     idx = pd.DatetimeIndex(pd.to_datetime(["2024-01-04", "2024-01-05", "2024-01-08"]))  # jue, vie, lun

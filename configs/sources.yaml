@@ -155,11 +155,11 @@ livingston:
   max_retries: 3
   backoff_seconds: 5
 
-# Mercados asiáticos que cierran ANTES de la ejecución del flujo diario (09:00 de Madrid, antes de la apertura
+# Mercados asiáticos que cierran ANTES de la ejecución del flujo diario (11:30 de Madrid, antes de la apertura
 # de Nueva York): su sesión posterior al cierre de EE. UU. es información disponible en el momento de predecir.
 asia_overnight:
   markets: {N225: "06:30", ASX: "06:10", KS11: "06:40"}   # hora de cierre en UTC (aprox., sin DST relevante)
-  run_time_utc: "07:00"                                    # 09:00 Madrid en verano; en invierno 08:00 UTC
+  run_time_utc: "09:30"                                    # 11:30 Madrid en verano; en invierno 10:30 UTC
 
 fomc:
   # Calendario de reuniones programadas del FOMC (federalreserve.gov). Fechas conocidas de antemano.

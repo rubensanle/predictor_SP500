@@ -233,7 +233,7 @@ def _asia_overnight(panel_index: pd.DatetimeIndex, intl_dir) -> tuple[pd.DataFra
     """Retorno de cada mercado asiático en su primera sesión POSTERIOR al cierre de EE. UU. en t.
 
     Solo se usa si esa sesión cerró antes de la ejecución del flujo diario (siguiente día laborable a las
-    09:00 de Madrid): el dato está disponible en el momento de predecir, pero NO al cierre de t. Las
+    11:30 de Madrid): el dato está disponible en el momento de predecir, pero NO al cierre de t. Las
     predicciones que lo usan son, por tanto, estimaciones hechas antes de la apertura de Nueva York.
     """
     markets = get_sources().get("asia_overnight", {}).get("markets", {})

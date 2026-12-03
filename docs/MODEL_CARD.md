@@ -8,7 +8,7 @@
 | Usuarios | Persona no técnica que consulta una app web; no ejecuta operaciones ni recibe recomendaciones |
 | Fuera de alcance | Órdenes, gestión de carteras, recomendaciones personalizadas, garantías de rentabilidad |
 | Versión de producción | Ver `models/production.json` (`v20261201-38350da5`, datos hasta el 1-dic-2026) |
-| Momento de la predicción | Siguiente día laborable a las 09:00 de Madrid, antes de la apertura de Nueva York y tras el cierre asiático (*nowcast*) |
+| Momento de la predicción | Siguiente día laborable a las 11:30 de Madrid, antes de la apertura de Nueva York y tras el cierre asiático (*nowcast*) |
 | Objetivo de dirección | R(t,h) = P(t+h)/P(t) − 1 con P = cierre de ^GSPC; "sube" si R > 0; R = 0 cuenta como "no sube" |
 | Objetivos de riesgo | Volatilidad realizada en t+1..t+h; rango de cuantiles 10-90 % de R(t,h); caída fuerte = R(t,h) < −2 / −3 / −5 / −10 % |
 | Selección | Solo con la validación 2010-2020; el test 2021-2026 no interviene en las decisiones |

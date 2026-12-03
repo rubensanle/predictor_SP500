@@ -99,7 +99,7 @@
 
 ## 4. Operación y despliegue
 
-- Si el equipo está suspendido a las 09:00, la tarea se ejecuta al despertarlo (2-dic-2026: a las 11:26). Si eso
+- Si el equipo está suspendido a la hora programada (11:30 desde el 4-dic-2026; antes, 09:00), la tarea se ejecuta al despertarlo (2-dic-2026: a las 11:26). Si eso
   ocurre tras la apertura de Nueva York, la predicción a 1 sesión se registra como no válida (no sería ex ante) y
   el resto lleva un aviso. Desde el 2-dic-2026 la tarea despierta el equipo (WakeToRun) **solo si está enchufado**:
   el plan de energía permite los temporizadores de reactivación con corriente alterna y no con batería. Con

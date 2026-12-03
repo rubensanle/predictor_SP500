@@ -1,6 +1,6 @@
 # Sistema predictivo del S&P 500 (versión A)
 
-**App en vivo:** <https://predictor-sp500.streamlit.app> · actualización diaria automática (lunes a viernes, 09:00 de Madrid)
+**App en vivo:** <https://predictor-sp500.streamlit.app> · actualización diaria automática (lunes a viernes, 11:30 de Madrid)
 
 Aplicación web **informativa y experimental** que estima, para 1, 5, 20 y 60 sesiones bursátiles, la
 probabilidad de subida/bajada del S&P 500, su retorno esperado y su **riesgo** (volatilidad esperada, rango

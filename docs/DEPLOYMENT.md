@@ -3,7 +3,7 @@
 > **Estado (2-dic-2026): desplegado.**
 > - App pública: <https://predictor-sp500.streamlit.app> (Streamlit Community Cloud, Python 3.12, `app/streamlit_app.py`).
 > - Código: <https://github.com/rubensanle/predictor_SP500> (público, para portfolio).
-> - Cálculo diario en local: tarea de Windows `SP500-Predictor-Daily`, de lunes a viernes a las 09:00
+> - Cálculo diario en local: tarea de Windows `SP500-Predictor-Daily`, de lunes a viernes a las 11:30 (sin ventana: `pythonw.exe`)
 >   (`scripts/scheduled_daily.py`: flujo diario + publicación de artefactos). Despierta el equipo si está en
 >   suspensión y enchufado (WakeToRun + «Permitir temporizadores de reactivación» solo con corriente alterna en el
 >   plan de energía: `powercfg /setacvalueindex SCHEME_CURRENT SUB_SLEEP RTCWAKE 1`).
@@ -14,7 +14,7 @@
 ## 0. Arquitectura del despliegue actual
 
 ```
-Windows (tarea 09:00 L-V) ── run_daily (ingesta, features, salud, predicción, evaluación)
+Windows (tarea 11:30 L-V) ── run_daily (ingesta, features, salud, predicción, evaluación)
         └── publish_artifacts ── git push (solo artefactos propios) ──► GitHub (público) ──► Streamlit Cloud
 ```
 
@@ -41,7 +41,7 @@ cd C:\Users\34620\Desktop\predictorSP500
 .\.venv\Scripts\python.exe -m uvicorn src.api.main:app --port 8000  # API opcional: http://localhost:8000/docs
 ```
 
-Actualización diaria: `python -m scripts.scheduled_daily` (o `run_daily` sin publicar) **a las 09:00 de Madrid,
+Actualización diaria: `python -m scripts.scheduled_daily` (o `run_daily` sin publicar) **a las 11:30 de Madrid,
 antes de la apertura de Nueva York y después del cierre de Tokio, Sídney y Seúl** (sesión asiática usada a
 1 sesión), cuando ya están publicados todos los datos de la sesión anterior. El VIX de Cboe no estaba
 disponible a las 17:30 ET del 1-dic-2026. Si se ejecuta antes, el sistema avisa y repite la descarga en la
