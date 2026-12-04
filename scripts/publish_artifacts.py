@@ -38,7 +38,15 @@ ARTIFACTS = [
 
 
 def _git(*args: str, check: bool = True) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", *args], cwd=PROJECT_ROOT, capture_output=True, text=True, check=check)
+    """Ejecuta git sin consola ni interacción.
+
+    Desde la tarea programada (pythonw.exe, sin consola) Windows crearía una consola nueva para git y el proceso
+    terminaba con 0xC000013A a mitad del commit: se lanza con CREATE_NO_WINDOW, sin stdin y sin prompts.
+    """
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if sys.platform == "win32" else 0
+    return subprocess.run(["git", *args], cwd=PROJECT_ROOT, capture_output=True, text=True, check=check,
+                          stdin=subprocess.DEVNULL, env=env, creationflags=flags)
 
 
 def publish() -> int:
@@ -58,7 +66,10 @@ def publish() -> int:
     if _git("diff", "--cached", "--quiet", check=False).returncode == 0:
         log.info("Sin cambios en los artefactos publicados")
         return 0
-    _git("commit", "-m", f"daily: artefactos {utc_now_str()}")
+    res = _git("commit", "-m", f"daily: artefactos {utc_now_str()}", check=False)
+    if res.returncode != 0:
+        log.error("git commit falló (código %s): %s", res.returncode, (res.stderr or res.stdout).strip()[:300])
+        return 1
     res = _git("push", "origin", "HEAD", check=False)
     if res.returncode != 0:
         log.error("git push falló: %s", res.stderr.strip()[:300])
