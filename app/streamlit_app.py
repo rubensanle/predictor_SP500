@@ -309,11 +309,12 @@ with tab_hist:
         st.info("Aún no hay predicciones registradas.")
     else:
         hsel = st.selectbox("Horizonte", horizons(), format_func=lambda x: service.HORIZON_UI[x], key="hist_h")
-        p = preds[preds["horizon"] == hsel].sort_values("as_of_date", ascending=False)
-        ev = p[p["status"] == "evaluated"]
+        p = preds[preds["horizon"] == hsel].sort_values(["as_of_date", "created_at_utc"], ascending=False)
+        off = p["official"] if "official" in p else pd.Series(True, index=p.index)
+        ev = p[(p["status"] == "evaluated") & off]
         c1, c2, c3 = st.columns(3)
-        c1.metric("Evaluadas", len(ev))
-        c2.metric("Pendientes", int((p["status"] == "pending").sum()))
+        c1.metric("Evaluadas", len(ev), help="Solo la predicción oficial de cada día: la última válida emitida.")
+        c2.metric("Pendientes", int(((p["status"] == "pending") & off).sum()))
         c3.metric("Acierto direccional (evaluadas)", ui.pct(ev["direction_correct"].mean(), 1) if len(ev) else "—")
         show_cols = {"as_of_date": "Fecha", "target_date": "Vence", "reference_price": "Precio ref.",
                      "prob_up": "P(subida)", "expected_return": "Retorno esperado", "status": "Estado",
@@ -321,6 +322,7 @@ with tab_hist:
         t = p[list(show_cols)].rename(columns=show_cols).copy()
         t["Estado"] = t["Estado"].map({"pending": "Pendiente", "evaluated": "Evaluada", "invalid": "No válida"})
         t["¿Acertó?"] = t["¿Acertó?"].map({1: "Sí", 0: "No"}).fillna("—")
+        t["Oficial"] = off.map({True: "Sí", False: "No (sustituida)"}).values
         st.dataframe(t, hide_index=True, column_config={
             "P(subida)": st.column_config.NumberColumn(format="percent"),
             "Retorno esperado": st.column_config.NumberColumn(format="percent"),

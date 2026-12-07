@@ -46,3 +46,20 @@ def test_freshness_critical_blocks(monkeypatch):
     assert checks[0]["status"] == "critical" and checks[0]["details"]["lag"] >= 2
     ok = health.check_freshness(now_utc=pd.Timestamp("2024-01-02 23:00", tz="UTC"))
     assert ok[0]["status"] == "ok"
+
+
+def test_official_prediction_one_per_day(tmp_path):
+    """Si el mismo día se emiten varias predicciones (otra versión, o con más datos), solo cuenta la última válida."""
+    from src.inference.registry import official_mask
+    reg = PredictionRegistry(tmp_path / "p.db")
+    reg.insert({**_rec("2024-01-02", 1, 0.40, version="v1"), "created_at_utc": "2024-01-02T22:00:00Z"})
+    reg.insert({**_rec("2024-01-02", 1, 0.70, version="v2"), "created_at_utc": "2024-01-03T10:00:00Z"})
+    reg.insert({**_rec("2024-01-02", 1, 0.10, version="v3"), "created_at_utc": "2024-01-03T16:00:00Z",
+                "status": "invalid", "invalid_reason": "tras la apertura"})
+    close = pd.Series([100.0, 101.0], index=pd.to_datetime(["2024-01-02", "2024-01-03"]))
+    reg.update_matured(close)
+    df = reg.frame()
+    off = official_mask(df)
+    assert df.loc[off, "model_version"].tolist() == ["v2"]  # la última válida; la inválida no cuenta
+    live = reg.live_metrics()
+    assert live[1]["n_evaluated"] == 1 and live[1]["accuracy"] == 1.0 and live[1]["n_superseded"] == 1

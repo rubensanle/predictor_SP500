@@ -160,8 +160,13 @@ class PredictionRegistry:
         return n
 
     def live_metrics(self) -> dict[int, dict]:
-        """Métricas SOLO sobre predicciones evaluadas (las pendientes se excluyen)."""
-        df = self.frame(status="evaluated")
+        """Métricas SOLO sobre predicciones OFICIALES evaluadas (una por fecha y horizonte; las pendientes y las
+        sustituidas por una versión posterior del mismo día se excluyen)."""
+        allp = self.frame()
+        if allp.empty:
+            return {}
+        allp["official"] = official_mask(allp)
+        df = allp[(allp["status"] == "evaluated") & allp["official"]]
         out = {}
         for h, g in df.groupby("horizon"):
             y = (g["realized_return"] > 0).astype(float).values
@@ -179,8 +184,24 @@ class PredictionRegistry:
                                   else None),
                 "first": str(g["as_of_date"].min()), "last": str(g["as_of_date"].max()),
             }
-        counts = self.frame()
-        for h, g in counts.groupby("horizon"):
-            out.setdefault(int(h), {})["n_pending"] = int((g["status"] == "pending").sum())
+        for h, g in allp.groupby("horizon"):
+            out.setdefault(int(h), {})["n_pending"] = int(((g["status"] == "pending") & g["official"]).sum())
             out[int(h)]["n_invalid"] = int((g["status"] == "invalid").sum())
+            out[int(h)]["n_superseded"] = int(((g["status"] != "invalid") & ~g["official"]).sum())
         return out
+
+
+def official_mask(df: pd.DataFrame) -> pd.Series:
+    """Predicción oficial: por (fecha, horizonte), la última NO inválida emitida.
+
+    Si el mismo día se emitió más de una (p. ej. de noche sin la sesión asiática y por la mañana con ella, o tras
+    cambiar de versión del modelo), cuenta la más informada. Todas son anteriores a la apertura de la sesión
+    objetivo, porque las emitidas después se registran como inválidas. Las demás quedan para auditoría.
+    """
+    out = pd.Series(False, index=df.index)
+    valid = df[df["status"] != "invalid"]
+    if valid.empty:
+        return out
+    last = valid.sort_values("created_at_utc").groupby(["as_of_date", "horizon"]).tail(1).index
+    out.loc[last] = True
+    return out

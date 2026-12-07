@@ -34,6 +34,9 @@ ARTIFACTS = [
     "models/production.json",
     "models/registry.json",
     "models/selection.json",
+    # Informes de calidad y de variables: se regeneran en cada ejecución (solo estadísticas agregadas).
+    "docs/DATA_QUALITY_REPORT.md",
+    "docs/FEATURES_DOCUMENTATION.md",
 ]
 
 

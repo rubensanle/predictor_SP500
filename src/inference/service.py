@@ -31,8 +31,10 @@ def predictions_frame() -> pd.DataFrame:
     except Exception:  # noqa: BLE001
         return pd.DataFrame()
     if not df.empty:
+        from src.inference.registry import official_mask
         df["top_factors"] = df["top_factors"].map(_loads)
         df["warnings"] = df["warnings"].map(_loads)
+        df["official"] = official_mask(df)
     return df
 
 
