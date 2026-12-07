@@ -114,6 +114,97 @@ def backtest_chart(bt: pd.DataFrame, title: str) -> go.Figure:
     return fig
 
 
+def _live_frame(p: pd.DataFrame) -> pd.DataFrame:
+    d = p.copy()
+    d["target"] = pd.to_datetime(d["target_date"])
+    d["as_of"] = pd.to_datetime(d["as_of_date"])
+    return d.sort_values("target")
+
+
+# Sin huecos de fin de semana en el eje temporal (las predicciones vencen en sesiones bursátiles).
+_WEEKENDS = [dict(bounds=["sat", "mon"])]
+
+
+def live_return_chart(p: pd.DataFrame) -> go.Figure:
+    """Predicciones oficiales registradas: retorno esperado y rango del 80 % frente al retorno real.
+
+    Cada punto se sitúa en la fecha en que vence la predicción (cuando se conoce el resultado).
+    """
+    d = _live_frame(p)
+    fig = go.Figure()
+    band = d.dropna(subset=["return_low", "return_high"])
+    if not band.empty:
+        fig.add_trace(go.Scatter(x=band["target"], y=band["return_high"], mode="lines", line=dict(width=0),
+                                 hoverinfo="skip", showlegend=False))
+        fig.add_trace(go.Scatter(x=band["target"], y=band["return_low"], mode="lines", line=dict(width=0),
+                                 fill="tonexty", fillcolor="rgba(42,111,151,0.15)", name="Rango probable (80 %)",
+                                 hoverinfo="skip"))
+    fig.add_trace(go.Scatter(
+        x=d["target"], y=d["expected_return"], mode="lines+markers", name="Retorno esperado",
+        line=dict(color=ACCENT, width=1.5, dash="dot"), marker=dict(size=6),
+        customdata=d["as_of"].dt.strftime("%d/%m/%Y"),
+        hovertemplate="Vence %{x|%d/%m/%Y}<br>Esperado %{y:.2%}<br>Emitida con el cierre del %{customdata}<extra></extra>"))
+    ev = d[d["status"] == "evaluated"]
+    if not ev.empty:
+        inside = ev["in_range"].fillna(1).astype(int) == 1
+        for mask, name, color in ((inside, "Real (dentro del rango)", UP), (~inside, "Real (fuera del rango)", DOWN)):
+            sub = ev[mask]
+            if sub.empty:
+                continue
+            fig.add_trace(go.Scatter(
+                x=sub["target"], y=sub["realized_return"], mode="markers", name=name,
+                marker=dict(color=color, size=11, symbol="diamond", line=dict(color="white", width=1)),
+                hovertemplate="Cierre del %{x|%d/%m/%Y}<br>Real %{y:.2%}<extra></extra>"))
+    pend = d[d["status"] == "pending"]
+    if not pend.empty:
+        fig.add_trace(go.Scatter(
+            x=pend["target"], y=pend["expected_return"], mode="markers", name="Pendiente de vencer",
+            marker=dict(color="rgba(0,0,0,0)", size=11, line=dict(color=NEUTRAL, width=1.5)),
+            hovertemplate="Vence %{x|%d/%m/%Y}<br>Aún sin resultado<extra></extra>"))
+    fig.add_hline(y=0, line=dict(color="#aaa", width=1))
+    fig.update_layout(height=330, margin=dict(l=10, r=10, t=10, b=10), yaxis=dict(tickformat=".1%",
+                      title="Retorno del periodo"), legend=dict(orientation="h", y=-0.22), hovermode="closest")
+    fig.update_xaxes(rangebreaks=_WEEKENDS)
+    return fig
+
+
+def live_prob_chart(p: pd.DataFrame) -> go.Figure:
+    """Probabilidad de subida emitida frente a lo que ocurrió, con el acierto direccional acumulado."""
+    d = _live_frame(p)
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(
+        x=d["target"], y=d["prob_up"], mode="lines", name="P(subida) emitida", line=dict(color=ACCENT, width=1.5),
+        hoverinfo="skip"))
+    evaluated = d["status"] == "evaluated"
+    groups = [
+        (evaluated & (d["realized_return"] > 0), "Subió", UP, "triangle-up"),
+        (evaluated & (d["realized_return"] <= 0), "Bajó (o sin cambio)", DOWN, "triangle-down"),
+        (d["status"] == "pending", "Pendiente", NEUTRAL, "circle-open"),
+    ]
+    for mask, name, color, symbol in groups:
+        sub = d[mask]
+        if sub.empty:
+            continue
+        fig.add_trace(go.Scatter(
+            x=sub["target"], y=sub["prob_up"], mode="markers", name=name,
+            marker=dict(color=color, size=12, symbol=symbol),
+            customdata=sub["as_of"].dt.strftime("%d/%m/%Y"),
+            hovertemplate="Vence %{x|%d/%m/%Y}<br>P(subida) %{y:.1%}<br>Emitida con el cierre del %{customdata}"
+                          "<extra>" + name + "</extra>"))
+    ev = d[d["status"] == "evaluated"]
+    if len(ev):
+        acc = ev["direction_correct"].astype(float).expanding().mean()
+        fig.add_trace(go.Scatter(x=ev["target"], y=acc, mode="lines", name="Acierto acumulado",
+                                 line=dict(color=UP, width=1.5, dash="dash"),
+                                 hovertemplate="Acierto acumulado %{y:.0%}<extra></extra>"))
+    fig.add_hline(y=0.5, line=dict(color="#aaa", width=1))
+    fig.update_layout(height=330, margin=dict(l=10, r=10, t=10, b=10),
+                      yaxis=dict(tickformat=".0%", range=[0, 1], title="Probabilidad / acierto"),
+                      legend=dict(orientation="h", y=-0.22), hovermode="closest")
+    fig.update_xaxes(rangebreaks=_WEEKENDS)
+    return fig
+
+
 def importance_chart(gi: list[dict], top: int = 10) -> go.Figure:
     d = pd.DataFrame(gi).head(top).iloc[::-1]
     fig = go.Figure(go.Bar(x=d["share"], y=d["label"], orientation="h", marker_color=ACCENT,

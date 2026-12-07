@@ -96,3 +96,18 @@ def test_prediction_contract():
             continue
         assert 0 < p["prob_up"] < 1
         assert p["reference_price"] > 0 and p["model_version"] and p["as_of_date"] < p["target_date"]
+
+
+def test_live_charts_build_from_registry():
+    """Los gráficos de predicho vs. real se construyen con las predicciones oficiales registradas."""
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from app import components as ui
+    from src.inference import service
+
+    df = service.predictions_frame()
+    p = df[(df["horizon"] == 1) & df["official"] & (df["status"] != "invalid")]
+    if p.empty:
+        pytest.skip("Registro sin predicciones")
+    names = {t.name for t in ui.live_return_chart(p).data} | {t.name for t in ui.live_prob_chart(p).data}
+    assert "Retorno esperado" in names and "P(subida) emitida" in names

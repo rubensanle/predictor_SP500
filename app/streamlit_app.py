@@ -316,6 +316,18 @@ with tab_hist:
         c1.metric("Evaluadas", len(ev), help="Solo la predicción oficial de cada día: la última válida emitida.")
         c2.metric("Pendientes", int(((p["status"] == "pending") & off).sum()))
         c3.metric("Acierto direccional (evaluadas)", ui.pct(ev["direction_correct"].mean(), 1) if len(ev) else "—")
+        live = p[off & (p["status"] != "invalid")]
+        if not live.empty:
+            st.markdown("#### Predicho vs. real")
+            st.caption("Se actualiza solo cada día laborable con las predicciones oficiales registradas (una por día). "
+                       "Cada punto se sitúa en la fecha en que vence la predicción: lo que se esperaba para ese cierre "
+                       "frente a lo que ocurrió. Los círculos vacíos aún no han vencido.")
+            st.plotly_chart(ui.live_return_chart(live), key=f"live_ret_{hsel}", config={"displayModeBar": False})
+            st.plotly_chart(ui.live_prob_chart(live), key=f"live_prob_{hsel}", config={"displayModeBar": False})
+            if len(ev) < 30:
+                st.caption(f"Con {len(ev)} predicciones evaluadas el acierto todavía no es estadísticamente "
+                           "significativo; hacen falta varias semanas de registro.")
+        st.markdown("#### Detalle de las predicciones")
         show_cols = {"as_of_date": "Fecha", "target_date": "Vence", "reference_price": "Precio ref.",
                      "prob_up": "P(subida)", "expected_return": "Retorno esperado", "status": "Estado",
                      "realized_return": "Retorno real", "direction_correct": "¿Acertó?", "model_version": "Modelo"}
