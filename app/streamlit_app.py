@@ -319,19 +319,16 @@ with tab_hist:
         live = p[off & (p["status"] != "invalid")]
         if not live.empty:
             st.markdown("#### Valor real vs. predicho")
-            periods = {"1 semana": 7, "1 mes": 31, "3 meses": 92, "1 año": 366, "Todo": None}
-            per = st.segmented_control("Periodo", list(periods), default="Todo", key="live_period",
-                                       label_visibility="collapsed")
-            days = periods.get(per or "Todo")
-            last = pd.to_datetime(preds.loc[preds["status"] != "invalid", "as_of_date"]).max()
-            since = None if days is None else last - pd.Timedelta(days=days)
-            st.plotly_chart(ui.live_price_chart(preds, hsel, since), key=f"live_price_{hsel}",
+            today = ui.today_madrid()
+            st.plotly_chart(ui.live_price_chart(preds, hsel, today), key=f"live_price_{hsel}",
                             config={"displayModeBar": False})
+            start = pd.to_datetime(preds.loc[preds["status"] != "invalid", "as_of_date"]).min()
             ses = "la sesión anterior" if hsel == 1 else f"{hsel} sesiones antes"
-            st.caption(f"Rojo: cierre real del S&P 500. Azul: el valor que el modelo predijo para ese mismo cierre "
-                       f"en {ses} (precio de referencia × (1 + retorno esperado)). Los puntos huecos aún no han "
-                       "vencido. Se actualiza solo cada día laborable con las predicciones oficiales registradas; el "
-                       "histórico empieza con el registro y crece cada día.")
+            st.caption(f"Desde el inicio de la evaluación en vivo ({start:%d/%m/%Y}) hasta hoy ({today:%d/%m/%Y}). "
+                       f"Rojo: cierre real del S&P 500. Azul: el valor que el modelo predijo para ese mismo cierre "
+                       f"en {ses} (precio de referencia × (1 + retorno esperado)); un punto hueco es una predicción "
+                       "que vence hoy y aún no tiene resultado. Se actualiza solo cada día laborable con las "
+                       "predicciones oficiales registradas.")
             with st.expander("Probabilidad de subida emitida y acierto acumulado"):
                 st.plotly_chart(ui.live_prob_chart(live), key=f"live_prob_{hsel}", config={"displayModeBar": False})
             if ev.empty:

@@ -143,23 +143,31 @@ def real_closes(p: pd.DataFrame) -> pd.Series:
     return ref.combine_first(out).sort_index()
 
 
-def live_price_chart(p: pd.DataFrame, horizon: int, since: pd.Timestamp | None = None) -> go.Figure:
+def today_madrid() -> pd.Timestamp:
+    return pd.Timestamp.now(tz="Europe/Madrid").normalize().tz_localize(None)
+
+
+def live_price_chart(p: pd.DataFrame, horizon: int, end: pd.Timestamp | None = None) -> go.Figure:
     """Valor real del índice (rojo) frente al valor predicho para ese mismo cierre (azul).
 
     El valor predicho de cada predicción oficial es precio de referencia × (1 + retorno esperado) y se dibuja en la
     fecha en que vence. `p` es el registro completo (todos los horizontes) para aprovechar todos los cierres.
+    El eje va desde el primer día del registro (inicio de la evaluación en vivo) hasta `end` (hoy por defecto):
+    las predicciones que vencen después no se dibujan.
     """
+    end = today_madrid() if end is None else pd.Timestamp(end)
     real = real_closes(p)
+    real = real[real.index <= end]
     d = p[(p["horizon"] == horizon) & (p["status"] != "invalid")]
     if "official" in d:
         d = d[d["official"].astype(bool)]
     d = _live_frame(d)
     d["pred_price"] = d["reference_price"].astype(float) * (1 + d["expected_return"].astype(float))
     d = d.dropna(subset=["pred_price"])
-    if since is not None:
-        real, d = real[real.index >= since], d[d["as_of"] >= since]
+    d = d[d["target"] <= end]
     fig = go.Figure()
-    vals = pd.concat([real, d["pred_price"]]).dropna()
+    parts = [s for s in (real, d["pred_price"]) if len(s)]
+    vals = pd.concat(parts).dropna() if parts else pd.Series(dtype=float)
     if vals.empty:
         return fig
     lo, hi = float(vals.min()), float(vals.max())
@@ -200,7 +208,9 @@ def live_price_chart(p: pd.DataFrame, horizon: int, since: pd.Timestamp | None =
     fig.update_layout(height=360, margin=dict(l=10, r=10, t=10, b=10), separators=",.", hovermode="x unified",
                       yaxis=dict(range=[base, hi + pad], tickformat=",.0f", title="Nivel del S&P 500"),
                       legend=dict(orientation="h", y=-0.18, traceorder="normal"))
-    fig.update_xaxes(rangebreaks=_WEEKENDS, hoverformat="%d/%m/%Y")
+    start = real.index.min() if len(real) else d["target"].min()
+    fig.update_xaxes(rangebreaks=_WEEKENDS, hoverformat="%d/%m/%Y",
+                     range=[start - pd.Timedelta(hours=12), end + pd.Timedelta(hours=12)])
     return fig
 
 
