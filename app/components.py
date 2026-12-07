@@ -125,46 +125,82 @@ def _live_frame(p: pd.DataFrame) -> pd.DataFrame:
 _WEEKENDS = [dict(bounds=["sat", "mon"])]
 
 
-def live_return_chart(p: pd.DataFrame) -> go.Figure:
-    """Predicciones oficiales registradas: retorno esperado y rango del 80 % frente al retorno real.
+REAL = "#d1495b"  # rojo del valor real en el gráfico predicho vs. real
 
-    Cada punto se sitúa en la fecha en que vence la predicción (cuando se conoce el resultado).
+
+def real_closes(p: pd.DataFrame) -> pd.Series:
+    """Cierres reales del S&P 500 que constan en el propio registro de predicciones.
+
+    Precio de referencia de cada predicción válida (cierre de as_of_date) más el precio realizado de las ya
+    evaluadas. No usa ninguna serie de precios externa, así que funciona igual en el despliegue público.
     """
-    d = _live_frame(p)
+    ok = p[p["status"] != "invalid"].sort_values("created_at_utc")
+    ref = pd.Series(ok["reference_price"].astype(float).values, index=pd.to_datetime(ok["as_of_date"]))
+    ref = ref[~ref.index.duplicated(keep="last")]
+    ev = ok.dropna(subset=["realized_price", "realized_date"])
+    out = pd.Series(ev["realized_price"].astype(float).values, index=pd.to_datetime(ev["realized_date"]))
+    out = out[~out.index.duplicated(keep="last")]
+    return ref.combine_first(out).sort_index()
+
+
+def live_price_chart(p: pd.DataFrame, horizon: int, since: pd.Timestamp | None = None) -> go.Figure:
+    """Valor real del índice (rojo) frente al valor predicho para ese mismo cierre (azul).
+
+    El valor predicho de cada predicción oficial es precio de referencia × (1 + retorno esperado) y se dibuja en la
+    fecha en que vence. `p` es el registro completo (todos los horizontes) para aprovechar todos los cierres.
+    """
+    real = real_closes(p)
+    d = p[(p["horizon"] == horizon) & (p["status"] != "invalid")]
+    if "official" in d:
+        d = d[d["official"].astype(bool)]
+    d = _live_frame(d)
+    d["pred_price"] = d["reference_price"].astype(float) * (1 + d["expected_return"].astype(float))
+    d = d.dropna(subset=["pred_price"])
+    if since is not None:
+        real, d = real[real.index >= since], d[d["as_of"] >= since]
     fig = go.Figure()
-    band = d.dropna(subset=["return_low", "return_high"])
-    if not band.empty:
-        fig.add_trace(go.Scatter(x=band["target"], y=band["return_high"], mode="lines", line=dict(width=0),
+    vals = pd.concat([real, d["pred_price"]]).dropna()
+    if vals.empty:
+        return fig
+    lo, hi = float(vals.min()), float(vals.max())
+    pad = max((hi - lo) * 0.15, hi * 0.002)
+    base = lo - pad
+    if len(real):
+        # Traza invisible en el borde inferior para que el sombreado rojo llegue hasta el eje (como en un gráfico
+        # de cotización) sin forzar el eje a empezar en cero.
+        fig.add_trace(go.Scatter(x=real.index, y=[base] * len(real), mode="lines", line=dict(width=0),
                                  hoverinfo="skip", showlegend=False))
-        fig.add_trace(go.Scatter(x=band["target"], y=band["return_low"], mode="lines", line=dict(width=0),
-                                 fill="tonexty", fillcolor="rgba(42,111,151,0.15)", name="Rango probable (80 %)",
-                                 hoverinfo="skip"))
-    fig.add_trace(go.Scatter(
-        x=d["target"], y=d["expected_return"], mode="lines+markers", name="Retorno esperado",
-        line=dict(color=ACCENT, width=1.5, dash="dot"), marker=dict(size=6),
-        customdata=d["as_of"].dt.strftime("%d/%m/%Y"),
-        hovertemplate="Vence %{x|%d/%m/%Y}<br>Esperado %{y:.2%}<br>Emitida con el cierre del %{customdata}<extra></extra>"))
-    ev = d[d["status"] == "evaluated"]
-    if not ev.empty:
-        inside = ev["in_range"].fillna(1).astype(int) == 1
-        for mask, name, color in ((inside, "Real (dentro del rango)", UP), (~inside, "Real (fuera del rango)", DOWN)):
-            sub = ev[mask]
-            if sub.empty:
-                continue
-            fig.add_trace(go.Scatter(
-                x=sub["target"], y=sub["realized_return"], mode="markers", name=name,
-                marker=dict(color=color, size=11, symbol="diamond", line=dict(color="white", width=1)),
-                hovertemplate="Cierre del %{x|%d/%m/%Y}<br>Real %{y:.2%}<extra></extra>"))
-    pend = d[d["status"] == "pending"]
-    if not pend.empty:
         fig.add_trace(go.Scatter(
-            x=pend["target"], y=pend["expected_return"], mode="markers", name="Pendiente de vencer",
-            marker=dict(color="rgba(0,0,0,0)", size=11, line=dict(color=NEUTRAL, width=1.5)),
-            hovertemplate="Vence %{x|%d/%m/%Y}<br>Aún sin resultado<extra></extra>"))
-    fig.add_hline(y=0, line=dict(color="#aaa", width=1))
-    fig.update_layout(height=330, margin=dict(l=10, r=10, t=10, b=10), yaxis=dict(tickformat=".1%",
-                      title="Retorno del periodo"), legend=dict(orientation="h", y=-0.22), hovermode="closest")
-    fig.update_xaxes(rangebreaks=_WEEKENDS)
+            x=real.index, y=real.values, mode="lines+markers", name="Valor real (cierre)",
+            line=dict(color=REAL, width=2.2), marker=dict(size=5), fill="tonexty",
+            fillgradient=dict(type="vertical", colorscale=[[0, "rgba(209,73,91,0)"], [1, "rgba(209,73,91,0.25)"]]),
+            hovertemplate="Real: %{y:,.2f}<extra></extra>"))
+    if len(d):
+        txt = []
+        for r in d.itertuples():
+            s = f"Predicho: {num(r.pred_price)} (emitido el {r.as_of:%d/%m})"
+            if r.status == "evaluated" and pd.notna(r.realized_price):
+                s += f" · real {pct(r.realized_price / r.pred_price - 1, 2, sign=True)} vs. predicho"
+            else:
+                s += " · aún sin resultado"
+            txt.append(s)
+        fig.add_trace(go.Scatter(
+            x=d["target"], y=d["pred_price"], mode="lines+markers", name="Valor predicho",
+            line=dict(color=ACCENT, width=2.2), marker=dict(size=6), hovertext=txt, hoverinfo="text"))
+        pend = d[d["status"] == "pending"]
+        if len(pend):
+            fig.add_trace(go.Scatter(
+                x=pend["target"], y=pend["pred_price"], mode="markers", name="Predicho, aún sin vencer",
+                marker=dict(color="white", size=8, line=dict(color=ACCENT, width=2)), hoverinfo="skip"))
+    if len(real) and len(d) and (d["status"] == "pending").any():
+        last = real.index.max()
+        fig.add_vline(x=last, line=dict(color="#9aa5b1", width=1, dash="dot"))
+        fig.add_annotation(x=last, y=1, yref="paper", text="Último cierre", showarrow=False, xanchor="left",
+                           xshift=4, font=dict(size=11, color=NEUTRAL))
+    fig.update_layout(height=360, margin=dict(l=10, r=10, t=10, b=10), separators=",.", hovermode="x unified",
+                      yaxis=dict(range=[base, hi + pad], tickformat=",.0f", title="Nivel del S&P 500"),
+                      legend=dict(orientation="h", y=-0.18, traceorder="normal"))
+    fig.update_xaxes(rangebreaks=_WEEKENDS, hoverformat="%d/%m/%Y")
     return fig
 
 

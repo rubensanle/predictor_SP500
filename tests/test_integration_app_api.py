@@ -101,6 +101,8 @@ def test_prediction_contract():
 def test_live_charts_build_from_registry():
     """Los gráficos de predicho vs. real se construyen con las predicciones oficiales registradas."""
     import sys
+
+    import pandas as pd
     sys.path.insert(0, str(ROOT))
     from app import components as ui
     from src.inference import service
@@ -109,5 +111,15 @@ def test_live_charts_build_from_registry():
     p = df[(df["horizon"] == 1) & df["official"] & (df["status"] != "invalid")]
     if p.empty:
         pytest.skip("Registro sin predicciones")
-    names = {t.name for t in ui.live_return_chart(p).data} | {t.name for t in ui.live_prob_chart(p).data}
-    assert "Retorno esperado" in names and "P(subida) emitida" in names
+    fig = ui.live_price_chart(df, 1)
+    names = {t.name for t in fig.data} | {t.name for t in ui.live_prob_chart(p).data}
+    assert "Valor real (cierre)" in names and "Valor predicho" in names and "P(subida) emitida" in names
+    # El valor predicho es precio de referencia × (1 + retorno esperado), situado en la fecha de vencimiento.
+    pred = next(t for t in fig.data if t.name == "Valor predicho")
+    first = p.sort_values("target_date").iloc[0]
+    assert abs(pred.y[0] - first["reference_price"] * (1 + first["expected_return"])) < 1e-6
+    # Los cierres reales salen del propio registro: referencia de cada día y precio realizado de las evaluadas.
+    real = ui.real_closes(df)
+    ev = df[df["status"] == "evaluated"]
+    for r in ev.itertuples():
+        assert abs(real[pd.Timestamp(r.realized_date)] - r.realized_price) / r.realized_price < 0.01
