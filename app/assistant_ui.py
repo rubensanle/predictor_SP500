@@ -74,15 +74,19 @@ def load_secrets_into_env() -> None:
 
 
 @st.cache_resource(show_spinner=False)
-def bootstrap() -> dict:
-    """Crea las tablas y la biblioteca base una vez por proceso."""
+def _prepare_database() -> bool:
+    """Crea las tablas y la biblioteca base una vez por proceso. Si falla lanza la excepción, y así el fallo no
+    queda en la caché (p. ej. un despliegue que aún no ha instalado las dependencias nuevas)."""
     from src.assistant import db
     from src.knowledge.base_library import ensure_base_library
+    ensure_base_library(db.get_engine())
+    return True
+
+
+def bootstrap() -> dict:
     out = {"db_ok": False, "persistent": bool(os.environ.get("ASSISTANT_DATABASE_URL"))}
     try:
-        eng = db.get_engine()
-        ensure_base_library(eng)
-        out["db_ok"] = True
+        out["db_ok"] = _prepare_database()
     except Exception as exc:
         log.exception("No se pudo preparar la base de datos del asistente")
         out["error"] = type(exc).__name__
@@ -105,7 +109,8 @@ def sidebar_account(boot: dict) -> None:
     with st.sidebar:
         st.markdown("### Tu cuenta")
         if not boot.get("db_ok"):
-            st.error("La base de datos del asistente no está disponible ahora mismo.")
+            st.error("La base de datos del asistente no está disponible ahora mismo"
+                     + (f" ({boot['error']})." if boot.get("error") else "."))
             return
         acc = current_account()
         if acc:
