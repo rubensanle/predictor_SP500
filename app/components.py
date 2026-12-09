@@ -55,7 +55,8 @@ section[data-testid="stSidebar"] div[role="radiogroup"] > label[data-selected="t
          box-shadow:0 0 8px currentColor; background:currentColor;}
 
 /* ---------- cabecera */
-.sp-hero {position:relative; overflow:hidden; display:flex; justify-content:space-between; align-items:center; gap:1rem;
+.sp-hero {position:relative; overflow:hidden; display:flex; flex-wrap:wrap; justify-content:space-between;
+          align-items:center; gap:1rem;
           border:1px solid var(--sp-border); border-radius:18px; padding:1.4rem 1.6rem; margin-bottom:1.1rem;
           background:linear-gradient(115deg, #0f2147 0%, #0b1730 55%, #08142b 100%);
           box-shadow:0 10px 40px rgba(0,0,0,.35), inset 0 0 60px rgba(51,140,237,.08);}
@@ -64,7 +65,9 @@ section[data-testid="stSidebar"] div[role="radiogroup"] > label[data-selected="t
 .sp-hero-kicker {font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:#7cc4ff; font-weight:600;}
 .sp-hero-title {font-size:1.85rem; font-weight:800; color:#fff; margin:.25rem 0 .35rem 0; line-height:1.15;}
 .sp-hero-sub {color:#b6c3d8; font-size:.95rem; max-width:640px;}
-.sp-hero-art {flex:0 0 auto; z-index:1;}
+.sp-hero-txt {flex:1 1 380px; min-width:0; z-index:1;}
+.sp-hero-art {flex:0 1 440px; min-width:240px; z-index:1;}
+.sp-hero-art svg {display:block; width:100%; height:auto;}
 .sp-pills {display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.8rem;}
 .sp-pill {display:inline-flex; align-items:center; padding:.22rem .7rem; border-radius:999px; font-size:.78rem;
           font-weight:600; border:1px solid rgba(139,155,180,.35); background:rgba(7,13,26,.45); color:#cfd9ea;}
@@ -125,6 +128,12 @@ div[class*="st-key-card"] {background:linear-gradient(180deg, rgba(20,33,60,.92)
 .sp-note {font-size:.8rem; color:var(--sp-muted);}
 .sp-foot {font-size:.76rem; color:#6f7f99; text-align:center; margin-top:2rem; padding-top:1rem;
           border-top:1px solid #16223b;}
+
+/* ---------- columnas que pasan a otra fila cuando no caben */
+div[data-testid="stHorizontalBlock"] {flex-wrap:wrap; row-gap:.2rem;}
+div[data-testid="stColumn"]:has(.sp-kpi) {min-width:215px;}
+div[data-testid="stColumn"]:has(.sp-mini) {min-width:150px;}
+div[data-testid="stColumn"]:has(div[class*="st-key-card"]) {min-width:300px;}
 
 /* ---------- widgets de Streamlit */
 div[data-testid="stMetric"] {background:linear-gradient(180deg, rgba(20,33,60,.9), rgba(12,20,37,.92));
@@ -255,9 +264,10 @@ def sparkline_svg(values: pd.Series, width: int = 440, height: int = 150, label:
 
 
 def hero(kicker: str, title: str, sub: str, pills: str = "", art: str = "") -> None:
-    st.markdown(f'<div class="sp-hero"><div style="z-index:1"><div class="sp-hero-kicker">{kicker}</div>'
+    st.markdown(f'<div class="sp-hero"><div class="sp-hero-txt"><div class="sp-hero-kicker">{kicker}</div>'
                 f'<div class="sp-hero-title">{title}</div><div class="sp-hero-sub">{sub}</div>'
-                f'<div class="sp-pills">{pills}</div></div><div class="sp-hero-art">{art}</div></div>',
+                f'<div class="sp-pills">{pills}</div></div>'
+                f'{f"<div class=sp-hero-art>{art}</div>" if art else ""}</div>',
                 unsafe_allow_html=True)
 
 
