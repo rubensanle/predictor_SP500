@@ -399,6 +399,8 @@ def execute(name: str, args: dict, ctx: ToolContext) -> dict:
             return registry.check_data(ctx.account_id, args["hypothesis_id"], engine=eng)
         except registry.LabError as exc:
             return {"error": str(exc)}
+        except (ImportError, OSError) as exc:   # despliegue público: sin datos históricos ni SciPy
+            return _local_only(exc)
     if name == "run_lab_experiment":
         from src.lab import registry
         try:
@@ -407,6 +409,8 @@ def execute(name: str, args: dict, ctx: ToolContext) -> dict:
             res = registry.run_experiment(ctx.account_id, exp["id"], engine=eng)
         except registry.LabError as exc:
             return {"error": str(exc)}
+        except (ImportError, OSError) as exc:
+            return _local_only(exc)
         if res["status"] != "terminado":
             return _local_only(RuntimeError(res.get("error") or "Experimento fallido"))
         r = res["result"]

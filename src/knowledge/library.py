@@ -222,8 +222,6 @@ def add_document(account_id: int | None, title: str, text: str, *, source_name: 
 
 def find_near_duplicate(account_id: int | None, text: str, engine=None) -> dict | None:
     """Documento visible más parecido si supera el umbral de similitud (TF-IDF, coseno)."""
-    from sklearn.feature_extraction.text import TfidfVectorizer
-    from sklearn.metrics.pairwise import cosine_similarity
     thr = float(_cfg().get("near_duplicate_threshold", 0.85))
     eng = engine or db.get_engine()
     with eng.connect() as c:
@@ -232,16 +230,41 @@ def find_near_duplicate(account_id: int | None, text: str, engine=None) -> dict 
                          .order_by(db.documents.c.id.desc()).limit(2000)).fetchall()
     if not rows:
         return None
-    corpus = [r.text[:20000] for r in rows] + [text[:20000]]
-    try:
-        m = TfidfVectorizer(preprocessor=fold, min_df=1).fit_transform(corpus)
-    except ValueError:
+    vecs = _tfidf_vectors([r.text[:20000] for r in rows] + [text[:20000]])
+    query = vecs.pop()
+    if not query:
         return None
-    sims = cosine_similarity(m[-1], m[:-1]).ravel()
-    i = int(sims.argmax())
+    sims = [_cosine(query, v) for v in vecs]
+    i = max(range(len(sims)), key=sims.__getitem__)
     if sims[i] >= thr:
         return {"id": int(rows[i].id), "title": rows[i].title, "similarity": round(float(sims[i]), 3)}
     return None
+
+
+_TFIDF_TOKEN = re.compile(r"(?u)\b\w\w+\b")
+
+
+def _tfidf_vectors(corpus: list[str]) -> list[dict]:
+    """TF-IDF con normalización L2, igual que el TfidfVectorizer por defecto de scikit-learn (idf suavizado), pero
+    sin dependencias: la app publicada no instala scikit-learn."""
+    docs = [Counter(_TFIDF_TOKEN.findall(fold(t))) for t in corpus]
+    n = len(docs)
+    df = Counter()
+    for d in docs:
+        df.update(d.keys())
+    idf = {w: math.log((1 + n) / (1 + c)) + 1.0 for w, c in df.items()}
+    out = []
+    for d in docs:
+        v = {w: tf * idf[w] for w, tf in d.items()}
+        norm = math.sqrt(sum(x * x for x in v.values()))
+        out.append({w: x / norm for w, x in v.items()} if norm else {})
+    return out
+
+
+def _cosine(a: dict, b: dict) -> float:
+    if len(a) > len(b):
+        a, b = b, a
+    return sum(x * b.get(w, 0.0) for w, x in a.items())
 
 
 _EDITABLE = {"title", "source_name", "url", "author", "published_at", "doc_type", "info_class", "category",

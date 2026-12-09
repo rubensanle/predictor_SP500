@@ -755,6 +755,9 @@ def lab_section(acc) -> None:
                         st.rerun()
                     except registry.LabError as exc:
                         st.error(str(exc))
+                    except (ImportError, OSError):
+                        st.error("El laboratorio necesita los datos históricos completos: solo funciona en "
+                                 "la instalación local de la aplicación.")
             elif h["status"] == "datos_verificados":
                 if c2.button("Ejecutar LAB-1", key=f"run_{h['id']}"):
                     try:
@@ -764,6 +767,9 @@ def lab_section(acc) -> None:
                         st.rerun()
                     except registry.LabError as exc:
                         st.error(str(exc))
+                    except (ImportError, OSError):
+                        st.error("El laboratorio necesita los datos históricos completos: solo funciona en "
+                                 "la instalación local de la aplicación.")
     else:
         st.caption("No has propuesto hipótesis. Puedes hacerlo hablando con el asistente.")
     exps = registry.list_experiments(None if acc.is_admin else acc.id)
