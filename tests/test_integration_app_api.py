@@ -71,30 +71,47 @@ def isolated_src_modules():
             del sys._sp500_src_mtimes
 
 
-@pytest.fixture
-def temp_assistant_db(tmp_path, monkeypatch):
-    """Base de datos del asistente temporal: los tests nunca tocan data/assistant/assistant.db."""
-    monkeypatch.setenv("ASSISTANT_DATABASE_URL", f"sqlite:///{(tmp_path / 'assistant.db').as_posix()}")
-    monkeypatch.delenv("ASSISTANT_ADMIN_USERS", raising=False)
+PAGES = ("inicio", "predicciones", "simulador", "historico", "rendimiento")
 
 
-MAIN_TABS = ("Panel", "Asistente", "Simulador", "Histórico", "Rendimiento del modelo", "Mi espacio", "Metodología")
-
-
-def test_streamlit_app_renders_without_errors(isolated_src_modules, temp_assistant_db):
+def test_streamlit_app_renders_without_errors(isolated_src_modules):
     from streamlit.testing.v1 import AppTest
 
-    at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=120)
+    at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=180)
     at.run()
     assert not at.exception, at.exception
     texts = " ".join(m.value for m in at.markdown)
     assert "informativa y experimental" in texts
-    labels = [t.label for t in at.tabs]
-    assert all(lab in labels for lab in MAIN_TABS), labels
+    assert at.radio(key="nav").options == [
+        ":material/space_dashboard: Inicio", ":material/insights: Predicciones",
+        ":material/casino: Simulador Monte Carlo", ":material/history: Histórico",
+        ":material/query_stats: Rendimiento del modelo"]
+    # El asistente, la metodología y las etiquetas de fiabilidad ya no forman parte de la app.
+    assert "Asistente" not in texts and "Metodología" not in texts and "Fiabilidad" not in texts
     # Cambiar de horizonte no debe romper la app
     for h in (1, 20, 60):
         at.segmented_control(key="h_sel").set_value(h).run()
         assert not at.exception
+    for page in PAGES:
+        at.radio(key="nav").set_value(page).run()
+        assert not at.exception, (page, at.exception)
+        assert not [e.value for e in at.error], (page, [e.value for e in at.error])
+
+
+def test_simulator_page_runs_and_reruns(isolated_src_modules):
+    """El simulador Monte Carlo se calcula al entrar y al pulsar «Lanzar simulación» con otros parámetros."""
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=180)
+    at.query_params["p"] = "simulador"
+    at.run()
+    assert not at.exception, at.exception
+    first = at.session_state["mc_res"]
+    assert first["paths"] and first["final_samples"]
+    at.slider[0].set_value(3)
+    at.button[0].click().run()
+    assert not at.exception, at.exception
+    assert at.session_state["mc_res"]["inputs"]["years"] == 3
 
 
 def test_prediction_contract():
@@ -134,25 +151,3 @@ def test_live_charts_build_from_registry():
     ev = df[df["status"] == "evaluated"]
     for r in ev.itertuples():
         assert abs(real[pd.Timestamp(r.realized_date)] - r.realized_price) / r.realized_price < 0.01
-
-
-def test_streamlit_account_flow(isolated_src_modules, temp_assistant_db):
-    """Crear cuenta desde la barra lateral, ver el chat y guardar un recuerdo (sin llamar a la API de Claude)."""
-    from streamlit.testing.v1 import AppTest
-
-    at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=120)
-    at.run()
-    at.text_input(key="reg_user").input("prueba_app")
-    at.text_input(key="reg_pw").input("clave-segura-123")
-    at.text_input(key="reg_pw2").input("clave-segura-123")
-    at.checkbox(key="reg_ok").check()
-    at.button(key="reg_submit").click().run()
-    assert not at.exception, at.exception
-    assert at.session_state["account"].username == "prueba_app"
-    labels = [t.label for t in at.tabs]
-    assert {"Biblioteca", "Diario de decisiones", "Memoria", "Laboratorio", "Cuenta"} <= set(labels)
-    assert any("Prueba con" in m.value for m in at.markdown)
-    at.text_input(key="mem_content").input("Invierte en euros con horizonte de 10 años")
-    at.button(key="mem_submit").click().run()
-    assert not at.exception, at.exception
-    assert any("horizonte de 10 años" in m.value for m in at.markdown)

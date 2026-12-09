@@ -24,6 +24,7 @@ MODELS = ("garch_fhs", "bootstrap", "student_t", "regimes")
 STRATEGY_KINDS = ("lump_sum", "wait", "dca", "cash", "split", "fixed_income")
 SESSIONS_PER_MONTH = 21
 PCTS = (5, 10, 25, 50, 75, 90, 95)
+MAX_FINAL_SAMPLES = 5_000        # valores finales devueltos con n_paths (histograma)
 MAX_CELLS = 40_000_000           # n_sims × sesiones (≈ 5 000 trayectorias a 30 años, ~5 s)
 
 KIND_LABEL = {"lump_sum": "Invertir todo hoy", "wait": "Esperar y después invertir",
@@ -410,7 +411,10 @@ def _historical_context(mm: dict, T: int) -> dict | None:
                     "las ventanas se solapan, así que hay pocas observaciones independientes en plazos largos."}
 
 
-def simulate(spec: SimulationSpec, mm: dict | None = None, cfg: dict | None = None) -> dict:
+def simulate(spec: SimulationSpec, mm: dict | None = None, cfg: dict | None = None, n_paths: int = 0) -> dict:
+    """Simula las estrategias sobre los mismos escenarios. Con `n_paths` > 0 añade una muestra aleatoria de
+    trayectorias (valor de la cartera antes de impuestos en los puntos del abanico) y de valores finales netos,
+    para dibujarlas; por defecto no se devuelven porque ocupan mucho."""
     from src.utils.config import get_config
     cfg = cfg or get_config().get("simulation", {})
     validate(spec, cfg)
@@ -449,7 +453,7 @@ def simulate(spec: SimulationSpec, mm: dict | None = None, cfg: dict | None = No
             pairwise.append({"a": spec.strategies[i].name(), "b": spec.strategies[j].name(),
                              "prob_a_beats_b": round(float(np.mean(d > 0)), 4),
                              "median_difference": round(float(np.median(d)), 2)})
-    return {
+    out = {
         "inputs": {**{k: v for k, v in asdict(spec).items() if k != "strategies"}, "n_sims_used": n, "sessions": T},
         "invested_total": round(res["invested"], 2), "n_contributions": res["n_contributions"],
         "strategies": strategies, "pairwise": pairwise, "fan": fan,
@@ -457,6 +461,15 @@ def simulate(spec: SimulationSpec, mm: dict | None = None, cfg: dict | None = No
         "assumptions": assumptions(spec, mm, gen, shift),
         "market_model_as_of": mm.get("as_of_date"),
     }
+    if n_paths > 0:
+        pick = np.random.default_rng(spec.seed + 1).choice(n, size=min(int(n_paths), n), replace=False)
+        sub = np.random.default_rng(spec.seed + 2).choice(n, size=min(n, MAX_FINAL_SAMPLES), replace=False)
+        yrs = [round(t / 252, 4) for t in checkpoints]
+        out["paths"] = [{"strategy": s.name(), "years": yrs, "values": np.round(res["fan"][i][:, pick].T, 2).tolist()}
+                        for i, s in enumerate(spec.strategies)]
+        out["final_samples"] = [{"strategy": s.name(), "values": np.round(nets[i][sub], 2).tolist()}
+                                for i, s in enumerate(spec.strategies)]
+    return out
 
 
 def assumptions(spec: SimulationSpec, mm: dict, gen: _Gen, shift: float) -> list[str]:

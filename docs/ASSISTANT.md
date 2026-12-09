@@ -1,5 +1,8 @@
 # Asistente de análisis financiero, predicción y simulación
 
+> **Estado (9/12/2026):** el asistente ya no forma parte de la aplicación. Se retiraron de la interfaz el chat, las cuentas, la biblioteca, el diario y el laboratorio porque usar la API de Claude tiene coste. El código (`src/assistant`, `src/knowledge`, `src/lab`) y sus tests se conservan; el simulador sigue en la app, en la página «Simulador Monte Carlo» (`app/simulator_ui.py`).
+
+
 El asistente vive dentro de la aplicación de Streamlit (pestañas **Asistente**, **Simulador** y **Mi espacio**).
 Actúa como un analista prudente: explica las predicciones del modelo con su fiabilidad, investiga con fuentes,
 simula inversiones y ayuda a razonar decisiones. **No es asesoramiento financiero**, no ejecuta operaciones ni se

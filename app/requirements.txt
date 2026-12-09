@@ -7,11 +7,3 @@ pyarrow==23.0.1
 plotly==7.1.0
 PyYAML==6.0.3
 exchange_calendars==4.13.4
-# Asistente (chat con Claude, cuentas, biblioteca, simulador). Postgres opcional vía ASSISTANT_DATABASE_URL.
-anthropic==2.18.0
-SQLAlchemy==2.0.51
-psycopg2-binary==2.9.13
-jsonschema==4.26.0
-requests==2.32.5
-pypdf==7.3.1
-beautifulsoup4==4.14.3
