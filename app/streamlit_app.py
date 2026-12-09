@@ -72,7 +72,7 @@ def load_all():
     return {"latest": service.latest_valid_by_horizon(), "metrics": service.metrics_summary(),
             "health": service.health(), "meta": service.model_metadata(),
             "prices": service.price_history(400), "preds": service.predictions_frame(),
-            "quality": service.data_quality()}
+            "quality": service.data_quality(), "regime": service.current_regime()}
 
 
 def model_label(m: str | None) -> str:
@@ -213,6 +213,67 @@ def sidebar() -> str:
 
 
 # ---------------------------------------------------------------------------------------------- INICIO
+def accuracy_card(h: int) -> str:
+    """Acierto direccional del modelo publicado: test fuera de muestra 2021-hoy y registro en vivo."""
+    cand = metrics.get("selection", {}).get(str(h), {}).get("clf_candidate")
+    test = metrics.get("horizons", {}).get(str(h), {}).get("test", {})
+    row = test.get("clf", {}).get(cand) if cand else None
+    kicker = f"Acierto direccional <small>· {LABELS[h]}</small>"
+    if not row or row.get("accuracy") is None:
+        return ui.card(kicker, "—", "No hay métricas del periodo de test.", cls="sp-wide")
+    acc, n = float(row["accuracy"]), int(row["n"])
+    bins = [b for b in test.get("reliability", []) if b.get("n")]
+    up = sum(b["n"] * b["obs_freq"] for b in bins) / sum(b["n"] for b in bins) if bins else None
+    preds = D["preds"]
+    live = preds[preds["horizon"] == h] if not preds.empty else preds
+    if not live.empty:
+        off = live["official"] if "official" in live else pd.Series(True, index=live.index)
+        live = live[(live["status"] == "evaluated") & off]
+    if len(live):
+        k = int(live["direction_correct"].sum())
+        live_txt = f"{ui.pct(k / len(live), 0)} · {k} de {len(live)}"
+        live_lbl = f"En vivo (desde el {fmt_date(live['as_of_date'].min())})"
+    else:
+        live_txt, live_lbl = "aún sin evaluar", "En vivo"
+    rows = [(live_lbl, live_txt)]
+    if up is not None:
+        rows.append(("Veces que subió el S&P 500 (2021-hoy)", ui.pct(up, 1)))
+    rows_html = "".join(f'<div class="sp-row"><span class="sp-lbl">{a}</span><span class="sp-val">{b}</span></div>'
+                        for a, b in rows)
+    left = (f'<div><div class="sp-big">{ui.pct(acc, 1)}</div>{ui.meter(acc, f"Acierto {ui.pct(acc, 1)}")}'
+            f'<div class="sp-sub">Test fuera de muestra 2021-hoy: acertó si el S&amp;P 500 subía o no en '
+            f'{ui.num(round(acc * n), 0)} de {ui.num(n, 0)} predicciones.</div></div>')
+    right = (f'<div>{rows_html}<div class="sp-note" style="margin-top:.45rem">Las predicciones aún pendientes no '
+             f'cuentan. Más detalle en «Histórico» y «Rendimiento del modelo».</div></div>')
+    return (f'<div class="sp-card sp-wide"><div class="sp-kicker">{kicker}</div>'
+            f'<div class="sp-split">{left}{right}</div></div>')
+
+
+def regime_card() -> str:
+    """Régimen de la última sesión según tendencia (media de 200 sesiones) y volatilidad (tercil a 10 años)."""
+    reg = D["regime"]
+    kicker = "Régimen de mercado"
+    if not reg or reg.get("vol_tercile") is None or reg.get("trend_up") is None:
+        return ui.card(kicker, "—", "No hay datos del régimen actual.", cls="sp-wide")
+    up, vt = bool(reg["trend_up"]), int(reg["vol_tercile"])
+    level = ui.VOL_LEVELS[vt]
+    dist = vol = ""
+    prices = D["prices"]
+    if not prices.empty and prices.index[-1] == pd.Timestamp(reg["as_of_date"]):
+        dist = f" ({ui.pct(prices['dist_sma200'].iloc[-1], 1, True)})"
+        vol = f" ({ui.pct(prices['rv_20'].iloc[-1], 1)} anualizada)"
+    third = {0: "más bajo", 1: "central", 2: "más alto"}[vt]
+    explain = (f'<div class="sp-explain"><b>Tendencia {"alcista" if up else "bajista"}:</b> el S&amp;P 500 cierra '
+               f'{"por encima" if up else "por debajo"} de su media de las últimas 200 sesiones{dist}.</div>'
+               f'<div class="sp-explain"><b>Volatilidad {level}:</b> la de las últimas 20 sesiones{vol} está en el '
+               f'tercio {third} de los últimos 10 años.</div>')
+    left = (f'<div><div class="sp-regime">{"Alcista" if up else "Bajista"} · volatilidad {level}</div>'
+            f'{ui.regime_grid(up, vt)}</div>')
+    return (f'<div class="sp-card sp-wide"><div class="sp-kicker">{kicker} <small>· cierre del '
+            f'{fmt_date(reg.get("as_of_date"))}</small></div><div class="sp-split">{left}<div>{explain}</div></div>'
+            f'</div>')
+
+
 def page_home() -> None:
     real, long_hist = market_series()
     art = ui.sparkline_svg(real.tail(130), label=f"Cierres reales del S&P 500 · últimas {min(len(real), 130)} "
@@ -260,6 +321,9 @@ def page_home() -> None:
                                 f'{ui.pct(-show["crash_threshold"], 0)}</span><span class="sp-val sp-down">'
                                 f'{ui.pct(show["crash_prob"], 1)}</span></div></div>', cls="sp-kpi"),
                         unsafe_allow_html=True)
+    a1, a2 = st.columns(2)
+    a1.markdown(accuracy_card(h), unsafe_allow_html=True)
+    a2.markdown(regime_card(), unsafe_allow_html=True)
     c1, c2 = st.columns([2.05, 1], gap="medium")
     with c1:
         with st.container(key="card_home_chart"):

@@ -5,6 +5,7 @@ recién clonado sin ejecutar el pipeline) se omiten con un mensaje explícito.
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -86,6 +87,13 @@ def test_streamlit_app_renders_without_errors(isolated_src_modules):
         ":material/space_dashboard: Inicio", ":material/insights: Predicciones",
         ":material/casino: Simulador Monte Carlo", ":material/history: Histórico",
         ":material/query_stats: Rendimiento del modelo"]
+    # Inicio muestra el acierto direccional del test 2021-hoy y el régimen de mercado publicado.
+    assert "Acierto direccional" in texts and "Régimen de mercado" in texts
+    m = json.loads((ROOT / "reports" / "metrics_summary.json").read_text(encoding="utf-8"))
+    acc = m["horizons"]["5"]["test"]["clf"][m["selection"]["5"]["clf_candidate"]]["accuracy"]
+    assert f"{100 * acc:.1f} %".replace(".", ",") in texts
+    reg = json.loads((ROOT / "reports" / "current_regime.json").read_text(encoding="utf-8"))
+    assert ("Alcista" if reg["trend_up"] else "Bajista") + " · volatilidad" in texts
     # El asistente, la metodología y las etiquetas de fiabilidad ya no forman parte de la app.
     assert "Asistente" not in texts and "Metodología" not in texts and "Fiabilidad" not in texts
     # Cambiar de horizonte no debe romper la app

@@ -135,6 +135,10 @@ user removed the chat, accounts, library, journal and lab tabs (no paid Claude p
 - Pages are chosen with a sidebar radio (`key="nav"`, synced to the `?p=` query param): Inicio, Predicciones, Simulador
   Monte Carlo (`app/simulator_ui.py`, which calls `simulate(..., n_paths=N)` for sample trajectories), Histórico and
   Rendimiento del modelo.
+- Inicio also shows the published model's directional accuracy (test 2021-hoy from `metrics_summary.json`, plus the
+  live record) and the current regime from `reports/current_regime.json` (close vs 200-session mean × rv_20 tercile
+  over 10 years). That regime is not the split behind `by_trend_clf`/`by_vol_clf` (60-session return and VIX), so do
+  not pair the two.
 - Dark theme in `.streamlit/config.toml`; CSS, palette and chart helpers in `app/components.py`. Draw charts with
   `ui.style(fig)` and `ui.plot(fig)` (`theme=None`, so Streamlit does not restyle them).
 - The app must work without `dataset.parquet` or the backtest parquet (public deployment) and falls back to aggregated metrics.

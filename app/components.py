@@ -126,6 +126,23 @@ div[class*="st-key-card"] {background:linear-gradient(180deg, rgba(20,33,60,.92)
             border-bottom:1px solid rgba(139,155,180,.12); font-size:.9rem;}
 .sp-factor:last-child {border-bottom:none;}
 .sp-note {font-size:.8rem; color:var(--sp-muted);}
+.sp-wide {min-height:204px;}
+.sp-split {display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; align-items:flex-start;}
+.sp-split > div {flex:1 1 230px; min-width:0;}
+.sp-meter {height:12px; border-radius:7px; background:rgba(139,155,180,.18); margin:.75rem 0 .3rem 0; overflow:hidden;}
+.sp-meter > div {height:100%; border-radius:7px; background:linear-gradient(90deg, #1d5fae, var(--sp-blue));
+                 box-shadow:0 0 10px rgba(51,140,237,.5);}
+.sp-regime {font-size:1.5rem; font-weight:800; color:#fff; line-height:1.15;}
+.sp-rgrid {display:grid; grid-template-columns:auto repeat(3, 1fr); gap:5px; margin:.75rem 0 .2rem 0; font-size:.74rem;}
+.sp-rgrid .h {color:var(--sp-muted); text-align:center;}
+.sp-rgrid .r {color:var(--sp-muted); display:flex; align-items:center; padding-right:.35rem; white-space:nowrap;}
+.sp-rcell {height:36px; border-radius:8px; border:1px solid var(--sp-border); background:rgba(17,27,49,.7);
+           display:flex; align-items:center; justify-content:center;}
+.sp-rcell.on {background:linear-gradient(135deg, rgba(51,140,237,.6), rgba(51,140,237,.18)); border-color:var(--sp-blue);
+              box-shadow:0 0 16px rgba(51,140,237,.45); color:#fff; font-weight:700;}
+.sp-explain {font-size:.84rem; color:#c9d4e6; padding:.38rem 0; border-bottom:1px solid rgba(139,155,180,.12);}
+.sp-explain:last-child {border-bottom:none;}
+.sp-explain b {color:#fff;}
 .sp-foot {font-size:.76rem; color:#6f7f99; text-align:center; margin-top:2rem; padding-top:1rem;
           border-top:1px solid #16223b;}
 
@@ -133,6 +150,7 @@ div[class*="st-key-card"] {background:linear-gradient(180deg, rgba(20,33,60,.92)
 div[data-testid="stHorizontalBlock"] {flex-wrap:wrap; row-gap:.2rem;}
 div[data-testid="stColumn"]:has(.sp-kpi) {min-width:215px;}
 div[data-testid="stColumn"]:has(.sp-mini) {min-width:150px;}
+div[data-testid="stColumn"]:has(.sp-wide) {min-width:330px;}
 div[data-testid="stColumn"]:has(div[class*="st-key-card"]) {min-width:300px;}
 
 /* ---------- widgets de Streamlit */
@@ -216,6 +234,27 @@ def horizon_bars(items: list[tuple[str, float | None]]) -> str:
                     f'<div class="sp-hbar-col" style="height:{h:.0f}%;background:linear-gradient(180deg,{col},'
                     f'{col}55)"></div><div class="sp-hbar-l">{esc(label)}</div></div>')
     return f'<div class="sp-hbars" role="img" aria-label="Probabilidad de subida por plazo">{"".join(cols)}</div>'
+
+
+def meter(frac: float, label: str) -> str:
+    """Barra horizontal de 0 a 100 % (por ejemplo, el acierto direccional)."""
+    w = 100 * max(min(float(frac), 1.0), 0.0)
+    return f'<div class="sp-meter" role="img" aria-label="{esc(label)}"><div style="width:{w:.1f}%"></div></div>'
+
+
+VOL_LEVELS = ("baja", "media", "alta")
+
+
+def regime_grid(trend_up: bool, vol_tercile: int) -> str:
+    """Cuadrícula tendencia × volatilidad con la celda del régimen actual resaltada."""
+    cells = ["<div></div>"] + [f'<div class="h">Volatilidad {v}</div>' for v in VOL_LEVELS]
+    for up, name in ((True, "▲ Alcista"), (False, "▼ Bajista")):
+        cells.append(f'<div class="r">{name}</div>')
+        for t in range(3):
+            on = up == trend_up and t == vol_tercile
+            cells.append(f'<div class="sp-rcell{" on" if on else ""}">{"Ahora" if on else ""}</div>')
+    now = f"{'alcista' if trend_up else 'bajista'} con volatilidad {VOL_LEVELS[vol_tercile]}"
+    return f'<div class="sp-rgrid" role="img" aria-label="Régimen actual: {now}">{"".join(cells)}</div>'
 
 
 def range_bar(low: float, mid: float, high: float) -> str:
