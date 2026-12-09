@@ -58,9 +58,13 @@ def prob_bar(p_up: float) -> str:
             f'<div style="width:{down_w}%;background:{DOWN};justify-content:flex-end">Bajada {pct(down)} ▼</div></div>')
 
 
+_REL_FROM_OLD = {"Alta": "Fiabilidad alta", "Moderada": "Fiabilidad moderada", "Baja": "Fiabilidad limitada"}
+
+
 def conf_span(level) -> str:
-    level = level or "—"
-    col = {"Alta": UP, "Moderada": "#b8860b", "Baja": DOWN}.get(level, NEUTRAL)
+    """Etiqueta de fiabilidad coloreada (acepta las categorías nuevas y las antiguas Alta/Moderada/Baja)."""
+    level = _REL_FROM_OLD.get(level, level) or "—"
+    col = {"Fiabilidad alta": UP, "Fiabilidad moderada": "#b8860b", "Fiabilidad limitada": DOWN}.get(level, NEUTRAL)
     return f'<span style="color:{col};font-weight:600">{esc(level)}</span>'
 
 

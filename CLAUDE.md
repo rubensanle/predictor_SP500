@@ -40,6 +40,9 @@ $env:RUN_NETWORK_TESTS=1; .\.venv\Scripts\python.exe -m pytest tests/test_ingest
 .\.venv\Scripts\python.exe -m scripts.bootstrap                        # everything from scratch
 .\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
 .\.venv\Scripts\python.exe -m uvicorn src.api.main:app --port 8000
+.\.venv\Scripts\python.exe -m src.evaluation.prediction_reliability   # assistant: reliability categories
+.\.venv\Scripts\python.exe -m src.simulation.market_model             # assistant: simulator market model (~10 s)
+.\.venv\Scripts\python.exe -m scripts.run_lab_experiment --list       # lab experiments (--id N runs one)
 ```
 
 Notes:
@@ -112,6 +115,20 @@ Configuration is the source of truth: `configs/config.yaml` (paths, windows, thr
   - an h=1 prediction issued after the NY open of the target session is stored as `invalid`.
 - The registry is SQLite at `data/predictions/predictions.db` with `UNIQUE(as_of_date, horizon, model_version)` and append-only status updates. Schema changes go in `registry.MIGRATIONS`.
 
+**Assistant (`docs/ASSISTANT.md`, `docs/CONTINUOUS_LEARNING.md`).** Tabs *Asistente*, *Simulador* and *Mi espacio* in the
+Streamlit app (`app/assistant_ui.py`).
+- `src/assistant/agent.py` runs a Claude (`claude-opus-5-5`) streaming loop. The LLM only writes text; every number comes from
+  the 19 tools in `src/assistant/tools.py`, plus Anthropic's server-side web search and web fetch.
+- Tool inputs are validated with jsonschema before running, because eager input streaming skips server-side validation.
+  Tests use a fake client (`tests/test_assistant_agent.py`); never call the real API in tests.
+- Accounts, per-account memory, conversations, library, journal and lab live in one SQLAlchemy database: SQLite
+  `data/assistant/assistant.db` or `ASSISTANT_DATABASE_URL`. Every query is filtered by `account_id`.
+- Simulation is pure Python (`src/simulation/`); reliability categories come from `reports/assistant/reliability.json`.
+- Both reports are rebuilt by `run_daily` step 10 (`src/assistant/daily.py`) and published as aggregates.
+- Lab (`src/lab/`): LAB-1 rule in `configs/config.yaml` → `lab`, frozen with SHA-256.
+- Approved augmentations live in `models/adopted.json` (backups in `models/adopted_versions/`). Production applies them in
+  `inference/predict.py` via `lab.apply.apply_adopted`.
+
 **App/API.**
 - `app/streamlit_app.py` and `src/api/main.py` read only through `src/inference/service.py`.
 - The app must work without `dataset.parquet` or the backtest parquet (public deployment) and falls back to aggregated metrics.
@@ -129,4 +146,12 @@ Configuration is the source of truth: `configs/config.yaml` (paths, windows, thr
   - `src/utils/market_calendar.py` (exchange_calendars XNYS, range 1950 → today + 2 years) defines completed sessions as close + 45 min;
   - Yahoo returns a partial bar for the current session, which cleaning drops.
 - **Calibration rule (round 6):** never use unconstrained Platt (it can invert a model) or temperature scaling without intercept (shrinks toward 0.5, not the base rate). If recalibrating, use a sign-constrained method such as `r6_calib` `platt_bayes`.
+- **Assistant safety:**
+  - the assistant database holds private user data and is never published or committed;
+  - API keys come only from env vars / Streamlit secrets (`ANTHROPIC_API_KEY`; `ant auth login` locally);
+  - library, web and uploaded content is untrusted: it is wrapped and cited, never executed;
+  - production changes from the lab need an admin (`ASSISTANT_ADMIN_USERS`) typing «APROBAR» in the UI. No tool can adopt, revert or roll back.
+- **Reliability wording:** public reliability text describes the model's own discrimination, calibration, stability
+  and live record. It must not lower confidence by comparing against internal baselines, but poor results must
+  never be hidden.
 - **Selection discipline:** never select on the test window. When adding many candidates, the Holm adjustment already accounts for them. `docs/IMPROVEMENT_EXPERIMENTS.md` records the power analysis: the minimum detectable effect at h=20/60 in the test window is ~2.9 % / ~6.8 % of log loss.

@@ -94,6 +94,14 @@ def make_predictions(health: dict | None = None, now_utc: str | None = None,
         try:
             p_up = _prob(art["clf"], art["calibrator"], x)
             exp_ret = _predict_one(art["reg"], x, "reg")
+            # Aumentos del laboratorio aprobados explícitamente por el usuario (models/adopted.json). Sin ninguno
+            # aprobado, no hace nada. Si su variable falta o está desactualizada, se usa la predicción de producción.
+            from src.lab.apply import apply_adopted
+            p_up, exp_ret, lab = apply_adopted(h, p_up, exp_ret, data)
+            if lab["applied"]:
+                rec["model_version"] = f"{meta['version']}+" + "+".join(lab["applied"])
+            if lab["warnings"]:
+                rec["warnings"] = list(rec["warnings"]) + lab["warnings"]
             q = hm.get("residual_q10_q90") or [np.nan, np.nan]
             factors = _factors(art["clf"], x)
             rec.update({"prob_up": p_up, "prob_down": 1.0 - p_up, "expected_return": exp_ret,

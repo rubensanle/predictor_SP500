@@ -28,12 +28,15 @@ ARTIFACTS = [
     "reports/risk_summary.json",
     "reports/reliability_summary.json",   # agregados de fiabilidad (sin series diarias)
     "reports/current_regime.json",        # solo etiquetas del régimen actual
+    "reports/assistant/reliability.json", # categorías de fiabilidad (agregados, sin series diarias)
+    "reports/assistant/market_model.json",  # parámetros derivados del simulador (sin series diarias)
     "reports/feature_catalog.json",
     "reports/data_quality.json",
     "reports/monitoring/health.json",
     "models/production.json",
     "models/registry.json",
     "models/selection.json",
+    "models/adopted.json",                # ajustes del laboratorio aprobados (coeficientes, sin datos)
     # Informes de calidad y de variables: se regeneran en cada ejecución (solo estadísticas agregadas).
     "docs/DATA_QUALITY_REPORT.md",
     "docs/FEATURES_DOCUMENTATION.md",

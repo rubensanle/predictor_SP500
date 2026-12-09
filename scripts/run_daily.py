@@ -86,6 +86,13 @@ def main() -> int:
         live = PredictionRegistry().live_metrics()
         run["steps"]["live_metrics"] = live
         run_health_checks(features=feats or None)  # 9. salud recalculada con las métricas en vivo
+        # 10. Informes agregados del asistente (fiabilidad, parámetros del simulador). Nunca bloquea el flujo.
+        try:
+            from src.assistant.daily import refresh_assistant_reports
+            run["steps"]["assistant_reports"] = refresh_assistant_reports()
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Informes del asistente no actualizados: %s", exc)
+            run["steps"]["assistant_reports"] = {"error": f"{type(exc).__name__}: {exc}"}
         run["status"] = "ok"
     except Exception as exc:  # noqa: BLE001
         log.exception("Fallo en el flujo diario")

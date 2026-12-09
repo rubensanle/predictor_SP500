@@ -38,6 +38,24 @@ def predictions_frame() -> pd.DataFrame:
     return df
 
 
+def closes_from_registry(p: pd.DataFrame | None = None) -> pd.Series:
+    """Cierres reales del S&P 500 que constan en el propio registro de predicciones.
+
+    Precio de referencia de cada predicción válida (cierre de as_of_date) más el precio realizado de las ya
+    evaluadas. No usa ninguna serie de precios externa, así que funciona igual en el despliegue público.
+    """
+    p = predictions_frame() if p is None else p
+    if p is None or p.empty:
+        return pd.Series(dtype=float)
+    ok = p[p["status"] != "invalid"].sort_values("created_at_utc")
+    ref = pd.Series(ok["reference_price"].astype(float).values, index=pd.to_datetime(ok["as_of_date"]))
+    ref = ref[~ref.index.duplicated(keep="last")]
+    ev = ok.dropna(subset=["realized_price", "realized_date"])
+    out = pd.Series(ev["realized_price"].astype(float).values, index=pd.to_datetime(ev["realized_date"]))
+    out = out[~out.index.duplicated(keep="last")]
+    return ref.combine_first(out).sort_index()
+
+
 def latest_valid_by_horizon() -> dict[int, dict]:
     """Última predicción por horizonte; si la última es inválida se devuelve también la última válida."""
     df = predictions_frame()
@@ -65,6 +83,11 @@ def risk_summary() -> dict:
 
 def reliability_summary() -> dict:
     return read_json(path("reports") / "reliability_summary.json", {})
+
+
+def prediction_reliability() -> dict:
+    """Categorías de fiabilidad por horizonte (src/evaluation/prediction_reliability.py)."""
+    return read_json(path("assistant_reports") / "reliability.json", {})
 
 
 def current_regime() -> dict:

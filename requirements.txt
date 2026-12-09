@@ -18,6 +18,7 @@ lightgbm==4.6.0
 shap==0.51.0
 joblib==1.5.3
 statsmodels==0.15.0
+arch==9.0.0                    # GARCH del simulador (src/simulation/market_model.py)
 # Ronda 5 (investigación): búsqueda de hiperparámetros y modelos adicionales
 optuna==5.1.0
 catboost==1.2.10
@@ -29,5 +30,11 @@ streamlit==1.59.2
 fastapi==0.143.1
 uvicorn==0.51.0
 httpx==0.28.1
+# Asistente: API de Claude, cuentas y memoria (SQLite o Postgres), biblioteca
+anthropic==2.18.0
+SQLAlchemy==2.0.51
+psycopg2-binary==2.9.13
+jsonschema==4.26.0
+pypdf==7.3.1
 # Tests
 pytest==9.1.1

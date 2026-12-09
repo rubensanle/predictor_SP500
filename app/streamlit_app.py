@@ -39,12 +39,16 @@ _drop_stale_src_modules()
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
+from app import assistant_ui  # noqa: E402
 from app import components as ui  # noqa: E402
 from src.inference import service  # noqa: E402
 from src.utils.config import get_sources, horizons  # noqa: E402
 
 st.set_page_config(page_title="Previsión S&P 500", page_icon="📈", layout="wide")
 st.markdown(ui.CSS, unsafe_allow_html=True)
+assistant_ui.load_secrets_into_env()   # claves y URL de la base de datos del asistente (Streamlit secrets → entorno)
+BOOT = assistant_ui.bootstrap()
+assistant_ui.sidebar_account(BOOT)
 
 DISCLAIMER = ("Herramienta <b>informativa y experimental</b>: no es asesoramiento financiero ni una "
               "recomendación personalizada, y no garantiza resultados.")
@@ -68,7 +72,7 @@ def load_all():
     return {"latest": service.latest_valid_by_horizon(), "metrics": service.metrics_summary(),
             "health": service.health(), "meta": service.model_metadata(), "catalog": service.feature_catalog(),
             "prices": service.price_history(400), "preds": service.predictions_frame(),
-            "quality": service.data_quality()}
+            "quality": service.data_quality(), "rel": service.prediction_reliability()}
 
 
 def model_label(m: str | None) -> str:
@@ -118,7 +122,21 @@ st.markdown(f'<span class="sp-pill" style="color:{badge[1]};border-color:{badge[
             f'{fmt_ts(health.get("generated_at_utc"))}</span>', unsafe_allow_html=True)
 st.markdown(f'<div class="sp-disclaimer">⚠️ {DISCLAIMER}</div>', unsafe_allow_html=True)
 
-tab_dash, tab_hist, tab_perf, tab_method = st.tabs(["Panel", "Histórico", "Rendimiento del modelo", "Metodología"])
+tab_dash, tab_chat, tab_sim, tab_hist, tab_perf, tab_space, tab_method = st.tabs(
+    ["Panel", "Asistente", "Simulador", "Histórico", "Rendimiento del modelo", "Mi espacio", "Metodología"])
+
+# ------------------------------------------------------------------ ASISTENTE, SIMULADOR, MI ESPACIO
+for _tab, _render in ((tab_chat, lambda: assistant_ui.chat_tab(BOOT)), (tab_sim, assistant_ui.simulator_tab),
+                      (tab_space, assistant_ui.my_space_tab)):
+    with _tab:
+        try:
+            _render()
+        except Exception as _exc:  # noqa: BLE001 - un fallo aquí no debe tumbar el panel de predicciones
+            if type(_exc).__name__ in ("RerunException", "StopException"):
+                raise
+            import logging
+            logging.getLogger(__name__).exception("Fallo en la sección del asistente")
+            st.error("Esta sección no está disponible ahora mismo. El resto de la aplicación sigue funcionando.")
 
 # ------------------------------------------------------------------ PANEL
 with tab_dash:
@@ -158,21 +176,15 @@ with tab_dash:
                 st.markdown(ui.card("Retorno esperado", ui.pct(er, 2, sign=True),
                                     "Es un promedio estimado, no un objetivo: el resultado real puede ser negativo."),
                             unsafe_allow_html=True)
-                level = conf.get("level", "—")
-                vh = (conf.get("vs_hist_mean") or {}).get("test") or {}
-                vh_txt = ""
+                rel_h = (D["rel"].get("horizons") or {}).get(str(h)) or {}
+                level = rel_h.get("category") or conf.get("level", "—")
+                reasons = rel_h.get("reasons") or []
+                sub = " ".join(ui.esc(r) for r in reasons[:2]) or (
+                    f"Calibración histórica: <b>{ui.esc(conf.get('calibration', '—'))}</b>.")
                 if meta.get("version") and show.get("model_version") != meta.get("version"):
-                    # Predicción emitida con una versión anterior del modelo: se muestra su propia confianza.
-                    level = show.get("confidence_level") or "—"
-                    vh = {}
-                    vh_txt = ("<br>Predicción emitida con la versión anterior del modelo; la próxima ejecución "
-                              "diaria usará la versión actual.")
-                if vh.get("p_value") is not None:
-                    vh_txt = (f"<br>Frente a la frecuencia histórica (test 2021-hoy): {ui.pct(vh['d_pct'] / 100, 2, True)}"
-                              f" de error (p = {vh['p_value']:.3f}).")
-                st.markdown(ui.card("Confianza en la dirección", ui.conf_span(level),
-                                    f"Calibración histórica: <b>{ui.esc(conf.get('calibration', '—'))}</b> · "
-                                    f"Ventaja frente a referencias simples: {ui.esc(conf.get('skill', '—'))}.{vh_txt}"),
+                    sub += ("<br>Predicción emitida con la versión anterior del modelo; la próxima ejecución diaria "
+                            "usará la versión actual.")
+                st.markdown(ui.card("Fiabilidad histórica de la dirección", ui.conf_span(level), sub),
                             unsafe_allow_html=True)
             if (meta.get("horizons", {}).get(str(h)) or {}).get("nowcast"):
                 st.info("Esta estimación incorpora la **sesión asiática posterior al cierre de Nueva York** (Nikkei, "
@@ -189,7 +201,7 @@ with tab_dash:
                 with r1:
                     st.markdown(ui.card("Volatilidad esperada", ui.pct(show["vol_forecast"], 1),
                                         f"Anualizada. Movimiento típico en el periodo: ±"
-                                        f"{ui.pct(show['vol_forecast'] * (h / 252) ** 0.5, 1)}.<br>Confianza: "
+                                        f"{ui.pct(show['vol_forecast'] * (h / 252) ** 0.5, 1)}.<br>"
                                         f"{ui.conf_span(rconf.get('vol'))}"), unsafe_allow_html=True)
                 with r2:
                     lo, hi = show.get("return_low"), show.get("return_high")
@@ -197,25 +209,37 @@ with tab_dash:
                               else "histórico, igual en cualquier contexto")
                     st.markdown(ui.card("Rango probable (80 %)", f"{ui.pct(lo, 1, sign=True)} a {ui.pct(hi, 1, sign=True)}",
                                         f"En 8 de cada 10 casos el retorno del periodo debería caer aquí (rango {method})."
-                                        f"<br>Confianza: {ui.conf_span(rconf.get('range'))}"), unsafe_allow_html=True)
+                                        f"<br>{ui.conf_span(rconf.get('range'))}"), unsafe_allow_html=True)
                 with r3:
                     st.markdown(ui.card(f"Probabilidad de caída fuerte",
                                         ui.pct(show["crash_prob"], 1),
                                         f"Probabilidad de que el índice caiga más de un "
                                         f"{ui.pct(-show['crash_threshold'], 0)} en el periodo."
-                                        f"<br>Confianza: {ui.conf_span(rconf.get('crash'))}"), unsafe_allow_html=True)
+                                        f"<br>{ui.conf_span(rconf.get('crash'))}"), unsafe_allow_html=True)
                 st.caption("El riesgo (cuánto puede moverse el mercado) es bastante más predecible que la dirección. "
                            "Estas estimaciones no indican hacia dónde irá el mercado.")
-            with st.expander("¿Qué significa «confianza» aquí?"):
+            with st.expander("¿Qué significa «fiabilidad» aquí?"):
                 st.markdown(
-                    "- **Probabilidad de subida**: lo que estima el modelo para este plazo.\n"
-                    "- **Calibración**: si en el pasado, cuando el sistema decía 60 %, subió ~60 % de las veces "
-                    f"(error medio de calibración en el test: {ui.pct(conf.get('ece_test'), 1)}).\n"
-                    f"- **Acierto histórico** (test 2021-hoy): {ui.pct(conf.get('accuracy_test'), 1)} frente a "
-                    f"una tasa real de subidas del {ui.pct(conf.get('base_rate_test'), 1)}. "
-                    "Acertar a menudo en un mercado que sube a menudo no demuestra capacidad predictiva.\n"
-                    "- **Confianza**: resume calibración y ventaja demostrada frente a modelos simples. "
-                    "No es la probabilidad de acertar.")
+                    "Son tres cosas distintas:\n"
+                    "- **Probabilidad**: lo que estima hoy el modelo para este plazo.\n"
+                    "- **Fiabilidad histórica**: cómo se han comportado fuera de muestra (desde 2010) las "
+                    "probabilidades que emite este modelo: si distinguen los periodos de subida de los de bajada "
+                    "(discriminación), si un 60 % ha acabado en subida ~60 % de las veces (calibración) y si eso se "
+                    "mantiene año a año. No es la probabilidad de acertar.\n"
+                    "- **Incertidumbre**: cuánto puede moverse el índice (volatilidad y rango del 80 %). Existe "
+                    "aunque el modelo sea fiable.")
+                if reasons:
+                    st.markdown("**Por qué esta categoría:**\n" + "\n".join(f"- {r}" for r in reasons))
+                live = rel_h.get("live") or {}
+                if live.get("n"):
+                    st.markdown(f"**En vivo** (predicciones oficiales vencidas desde el {live.get('first')}): "
+                                f"{live['hits']} de {live['n']} con la dirección acertada. Con menos de 30 "
+                                "evaluaciones es una muestra anecdótica.")
+                st.caption("Criterios: alta = límite inferior del intervalo del AUC ≥ 0,60, ECE ≤ 3 puntos, AUC > 0,5 "
+                           "en ≥ 75 % de los años y ≥ 100 observaciones independientes; moderada = límite inferior "
+                           "> 0,52, AUC ≥ 0,55, ECE ≤ 5 puntos, ≥ 60 % de los años y ≥ 50 independientes; evidencia "
+                           "insuficiente con < 30 independientes; limitada en el resto. El acierto direccional no "
+                           "decide la categoría porque depende de la tendencia del mercado.")
             # ---- Ronda 5: evidencia histórica de la probabilidad y fiabilidad en el régimen actual
             ev = service.evidence_for(h, p_up)
             if ev:

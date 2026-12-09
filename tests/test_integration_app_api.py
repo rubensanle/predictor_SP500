@@ -71,7 +71,17 @@ def isolated_src_modules():
             del sys._sp500_src_mtimes
 
 
-def test_streamlit_app_renders_without_errors(isolated_src_modules):
+@pytest.fixture
+def temp_assistant_db(tmp_path, monkeypatch):
+    """Base de datos del asistente temporal: los tests nunca tocan data/assistant/assistant.db."""
+    monkeypatch.setenv("ASSISTANT_DATABASE_URL", f"sqlite:///{(tmp_path / 'assistant.db').as_posix()}")
+    monkeypatch.delenv("ASSISTANT_ADMIN_USERS", raising=False)
+
+
+MAIN_TABS = ("Panel", "Asistente", "Simulador", "Histórico", "Rendimiento del modelo", "Mi espacio", "Metodología")
+
+
+def test_streamlit_app_renders_without_errors(isolated_src_modules, temp_assistant_db):
     from streamlit.testing.v1 import AppTest
 
     at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=120)
@@ -79,7 +89,8 @@ def test_streamlit_app_renders_without_errors(isolated_src_modules):
     assert not at.exception, at.exception
     texts = " ".join(m.value for m in at.markdown)
     assert "informativa y experimental" in texts
-    assert len(at.tabs) == 4
+    labels = [t.label for t in at.tabs]
+    assert all(lab in labels for lab in MAIN_TABS), labels
     # Cambiar de horizonte no debe romper la app
     for h in (1, 20, 60):
         at.segmented_control(key="h_sel").set_value(h).run()
@@ -123,3 +134,25 @@ def test_live_charts_build_from_registry():
     ev = df[df["status"] == "evaluated"]
     for r in ev.itertuples():
         assert abs(real[pd.Timestamp(r.realized_date)] - r.realized_price) / r.realized_price < 0.01
+
+
+def test_streamlit_account_flow(isolated_src_modules, temp_assistant_db):
+    """Crear cuenta desde la barra lateral, ver el chat y guardar un recuerdo (sin llamar a la API de Claude)."""
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=120)
+    at.run()
+    at.text_input(key="reg_user").input("prueba_app")
+    at.text_input(key="reg_pw").input("clave-segura-123")
+    at.text_input(key="reg_pw2").input("clave-segura-123")
+    at.checkbox(key="reg_ok").check()
+    at.button(key="reg_submit").click().run()
+    assert not at.exception, at.exception
+    assert at.session_state["account"].username == "prueba_app"
+    labels = [t.label for t in at.tabs]
+    assert {"Biblioteca", "Diario de decisiones", "Memoria", "Laboratorio", "Cuenta"} <= set(labels)
+    assert any("Prueba con" in m.value for m in at.markdown)
+    at.text_input(key="mem_content").input("Invierte en euros con horizonte de 10 años")
+    at.button(key="mem_submit").click().run()
+    assert not at.exception, at.exception
+    assert any("horizonte de 10 años" in m.value for m in at.markdown)

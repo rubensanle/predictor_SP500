@@ -20,6 +20,11 @@ paths:
   reports: reports
   figures: reports/figures
   logs: logs
+  # Asistente (docs/ASSISTANT.md). Datos privados de las cuentas: nunca se versionan ni se publican.
+  # En la nube se usa ASSISTANT_DATABASE_URL (Postgres) en lugar de este fichero.
+  assistant_db: data/assistant/assistant.db
+  assistant_reports: reports/assistant      # agregados publicables (fiabilidad, modelo de mercado, instantánea)
+  lab_dir: data/lab                         # laboratorio experimental (local, no se versiona)
 
 target:
   # Convención única de precios: nivel de cierre del índice S&P 500 (^GSPC, retorno de precio,
@@ -63,6 +68,65 @@ evaluation:
     vix_high: 25
     trend_window: 60
     trend_threshold: 0.05
+
+lab:
+  # Entorno experimental SEPARADO de producción (docs/CONTINUOUS_LEARNING.md). Regla de decisión LAB-1,
+  # fijada antes de ver resultados y congelada (SHA-256) en cada experimento.
+  rule_version: LAB-1
+  max_holm_p: 0.10               # DM (HAC) ajustado por Holm sobre todas las comparaciones del experimento
+  min_share_years_improved: 0.6  # estabilidad: mejora en al menos el 60 % de los años de validación
+  require_both_halves: true      # y en las dos mitades de la ventana de validación
+  max_ece_increase: 0.01         # la ECE no puede empeorar más de 1 punto, salvo por infraconfianza (pendiente >= 1)
+  shrinkage_retain: 0.5          # contracción fija (no se ajusta): conserva ~50 % del coeficiente sin penalizar
+  min_train_sessions: 1000       # mínimo de sesiones de entrenamiento por pliegue del aumento
+  min_validation_coverage: 0.8   # la variable debe existir en >= 80 % de las sesiones de validación
+  max_staleness_sessions: 5      # en producción, un aumento adoptado se omite si su variable lleva más sesiones sin dato
+
+assistant:
+  # Modelo de lenguaje: SOLO redacta y razona; todos los números salen de las herramientas (src/assistant/tools.py).
+  model: claude-opus-5-5
+  effort: medium                 # low | medium | high | xhigh | max (coste y latencia crecen con el nivel)
+  max_tokens: 32000              # por respuesta (en streaming)
+  max_tool_rounds: 12            # rondas de herramientas por mensaje del usuario
+  history_messages: 24           # mensajes previos de la conversación que se reenvían (solo texto visible)
+  web_search_max_uses: 5         # búsquedas web por mensaje (herramienta del servidor de Anthropic)
+  web_fetch_max_uses: 3          # páginas web leídas por mensaje
+  # Control de gasto: límites diarios. 0 = sin límite.
+  daily_messages_per_account: 60
+  daily_output_tokens_global: 1500000
+  registration: open             # open | invite (con invite, exige ASSISTANT_INVITE_CODE)
+  min_password_length: 10
+  max_failed_logins: 5
+  lockout_minutes: 15
+  library:
+    chunk_chars: 1200
+    chunk_overlap: 200
+    near_duplicate_threshold: 0.85   # similitud coseno TF-IDF a partir de la cual un documento es casi duplicado
+    max_document_chars: 400000
+    stale_months: {macro: 3, tipos: 3, inflacion: 3, empleo: 3, sentimiento: 2, volatilidad: 2, resultados: 6,
+                   geopolitica: 3, tecnico: 1, valoracion: 12, credito: 6, liquidez: 6, inversores: 0, otro: 12}
+
+reliability:
+  # Fiabilidad de las predicciones (src/evaluation/prediction_reliability.py, docs/ASSISTANT.md). Criterios fijados
+  # ANTES de calcularlos. Se basan en propiedades del propio modelo fuera de muestra: discriminación (AUC con
+  # intervalo bootstrap por bloques), calibración (ECE) y estabilidad temporal. El acierto direccional no decide la
+  # categoría porque depende de la tendencia del mercado (subir el 74 % de las veces a 3 meses no es mérito del modelo).
+  sample_start: "2010-01-01"     # validación + test (ambos fuera de muestra en el walk-forward)
+  bootstrap_reps: 1000
+  ci_level: 0.90
+  min_n_eff_any: 30              # por debajo: "Evidencia insuficiente"
+  high: {auc_ci_low: 0.60, max_ece: 0.03, min_share_years: 0.75, min_n_eff: 100}
+  moderate: {auc_ci_low: 0.52, min_auc: 0.55, max_ece: 0.05, min_share_years: 0.60, min_n_eff: 50}
+  min_live_for_category: 30      # el histórico en vivo solo influye en la categoría con >= 30 evaluaciones
+  live_downgrade: {auc_at_most: 0.50, ece_above: 0.10}   # con >= 30 evaluaciones en vivo: rebaja un nivel
+
+simulation:
+  default_sims: 10000
+  max_sims: 50000
+  max_years: 30
+  block_mean_sessions: 20        # longitud media de bloque del bootstrap estacionario
+  sessions_per_year: 252
+  fan_points: 60
 
 monitoring:
   max_staleness_sessions: 1
