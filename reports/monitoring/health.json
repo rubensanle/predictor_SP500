@@ -1,27 +1,27 @@
 {
-  "generated_at_utc": "2026-12-09T10:36:39Z",
+  "generated_at_utc": "2026-12-10T12:25:02Z",
   "status": "ok",
   "predictions_allowed": true,
   "checks": [
     {
       "name": "ingestion",
       "status": "ok",
-      "message": "Última ingesta 2026-12-09T10:35:29Z: 68 series ok",
+      "message": "Última ingesta 2026-12-10T12:24:07Z: 68 series ok",
       "details": {}
     },
     {
       "name": "freshness",
       "status": "ok",
-      "message": "Último dato 2026-12-08; última sesión cerrada 2026-12-08 (0 sesiones de retraso)",
+      "message": "Último dato 2026-12-09; última sesión cerrada 2026-12-09 (0 sesiones de retraso)",
       "details": {
         "lag": 0,
-        "expected": "2026-12-08"
+        "expected": "2026-12-09"
       }
     },
     {
       "name": "anomaly",
       "status": "ok",
-      "message": "Último retorno 0.48% (0.6 desv. robustas)",
+      "message": "Último retorno 0.01% (0.0 desv. robustas)",
       "details": {}
     },
     {
@@ -41,26 +41,26 @@
     {
       "name": "drift",
       "status": "ok",
-      "message": "Deriva de distribución: PSI mediano 2.83 en las últimas 60 sesiones, percentil 17% de su historia (aviso si > 95 %)",
+      "message": "Deriva de distribución: PSI mediano 2.81 en las últimas 60 sesiones, percentil 17% de su historia (aviso si > 95 %)",
       "details": {
         "top_psi": {
-          "cpi_yoy": 8.319460223175163,
-          "aaii_bull_bear_ma8": 8.280741334601181,
-          "y3m": 8.270413964960861,
-          "liv_exp_6m": 8.213785468037955,
-          "liv_exp_12m": 8.207599306260983,
-          "skew_level": 7.390732397020077,
-          "baa10y": 7.285825664267034,
-          "y3m_chg_60": 7.185845426372235
+          "cpi_yoy": 8.317512371982367,
+          "aaii_bull_bear_ma8": 8.278820439561851,
+          "y3m": 8.268500350382498,
+          "liv_exp_6m": 8.211910127288467,
+          "liv_exp_12m": 8.205728092455463,
+          "skew_level": 7.332241153215008,
+          "baa10y": 7.28409879695736,
+          "y3m_chg_60": 7.184167204012679
         },
-        "psi_median": 2.8320027858106647,
+        "psi_median": 2.8143613924980317,
         "historical_percentile": 0.16981132075471697
       }
     },
     {
       "name": "model",
       "status": "ok",
-      "message": "Modelo v20261203-2e2e8480 entrenado con datos hasta 2026-12-02 (7 días)",
+      "message": "Modelo v20261203-2e2e8480 entrenado con datos hasta 2026-12-02 (8 días)",
       "details": {
         "version": "v20261203-2e2e8480"
       }
@@ -68,17 +68,17 @@
     {
       "name": "degradation_h1",
       "status": "ok",
-      "message": "h=1: 6 predicciones evaluadas en vivo (< 30: insuficiente para medir degradación)",
+      "message": "h=1: 7 predicciones evaluadas en vivo (< 30: insuficiente para medir degradación)",
       "details": {
-        "n": 6
+        "n": 7
       }
     },
     {
       "name": "degradation_h5",
       "status": "ok",
-      "message": "h=5: 2 predicciones evaluadas en vivo (< 30: insuficiente para medir degradación)",
+      "message": "h=5: 3 predicciones evaluadas en vivo (< 30: insuficiente para medir degradación)",
       "details": {
-        "n": 2
+        "n": 3
       }
     },
     {

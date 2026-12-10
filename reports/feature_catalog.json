@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-09T10:36:01Z",
-  "data_version": "dbc899496270",
-  "dataset_version": "2cee211c3c1d",
+  "generated_at_utc": "2026-12-10T12:24:33Z",
+  "data_version": "505a3ea95daf",
+  "dataset_version": "6d16ce75a500",
   "families": {
     "price": "Retornos pasados y momentum del S&P 500: persistencia (momentum) o reversión de tendencias.",
     "trend": "Medias móviles, cruces, pendientes y posición del precio en su rango anual: régimen de tendencia.",
@@ -482,7 +482,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Estructura temporal del VIX (>1 = tensión)",
       "first_valid": "2009-09-18",
-      "missing_pct_since_1991": 52.13
+      "missing_pct_since_1991": 52.12
     },
     "vix9d_vix": {
       "name": "vix9d_vix",
@@ -495,7 +495,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Volatilidad a 9 días frente a 30 días",
       "first_valid": "2011-01-04",
-      "missing_pct_since_1991": 55.73
+      "missing_pct_since_1991": 55.72
     },
     "vvix_level": {
       "name": "vvix_level",
@@ -508,7 +508,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Volatilidad del VIX (VVIX)",
       "first_valid": "2006-03-06",
-      "missing_pct_since_1991": 42.54
+      "missing_pct_since_1991": 42.53
     },
     "vvix_vix": {
       "name": "vvix_vix",
@@ -521,7 +521,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "VVIX relativo al VIX",
       "first_valid": "2006-03-06",
-      "missing_pct_since_1991": 42.54
+      "missing_pct_since_1991": 42.53
     },
     "y3m": {
       "name": "y3m",
@@ -690,7 +690,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Variación del oro en 20 sesiones",
       "first_valid": "2000-09-28",
-      "missing_pct_since_1991": 27.21
+      "missing_pct_since_1991": 27.2
     },
     "oil_ret_20": {
       "name": "oil_ret_20",
@@ -781,7 +781,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Bonos ligados a inflación frente a Tesoro",
       "first_valid": "2004-01-06",
-      "missing_pct_since_1991": 36.26
+      "missing_pct_since_1991": 36.25
     },
     "rsp_spy_rel_20": {
       "name": "rsp_spy_rel_20",
@@ -794,7 +794,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "S&P equiponderado frente al normal (20 sesiones)",
       "first_valid": "2003-05-30",
-      "missing_pct_since_1991": 34.58
+      "missing_pct_since_1991": 34.57
     },
     "rsp_spy_rel_60": {
       "name": "rsp_spy_rel_60",
@@ -1080,7 +1080,7 @@
       "missing": "NaN si no hay FRED_API_KEY o antes del primer vintage",
       "label_es": "Condiciones financieras",
       "first_valid": "2011-06-03",
-      "missing_pct_since_1991": 56.88
+      "missing_pct_since_1991": 56.87
     },
     "nfci_chg_4w": {
       "name": "nfci_chg_4w",
@@ -1093,7 +1093,7 @@
       "missing": "NaN si no hay FRED_API_KEY o antes del primer vintage",
       "label_es": "Cambio de condiciones financieras",
       "first_valid": "2011-06-30",
-      "missing_pct_since_1991": 57.09
+      "missing_pct_since_1991": 57.08
     },
     "baa10y": {
       "name": "baa10y",
@@ -2055,7 +2055,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Valoración CAPE (Shiller, log)",
       "first_valid": "1953-01-02",
-      "missing_pct_since_1991": 2.06
+      "missing_pct_since_1991": 2.07
     },
     "cape_pct": {
       "name": "cape_pct",
@@ -2068,7 +2068,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "CAPE frente a su historia (percentil)",
       "first_valid": "1954-01-04",
-      "missing_pct_since_1991": 2.06
+      "missing_pct_since_1991": 2.07
     },
     "earnings_yield": {
       "name": "earnings_yield",
@@ -2081,7 +2081,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Rentabilidad por beneficios",
       "first_valid": "1953-01-02",
-      "missing_pct_since_1991": 2.06
+      "missing_pct_since_1991": 2.07
     },
     "excess_cape_yield": {
       "name": "excess_cape_yield",
@@ -2094,7 +2094,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Prima de rentabilidad de las acciones frente al bono real",
       "first_valid": "1962-01-02",
-      "missing_pct_since_1991": 2.06
+      "missing_pct_since_1991": 2.07
     },
     "fed_model_gap": {
       "name": "fed_model_gap",
@@ -2107,7 +2107,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Rentabilidad por beneficios menos bono a 10 años",
       "first_valid": "1962-01-02",
-      "missing_pct_since_1991": 2.06
+      "missing_pct_since_1991": 2.07
     },
     "div_yield": {
       "name": "div_yield",
@@ -2250,7 +2250,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Confianza del consumidor",
       "first_valid": "1998-08-31",
-      "missing_pct_since_1991": 21.41
+      "missing_pct_since_1991": 21.4
     },
     "umcsent_chg_3m": {
       "name": "umcsent_chg_3m",
@@ -2341,7 +2341,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Emergentes frente a EE. UU. (20)",
       "first_valid": "2003-05-13",
-      "missing_pct_since_1991": 34.45
+      "missing_pct_since_1991": 34.44
     },
     "value_growth_rel_20": {
       "name": "value_growth_rel_20",
@@ -2393,7 +2393,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Emergentes frente a EE. UU. (60)",
       "first_valid": "2003-07-10",
-      "missing_pct_since_1991": 34.89
+      "missing_pct_since_1991": 34.88
     },
     "value_growth_rel_60": {
       "name": "value_growth_rel_60",
@@ -2458,37 +2458,37 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Variación del cobre (20)",
       "first_valid": "2000-09-28",
-      "missing_pct_since_1991": 27.21
+      "missing_pct_since_1991": 27.2
     }
   },
   "targets": {
     "1": {
-      "n": 18607,
+      "n": 18608,
       "n_zero": 99,
       "pct_up": 0.5307,
-      "mean": 0.00035204381891441134,
-      "std": 0.010020734784802532
+      "mean": 0.00035203222925924387,
+      "std": 0.010020465632649127
     },
     "5": {
-      "n": 18603,
+      "n": 18604,
       "n_zero": 36,
-      "pct_up": 0.5657,
-      "mean": 0.0017542247011208389,
-      "std": 0.021910539967718506
+      "pct_up": 0.5656,
+      "mean": 0.0017530904867998215,
+      "std": 0.021910497221624536
     },
     "20": {
-      "n": 18588,
+      "n": 18589,
       "n_zero": 12,
       "pct_up": 0.6147,
-      "mean": 0.00699753985609535,
-      "std": 0.04239947091671307
+      "mean": 0.0069952832500010794,
+      "std": 0.0423994467003611
     },
     "60": {
-      "n": 18548,
+      "n": 18549,
       "n_zero": 9,
-      "pct_up": 0.6641,
-      "mean": 0.021145443510309312,
-      "std": 0.07196931879343435
+      "pct_up": 0.664,
+      "mean": 0.021141974874532597,
+      "std": 0.07196892916919016
     }
   }
 }
