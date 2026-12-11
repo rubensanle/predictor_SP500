@@ -110,6 +110,9 @@ Configuration is the source of truth: `configs/config.yaml` (paths, windows, thr
 **Daily operation.**
 - `scripts/run_daily.py` runs: calendar → incremental ingestion (re-runs if VIX/rates lag) → dataset → `monitoring.health` → `inference.predict.predict_and_register` → `registry.update_matured`.
 - `health` gates predictions: a critical check produces `invalid` rows.
+- Network drops after the laptop wakes are expected:
+  - `publish_artifacts` retries the push 5 times (about 7.5 minutes in total) and also pushes commits left over from an earlier failed push;
+  - if FRED is unreachable, `market_model` reuses the previous EUR/USD parameters and marks them `reused_from`, because the EUR simulator fails without them.
 - Predictions are **nowcasts**:
   - models that use `asia_*` features are `deferred` (not stored) until the Asian session is available;
   - an h=1 prediction issued after the NY open of the target session is stored as `invalid`.

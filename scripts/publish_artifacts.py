@@ -14,12 +14,18 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+import time
 
 from src.utils.config import PROJECT_ROOT, get_config
 from src.utils.io import read_json, utc_now_str
 from src.utils.logging_setup import get_logger
 
 log = get_logger("publish_artifacts")
+
+# Al salir de la suspensión la red puede tardar o cortarse unos minutos: se reintenta el push con esperas de
+# 30 s, 1, 2 y 4 min (unos 7,5 min en total, dentro del límite de 1 h de la tarea programada).
+PUSH_ATTEMPTS = 5
+PUSH_WAIT_S = 30
 
 ARTIFACTS = [
     "data/predictions/predictions.db",
@@ -70,18 +76,41 @@ def publish() -> int:
     files = [f for f in files if (PROJECT_ROOT / f).exists()]
     _git("add", "-f", *files)
     if _git("diff", "--cached", "--quiet", check=False).returncode == 0:
-        log.info("Sin cambios en los artefactos publicados")
-        return 0
-    res = _git("commit", "-m", f"daily: artefactos {utc_now_str()}", check=False)
-    if res.returncode != 0:
-        log.error("git commit falló (código %s): %s", res.returncode, (res.stderr or res.stdout).strip()[:300])
-        return 1
-    res = _git("push", "origin", "HEAD", check=False)
-    if res.returncode != 0:
-        log.error("git push falló: %s", res.stderr.strip()[:300])
+        if not _ahead_of_remote():
+            log.info("Sin cambios en los artefactos publicados")
+            return 0
+        log.info("Sin cambios nuevos, pero hay commits sin subir de una publicación anterior")
+    else:
+        res = _git("commit", "-m", f"daily: artefactos {utc_now_str()}", check=False)
+        if res.returncode != 0:
+            log.error("git commit falló (código %s): %s", res.returncode, (res.stderr or res.stdout).strip()[:300])
+            return 1
+    if not _push():
         return 1
     log.info("Artefactos publicados (%d ficheros)", len(files))
     return 0
+
+
+def _ahead_of_remote() -> bool:
+    """True si hay commits locales sin subir (p. ej. de un push que falló). Ante la duda, se intenta subir."""
+    res = _git("rev-list", "--count", "@{u}..HEAD", check=False)
+    return res.returncode != 0 or res.stdout.strip() not in ("", "0")
+
+
+def _push() -> bool:
+    for attempt in range(1, PUSH_ATTEMPTS + 1):
+        res = _git("push", "origin", "HEAD", check=False)
+        if res.returncode == 0:
+            return True
+        err = res.stderr.strip()[:300]
+        if attempt == PUSH_ATTEMPTS:
+            log.error("git push falló tras %d intentos: %s. El commit queda en local y se subirá en la próxima "
+                      "publicación.", PUSH_ATTEMPTS, err)
+            return False
+        wait = PUSH_WAIT_S * 2 ** (attempt - 1)
+        log.warning("git push falló (intento %d/%d), reintento en %d s: %s", attempt, PUSH_ATTEMPTS, wait, err)
+        time.sleep(wait)
+    return False
 
 
 if __name__ == "__main__":

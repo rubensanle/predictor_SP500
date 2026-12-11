@@ -291,6 +291,23 @@ def fx_eurusd_model(r_spx: pd.Series) -> dict | None:
             "drift_assumption": "sin tendencia esperada del tipo de cambio (media cero)"}
 
 
+def fx_with_fallback(r_spx: pd.Series, previous: dict | None) -> dict | None:
+    """Parámetros de EUR/USD; si FRED no responde, los del informe anterior.
+
+    Sin ellos el simulador en euros no funciona, y son estadísticas de más de 25 años que apenas cambian de un
+    día a otro. Un corte de red durante la ejecución diaria no debe dejar la app pública sin simulador en euros.
+    """
+    fx = fx_eurusd_model(r_spx)
+    if fx is not None:
+        return fx
+    prev = (previous or {}).get("fx_eurusd")
+    if not prev:
+        return None
+    log.warning("EUR/USD: FRED no disponible, se reutilizan los parámetros del informe anterior "
+                "(datos hasta %s)", prev.get("last_date"))
+    return {**prev, "reused_from": prev.get("reused_from") or (previous or {}).get("generated_at_utc")}
+
+
 # ------------------------------------------------------------------------------------------------ construcción
 def build_market_model(write: bool = True, with_fx: bool = True) -> dict:
     panel = load_panel()
@@ -314,7 +331,7 @@ def build_market_model(write: bool = True, with_fx: bool = True) -> dict:
     out["dividend_yield"] = dividend_yield_estimate(panel)
     out["cash_rate_usd"] = cash_rate_usd(panel)
     out["macro"] = macro_snapshot()
-    out["fx_eurusd"] = fx_eurusd_model(r) if with_fx else None
+    out["fx_eurusd"] = fx_with_fallback(r, read_json(report_path(), {})) if with_fx else None
     out["bootstrap_available_locally"] = True
     if write:
         write_json(out, report_path())
