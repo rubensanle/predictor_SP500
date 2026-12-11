@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-11T11:53:17Z",
+  "generated_at_utc": "2026-12-11T11:55:52Z",
   "as_of_date": "2026-12-10",
   "index": "S&P 500 (^GSPC), rentabilidad de precio",
   "garch": {
@@ -2053,30 +2053,30 @@
     "states": [
       {
         "name": "calma",
-        "mu": 0.0008012939684770775,
-        "sigma": 0.00677270167296888
+        "mu": 0.0008012981026256767,
+        "sigma": 0.0067726745204959105
       },
       {
         "name": "turbulencia",
-        "mu": -0.0008510690691293,
-        "sigma": 0.018155254935322152
+        "mu": -0.0008507451909507696,
+        "sigma": 0.01815522399566646
       }
     ],
     "transition": [
       [
-        0.9867962466700735,
-        0.013203753329926515
+        0.9867966558221719,
+        0.013203344177828091
       ],
       [
-        0.031851652602375505,
-        0.9681483473976245
+        0.03185651186272777,
+        0.9681434881372722
       ]
     ],
     "expected_duration_sessions": [
-      75.73604073119756,
-      31.39554523225644
+      75.73838767902943,
+      31.390756285844464
     ],
-    "current_prob_turbulence": 0.9979099264195954,
+    "current_prob_turbulence": 0.9979097219507769,
     "share_time_turbulence": 0.2852536543422184
   },
   "horizon_stats": {
@@ -2432,6 +2432,18 @@
       "age_days": 12
     }
   },
-  "fx_eurusd": null,
+  "fx_eurusd": {
+    "series": "DEXUSEU (FRED): dólares por euro",
+    "sample": [
+      "1999-01-05",
+      "2026-12-04"
+    ],
+    "n": 6960,
+    "vol_annualized": 0.0911,
+    "corr_with_spx_daily": 0.0704,
+    "last": 1.0841,
+    "last_date": "2026-12-04",
+    "drift_assumption": "sin tendencia esperada del tipo de cambio (media cero)"
+  },
   "bootstrap_available_locally": true
 }
