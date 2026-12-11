@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-10T12:24:33Z",
-  "data_version": "505a3ea95daf",
-  "dataset_version": "6d16ce75a500",
+  "generated_at_utc": "2026-12-11T11:52:28Z",
+  "data_version": "a37262e43c44",
+  "dataset_version": "bb6c273a0239",
   "families": {
     "price": "Retornos pasados y momentum del S&P 500: persistencia (momentum) o reversión de tendencias.",
     "trend": "Medias móviles, cruces, pendientes y posición del precio en su rango anual: régimen de tendencia.",
@@ -729,7 +729,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Cobre frente a oro (ciclo económico)",
       "first_valid": "2000-11-24",
-      "missing_pct_since_1991": 27.65
+      "missing_pct_since_1991": 27.64
     },
     "hyg_ief_rel_20": {
       "name": "hyg_ief_rel_20",
@@ -742,7 +742,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Bonos high yield frente a Tesoro (20 sesiones)",
       "first_valid": "2007-05-09",
-      "missing_pct_since_1991": 45.54
+      "missing_pct_since_1991": 45.53
     },
     "hyg_ief_rel_60": {
       "name": "hyg_ief_rel_60",
@@ -755,7 +755,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Bonos high yield frente a Tesoro (60 sesiones)",
       "first_valid": "2007-07-06",
-      "missing_pct_since_1991": 45.98
+      "missing_pct_since_1991": 45.97
     },
     "lqd_ief_rel_20": {
       "name": "lqd_ief_rel_20",
@@ -768,7 +768,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Bonos grado inversión frente a Tesoro",
       "first_valid": "2002-08-27",
-      "missing_pct_since_1991": 32.48
+      "missing_pct_since_1991": 32.47
     },
     "tip_ief_rel_20": {
       "name": "tip_ief_rel_20",
@@ -807,7 +807,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "S&P equiponderado frente al normal (60 sesiones)",
       "first_valid": "2003-07-28",
-      "missing_pct_since_1991": 35.02
+      "missing_pct_since_1991": 35.01
     },
     "sector_pct_above_sma50": {
       "name": "sector_pct_above_sma50",
@@ -833,7 +833,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Porcentaje de sectores por encima de su media de 200",
       "first_valid": "1999-10-07",
-      "missing_pct_since_1991": 24.48
+      "missing_pct_since_1991": 24.47
     },
     "sector_dispersion_20": {
       "name": "sector_dispersion_20",
@@ -846,7 +846,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Dispersión entre sectores",
       "first_valid": "1999-01-22",
-      "missing_pct_since_1991": 22.5
+      "missing_pct_since_1991": 22.49
     },
     "defensive_cyclical_20": {
       "name": "defensive_cyclical_20",
@@ -859,7 +859,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Sectores defensivos frente a cíclicos",
       "first_valid": "1999-01-22",
-      "missing_pct_since_1991": 22.5
+      "missing_pct_since_1991": 22.49
     },
     "day_of_week": {
       "name": "day_of_week",
@@ -1067,7 +1067,7 @@
       "missing": "NaN si no hay FRED_API_KEY o antes del primer vintage",
       "label_es": "Peticiones de desempleo (interanual)",
       "first_valid": "2010-06-04",
-      "missing_pct_since_1991": 54.09
+      "missing_pct_since_1991": 54.08
     },
     "nfci": {
       "name": "nfci",
@@ -1119,7 +1119,7 @@
       "missing": "NaN si no hay FRED_API_KEY o antes del primer vintage",
       "label_es": "Inflación esperada a 10 años",
       "first_valid": "2003-01-03",
-      "missing_pct_since_1991": 33.46
+      "missing_pct_since_1991": 33.45
     },
     "baa10y_chg_20": {
       "name": "baa10y_chg_20",
@@ -1184,7 +1184,7 @@
       "missing": "NaN antes de 1987 (COT) / 1998 (FINRA)",
       "label_es": "Crecimiento anual de la deuda en margen",
       "first_valid": "1998-03-23",
-      "missing_pct_since_1991": 20.17
+      "missing_pct_since_1991": 20.16
     },
     "margin_debt_chg_3m": {
       "name": "margin_debt_chg_3m",
@@ -1210,7 +1210,7 @@
       "missing": "NaN si esa sesión no había cerrado a la hora de ejecución (festivos)",
       "label_es": "Sesión asiática posterior al cierre (Nikkei 225)",
       "first_valid": "1965-01-05",
-      "missing_pct_since_1991": 5.85
+      "missing_pct_since_1991": 5.84
     },
     "asia_asx_ret": {
       "name": "asia_asx_ret",
@@ -2055,7 +2055,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Valoración CAPE (Shiller, log)",
       "first_valid": "1953-01-02",
-      "missing_pct_since_1991": 2.07
+      "missing_pct_since_1991": 2.08
     },
     "cape_pct": {
       "name": "cape_pct",
@@ -2068,7 +2068,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "CAPE frente a su historia (percentil)",
       "first_valid": "1954-01-04",
-      "missing_pct_since_1991": 2.07
+      "missing_pct_since_1991": 2.08
     },
     "earnings_yield": {
       "name": "earnings_yield",
@@ -2081,7 +2081,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Rentabilidad por beneficios",
       "first_valid": "1953-01-02",
-      "missing_pct_since_1991": 2.07
+      "missing_pct_since_1991": 2.08
     },
     "excess_cape_yield": {
       "name": "excess_cape_yield",
@@ -2094,7 +2094,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Prima de rentabilidad de las acciones frente al bono real",
       "first_valid": "1962-01-02",
-      "missing_pct_since_1991": 2.07
+      "missing_pct_since_1991": 2.08
     },
     "fed_model_gap": {
       "name": "fed_model_gap",
@@ -2107,7 +2107,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Rentabilidad por beneficios menos bono a 10 años",
       "first_valid": "1962-01-02",
-      "missing_pct_since_1991": 2.07
+      "missing_pct_since_1991": 2.08
     },
     "div_yield": {
       "name": "div_yield",
@@ -2354,7 +2354,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Valor frente a crecimiento (20)",
       "first_valid": "2000-06-26",
-      "missing_pct_since_1991": 26.48
+      "missing_pct_since_1991": 26.47
     },
     "djt_dji_rel_60": {
       "name": "djt_dji_rel_60",
@@ -2406,7 +2406,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Valor frente a crecimiento (60)",
       "first_valid": "2000-08-22",
-      "missing_pct_since_1991": 26.92
+      "missing_pct_since_1991": 26.91
     },
     "tlt_ret_20": {
       "name": "tlt_ret_20",
@@ -2419,7 +2419,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Bonos largos del Tesoro (20 sesiones)",
       "first_valid": "2002-08-27",
-      "missing_pct_since_1991": 32.48
+      "missing_pct_since_1991": 32.47
     },
     "stock_tlt_corr_60": {
       "name": "stock_tlt_corr_60",
@@ -2432,7 +2432,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Correlación acciones-bonos largos",
       "first_valid": "2002-10-09",
-      "missing_pct_since_1991": 32.81
+      "missing_pct_since_1991": 32.8
     },
     "gold_spx_rel_60": {
       "name": "gold_spx_rel_60",
@@ -2445,7 +2445,7 @@
       "missing": "NaN antes del inicio de la serie; GBM: nativo; lineales: mediana del train",
       "label_es": "Oro frente al S&P 500 (60)",
       "first_valid": "2000-11-24",
-      "missing_pct_since_1991": 27.65
+      "missing_pct_since_1991": 27.64
     },
     "copper_ret_20": {
       "name": "copper_ret_20",
@@ -2463,32 +2463,32 @@
   },
   "targets": {
     "1": {
-      "n": 18608,
+      "n": 18609,
       "n_zero": 99,
       "pct_up": 0.5307,
-      "mean": 0.00035203222925924387,
-      "std": 0.010020465632649127
+      "mean": 0.00035044740412527,
+      "std": 0.010022528379779136
     },
     "5": {
-      "n": 18604,
+      "n": 18605,
       "n_zero": 36,
       "pct_up": 0.5656,
-      "mean": 0.0017530904867998215,
-      "std": 0.021910497221624536
+      "mean": 0.0017503878362550153,
+      "std": 0.021913009394242018
     },
     "20": {
-      "n": 18589,
+      "n": 18590,
       "n_zero": 12,
-      "pct_up": 0.6147,
-      "mean": 0.0069952832500010794,
-      "std": 0.0423994467003611
+      "pct_up": 0.6146,
+      "mean": 0.006990862952800722,
+      "std": 0.04240258957399839
     },
     "60": {
-      "n": 18549,
+      "n": 18550,
       "n_zero": 9,
       "pct_up": 0.664,
-      "mean": 0.021141974874532597,
-      "std": 0.07196892916919016
+      "mean": 0.021137228504093147,
+      "std": 0.07196989249634284
     }
   }
 }
