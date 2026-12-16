@@ -158,6 +158,7 @@ user removed the chat, accounts, library, journal and lab tabs (no paid Claude p
   - all dates are NYSE session dates without timezone;
   - `src/utils/market_calendar.py` (exchange_calendars XNYS, range 1950 → today + 2 years) defines completed sessions as close + 45 min;
   - Yahoo returns a partial bar for the current session, which cleaning drops.
+  - Yahoo sometimes also returns the last *completed* session without a close when the request runs up to today (this happened with 2026-12-15). `yahoo.refill_missing_closes` re-requests each such recent date on its own, which returns the full bar.
 - **Calibration rule (round 6):** never use unconstrained Platt (it can invert a model) or temperature scaling without intercept (shrinks toward 0.5, not the base rate). If recalibrating, use a sign-constrained method such as `r6_calib` `platt_bayes`.
 - **Assistant safety:**
   - the assistant database holds private user data and is never published or committed;

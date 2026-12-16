@@ -23,14 +23,42 @@ COLUMN_MAP = {"Open": "open", "High": "high", "Low": "low", "Close": "close", "A
               "Volume": "volume"}
 
 
-def _download(symbol: str, start: str | None) -> pd.DataFrame:
+def _download(symbol: str, start: str | None, end: str | None = None) -> pd.DataFrame:
     import yfinance as yf  # import diferido: acelera los tests que no lo usan
 
-    df = yf.download(symbol, start=start or "1900-01-01", auto_adjust=False, actions=False, progress=False,
-                     threads=False, multi_level_index=False, timeout=60)
+    df = yf.download(symbol, start=start or "1900-01-01", end=end, auto_adjust=False, actions=False,
+                     progress=False, threads=False, multi_level_index=False, timeout=60)
     if df is None or df.empty:
         raise IngestionError(f"yfinance devolvió 0 filas para {symbol}")
     return df
+
+
+def refill_missing_closes(raw: pd.DataFrame, symbol: str, lookback: int = 5) -> tuple[pd.DataFrame, list[str]]:
+    """Vuelve a pedir, una a una, las barras recientes que llegan con apertura pero sin cierre.
+
+    A veces Yahoo deja vacío el cierre de la última barra diaria si la petición llega hasta hoy. Pasó con la
+    sesión del 15/12/2026, consultada al día siguiente antes de la apertura. Pedida sola (start=fecha,
+    end=fecha+1), esa fecha sí trae la barra completa. Si tampoco así hay cierre, la fila se deja como estaba y
+    la limpieza la descarta.
+    """
+    if "Close" not in raw.columns or "Open" not in raw.columns:
+        return raw, []
+    recent = raw.tail(lookback)
+    gaps = recent.index[recent["Close"].isna() & recent["Open"].notna()]
+    raw, filled = raw.copy(), []
+    for ts in gaps:
+        day = pd.Timestamp(ts)
+        day = (day.tz_localize(None) if day.tzinfo else day).normalize()
+        try:
+            one = _download(symbol, day.strftime("%Y-%m-%d"), (day + pd.Timedelta(days=1)).strftime("%Y-%m-%d"))
+        except IngestionError:
+            continue
+        if one.empty or pd.isna(one["Close"].iloc[-1]):
+            continue
+        cols = [c for c in raw.columns if c in one.columns]
+        raw.loc[ts, cols] = one[cols].iloc[-1].to_numpy()
+        filled.append(day.strftime("%Y-%m-%d"))
+    return raw, filled
 
 
 def normalize(df: pd.DataFrame) -> pd.DataFrame:
@@ -72,12 +100,16 @@ def fetch_series(series_id: str, store: RawStore, mode: str = "incremental") -> 
     except IngestionError as exc:
         store.log_failure("yahoo", series_id, str(exc), url)
         return FetchResult("yahoo", series_id, "error", error=str(exc))
+    raw, refilled = refill_missing_closes(raw, symbol)
+    if refilled:
+        log.info("yahoo %s: cierre vacío en %s; recuperado pidiendo esa fecha sola", symbol, ", ".join(refilled))
 
     buf = io.StringIO()
     raw.to_csv(buf)
-    snap = store.save_snapshot("yahoo", series_id, buf.getvalue().encode("utf-8"), "csv", url=url,
-                               meta={"symbol": symbol, "mode": "incremental" if incremental else "full",
-                                     "rows": len(raw), "status": "ok"})
+    meta = {"symbol": symbol, "mode": "incremental" if incremental else "full", "rows": len(raw), "status": "ok"}
+    if refilled:
+        meta["refilled_closes"] = refilled
+    snap = store.save_snapshot("yahoo", series_id, buf.getvalue().encode("utf-8"), "csv", url=url, meta=meta)
     new = normalize(raw)
     replace = not incremental
     if incremental:
@@ -86,7 +118,9 @@ def fetch_series(series_id: str, store: RawStore, mode: str = "incremental") -> 
         if len(common) and "adj_close" in new.columns:
             ratio_old = (old.loc[common, "adj_close"] / old.loc[common, "close"]).round(8)
             ratio_new = (new.loc[common, "adj_close"] / new.loc[common, "close"]).round(8)
-            if not ratio_old.equals(ratio_new):
+            # Solo fechas con cierre en ambas descargas: una barra que antes llegó sin cierre no es un dividendo.
+            both = ratio_old.notna() & ratio_new.notna()
+            if not ratio_old[both].equals(ratio_new[both]):
                 # Un dividendo/split cambia el ajuste de todo el histórico: descarga completa.
                 log.info("yahoo %s: factor de ajuste modificado; se descarga el histórico completo", symbol)
                 return fetch_series(series_id, store, mode="full")

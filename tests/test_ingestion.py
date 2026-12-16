@@ -66,6 +66,39 @@ def test_yahoo_normalize_removes_timezone():
     assert df.index.tz is None and list(df.columns) == ["open", "high", "low", "close", "adj_close", "volume"]
 
 
+def _bars(dates, closes):
+    idx = pd.DatetimeIndex(pd.to_datetime(dates), name="Date")
+    opens = [100.0] * len(dates)
+    return pd.DataFrame({"Adj Close": closes, "Close": closes, "High": opens, "Low": opens, "Open": opens,
+                         "Volume": [1] * len(dates)}, index=idx)
+
+
+def test_yahoo_refills_last_bar_without_close(monkeypatch):
+    # Caso real del 16/12/2026: la petición hasta hoy trae el 15/12 sin cierre; pedido solo, sí lo trae.
+    calls = []
+
+    def fake_download(symbol, start, end=None):
+        calls.append((symbol, start, end))
+        return _bars([start], [6893.46])
+
+    monkeypatch.setattr(yahoo, "_download", fake_download)
+    raw = _bars(["2026-12-11", "2026-12-14", "2026-12-15"], [7066.17, 6984.58, float("nan")])
+    out, filled = yahoo.refill_missing_closes(raw, "^GSPC")
+    assert filled == ["2026-12-15"] and calls == [("^GSPC", "2026-12-15", "2026-12-16")]
+    assert out.loc["2026-12-15", "Close"] == 6893.46 and out.loc["2026-12-15", "Adj Close"] == 6893.46
+    assert out.loc["2026-12-14", "Close"] == 6984.58 and raw["Close"].isna().sum() == 1  # no muta la entrada
+
+
+def test_yahoo_refill_leaves_gap_if_still_missing(monkeypatch):
+    monkeypatch.setattr(yahoo, "_download", lambda symbol, start, end=None: _bars([start], [float("nan")]))
+    raw = _bars(["2026-12-14", "2026-12-15"], [6984.58, float("nan")])
+    out, filled = yahoo.refill_missing_closes(raw, "^GSPC")
+    assert filled == [] and pd.isna(out.loc["2026-12-15", "Close"])
+    complete = _bars(["2026-12-14", "2026-12-15"], [6984.58, 6893.46])
+    monkeypatch.setattr(yahoo, "_download", lambda *a, **k: pytest.fail("no debe pedir nada"))
+    assert yahoo.refill_missing_closes(complete, "^GSPC")[1] == []
+
+
 def test_retries_then_raises(monkeypatch):
     monkeypatch.setattr(base.time, "sleep", lambda s: None)
     calls = {"n": 0}
