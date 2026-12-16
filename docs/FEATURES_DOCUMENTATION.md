@@ -2,7 +2,7 @@
 
 > Generado automáticamente por `python -m scripts.build_dataset` (fuente: `reports/feature_catalog.json` y `src/features/engineering.py`).
 
-- Versión del dataset: **`c8d40e8c8d53`** (datos `5aaa68253305`)
+- Versión del dataset: **`3c2eefa80b3e`** (datos `f67f59c03f47`)
 - Número de variables: **186**
 
 ## Principios

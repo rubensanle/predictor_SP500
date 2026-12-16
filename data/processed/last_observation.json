@@ -1,7 +1,7 @@
 {
-  "data_version": "5aaa68253305",
+  "data_version": "f67f59c03f47",
   "last_session_in_data": "2026-12-14",
-  "generated_at_utc": "2026-12-15T11:59:06Z",
+  "generated_at_utc": "2026-12-16T11:47:02Z",
   "columns": {
     "GSPC_close": "2026-12-14",
     "SPY_close": "2026-12-14",
@@ -13,10 +13,10 @@
     "FVX_close": "2026-12-14",
     "TNX_close": "2026-12-14",
     "TYX_close": "2026-12-14",
-    "DXY_close": "2026-12-14",
-    "GOLD_close": "2026-12-14",
-    "OIL_close": "2026-12-14",
-    "COPPER_close": "2026-12-14",
+    "DXY_close": "2026-12-15",
+    "GOLD_close": "2026-12-15",
+    "OIL_close": "2026-12-15",
+    "COPPER_close": "2026-12-15",
     "HYG_close": "2026-12-14",
     "HYG_adj_close": "2026-12-14",
     "LQD_close": "2026-12-14",
@@ -56,10 +56,10 @@
     "IVE_adj_close": "2026-12-14",
     "IVW_close": "2026-12-14",
     "IVW_adj_close": "2026-12-14",
-    "VIX_close": "2026-12-14",
-    "SKEW_close": "2026-12-14",
-    "VIX9D_close": "2026-12-14",
-    "VIX3M_close": "2026-12-14",
-    "VVIX_close": "2026-12-14"
+    "VIX_close": "2026-12-15",
+    "SKEW_close": "2026-12-15",
+    "VIX9D_close": "2026-12-15",
+    "VIX3M_close": "2026-12-15",
+    "VVIX_close": "2026-12-15"
   }
 }
