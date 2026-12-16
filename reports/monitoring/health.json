@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-16T11:48:00Z",
+  "generated_at_utc": "2026-12-16T12:54:23Z",
   "status": "warning",
   "predictions_allowed": true,
   "checks": [
     {
       "name": "ingestion",
       "status": "ok",
-      "message": "Última ingesta 2026-12-16T11:46:59Z: 68 series ok",
+      "message": "Última ingesta 2026-12-16T12:53:45Z: 68 series ok",
       "details": {}
     },
     {

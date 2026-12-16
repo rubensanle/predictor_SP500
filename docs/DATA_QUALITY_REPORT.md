@@ -2,7 +2,7 @@
 
 > Informe generado automáticamente por `python -m scripts.build_dataset` a partir de `reports/data_quality.json`. No editar a mano: se sobrescribe en cada ejecución.
 
-- Generado (UTC): **2026-12-16T11:46:59Z**
+- Generado (UTC): **2026-12-16T12:53:45Z**
 - Última sesión cerrada según calendario NYSE: **2026-12-15**
 - Versión de datos (hash del panel procesado): **`f67f59c03f47`**
 - Panel procesado: 19360 sesiones × 62 columnas (1950-01-03 → 2026-12-14)
@@ -19,10 +19,10 @@
 | FVX | yahoo | 11 | 0 | 16226 | 16226 | - | 1962-01-02 → 2026-12-14 |
 | TNX | yahoo | 11 | 0 | 16226 | 16226 | - | 1962-01-02 → 2026-12-14 |
 | TYX | yahoo | 11 | 0 | 12484 | 12484 | - | 1977-02-15 → 2026-12-14 |
-| DXY | yahoo | 12 | 0 | 14208 | 14207 | incomplete_or_future_session=1 | 1971-01-04 → 2026-12-15 |
-| GOLD | yahoo | 13 | 0 | 6600 | 6599 | incomplete_or_future_session=1 | 2000-08-30 → 2026-12-15 |
-| OIL | yahoo | 13 | 0 | 6608 | 6606 | incomplete_or_future_session=1, missing_close=1 | 2000-08-23 → 2026-12-15 |
-| COPPER | yahoo | 13 | 0 | 6604 | 6603 | incomplete_or_future_session=1 | 2000-08-30 → 2026-12-15 |
+| DXY | yahoo | 11 | 0 | 14208 | 14207 | incomplete_or_future_session=1 | 1971-01-04 → 2026-12-15 |
+| GOLD | yahoo | 12 | 0 | 6600 | 6599 | incomplete_or_future_session=1 | 2000-08-30 → 2026-12-15 |
+| OIL | yahoo | 12 | 0 | 6608 | 6606 | incomplete_or_future_session=1, missing_close=1 | 2000-08-23 → 2026-12-15 |
+| COPPER | yahoo | 12 | 0 | 6604 | 6603 | incomplete_or_future_session=1 | 2000-08-30 → 2026-12-15 |
 | HYG | yahoo | 12 | 0 | 4953 | 4952 | missing_close=1 | 2007-04-11 → 2026-12-14 |
 | LQD | yahoo | 12 | 0 | 6135 | 6134 | missing_close=1 | 2002-07-30 → 2026-12-14 |
 | IEF | yahoo | 12 | 0 | 6135 | 6134 | missing_close=1 | 2002-07-30 → 2026-12-14 |
@@ -236,9 +236,9 @@ Cada serie auxiliar se reindexa a las sesiones del ^GSPC con relleno hacia delan
 
 ### Comprobación de unidades de los rendimientos del Tesoro (se esperan % entre -1 y 20)
 
-- TYX: mín 0.937, máx 15.21, filas fuera de rango 0
-- IRX: mín -0.105, máx 17.14, filas fuera de rango 0
 - FVX: mín 0.195, máx 16.27, filas fuera de rango 0
+- IRX: mín -0.105, máx 17.14, filas fuera de rango 0
+- TYX: mín 0.937, máx 15.21, filas fuera de rango 0
 - TNX: mín 0.499, máx 15.84, filas fuera de rango 0
 
 ## 6. Macro (FRED/ALFRED), EPU, FOMC, posicionamiento e índices internacionales
@@ -265,15 +265,7 @@ Cada serie auxiliar se reindexa a las sesiones del ^GSPC con relleno hacia delan
 
 ## 7. Control de cambios en las fuentes
 
-Eventos registrados en `data/raw/source_changes.jsonl`: **271**.
-- 2026-12-15T11:54:01Z yahoo/CAC: value_revision (1 filas 2026-12-14..2026-12-14)
-- 2026-12-15T11:54:04Z yahoo/ASX: value_revision (1 filas 2026-12-14..2026-12-14)
-- 2026-12-15T11:54:05Z yahoo/HSI: value_revision (1 filas 2026-12-14..2026-12-14)
-- 2026-12-15T11:54:06Z yahoo/SMI: value_revision (1 filas 2026-12-14..2026-12-14)
-- 2026-12-15T11:54:07Z yahoo/KS11: value_revision (1 filas 2026-12-14..2026-12-14)
-- 2026-12-15T11:57:15Z epu/EPU: value_revision (10 filas 2026-12-03..2026-12-13)
-- 2026-12-16T11:38:31Z yahoo/SPY: value_revision (1 filas 2026-12-14..2026-12-14)
-- 2026-12-16T11:39:26Z yahoo/GOLD: value_revision (2 filas 2026-12-14..2026-12-15)
+Eventos registrados en `data/raw/source_changes.jsonl`: **279**.
 - 2026-12-16T11:39:28Z yahoo/OIL: value_revision (2 filas 2026-12-14..2026-12-15)
 - 2026-12-16T11:39:30Z yahoo/COPPER: value_revision (2 filas 2026-12-14..2026-12-15)
 - 2026-12-16T11:39:31Z yahoo/HYG: value_revision (1 filas 2026-12-14..2026-12-14)
@@ -281,6 +273,14 @@ Eventos registrados en `data/raw/source_changes.jsonl`: **271**.
 - 2026-12-16T11:40:04Z yahoo/TLT: value_revision (1 filas 2026-12-14..2026-12-14)
 - 2026-12-16T11:40:05Z yahoo/EEM: value_revision (1 filas 2026-12-14..2026-12-14)
 - 2026-12-16T11:45:08Z epu/EPU: value_revision (14 filas 2026-11-25..2026-12-14)
+- 2026-12-16T12:48:54Z yahoo/DXY: value_revision (1 filas 2026-12-16..2026-12-16)
+- 2026-12-16T12:48:55Z yahoo/GOLD: value_revision (1 filas 2026-12-16..2026-12-16)
+- 2026-12-16T12:48:57Z yahoo/OIL: value_revision (1 filas 2026-12-16..2026-12-16)
+- 2026-12-16T12:48:58Z yahoo/COPPER: value_revision (1 filas 2026-12-16..2026-12-16)
+- 2026-12-16T12:49:26Z yahoo/DAX: value_revision (1 filas 2026-12-16..2026-12-16)
+- 2026-12-16T12:49:27Z yahoo/FTSE: value_revision (1 filas 2026-12-16..2026-12-16)
+- 2026-12-16T12:49:29Z yahoo/CAC: value_revision (1 filas 2026-12-16..2026-12-16)
+- 2026-12-16T12:49:34Z yahoo/SMI: value_revision (1 filas 2026-12-16..2026-12-16)
 
 ## 8. Tratamiento de cada tipo de problema
 

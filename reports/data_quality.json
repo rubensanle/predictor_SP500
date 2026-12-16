@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-16T11:46:59Z",
+  "generated_at_utc": "2026-12-16T12:53:45Z",
   "last_completed_session": "2026-12-15",
   "series": {
     "GSPC": {
@@ -409,7 +409,7 @@
     "DXY": {
       "provider": "yahoo",
       "series_id": "DXY",
-      "raw_rows_last_snapshot": 12,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 14208,
       "missing_pct_interim": {
@@ -459,7 +459,7 @@
     "GOLD": {
       "provider": "yahoo",
       "series_id": "GOLD",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 12,
       "raw_duplicated_dates": 0,
       "interim_rows": 6600,
       "missing_pct_interim": {
@@ -510,7 +510,7 @@
     "OIL": {
       "provider": "yahoo",
       "series_id": "OIL",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 12,
       "raw_duplicated_dates": 0,
       "interim_rows": 6608,
       "missing_pct_interim": {
@@ -564,7 +564,7 @@
     "COPPER": {
       "provider": "yahoo",
       "series_id": "COPPER",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 12,
       "raw_duplicated_dates": 0,
       "interim_rows": 6604,
       "missing_pct_interim": {
@@ -2256,9 +2256,9 @@
     }
   },
   "yield_units_check": {
-    "TYX": {
-      "min": 0.937,
-      "max": 15.21,
+    "FVX": {
+      "min": 0.195,
+      "max": 16.27,
       "out_of_range_rows": 0
     },
     "IRX": {
@@ -2266,9 +2266,9 @@
       "max": 17.14,
       "out_of_range_rows": 0
     },
-    "FVX": {
-      "min": 0.195,
-      "max": 16.27,
+    "TYX": {
+      "min": 0.937,
+      "max": 15.21,
       "out_of_range_rows": 0
     },
     "TNX": {
