@@ -1,27 +1,43 @@
 {
-  "generated_at_utc": "2026-12-16T12:54:23Z",
+  "generated_at_utc": "2026-12-16T13:03:41Z",
   "status": "warning",
   "predictions_allowed": true,
   "checks": [
     {
       "name": "ingestion",
       "status": "ok",
-      "message": "Última ingesta 2026-12-16T12:53:45Z: 68 series ok",
+      "message": "Última ingesta 2026-12-16T13:03:11Z: 68 series ok",
       "details": {}
     },
     {
       "name": "freshness",
-      "status": "warning",
-      "message": "Último dato 2026-12-14; última sesión cerrada 2026-12-15 (1 sesiones de retraso)",
+      "status": "ok",
+      "message": "Último dato 2026-12-15; última sesión cerrada 2026-12-15 (0 sesiones de retraso)",
       "details": {
-        "lag": 1,
+        "lag": 0,
         "expected": "2026-12-15"
+      }
+    },
+    {
+      "name": "input_TNX_close",
+      "status": "warning",
+      "message": "TNX_close: última observación real 2026-12-14 (1 sesiones antes del último dato del índice; se rellena hacia delante)",
+      "details": {
+        "lag": 1
+      }
+    },
+    {
+      "name": "input_IRX_close",
+      "status": "warning",
+      "message": "IRX_close: última observación real 2026-12-14 (1 sesiones antes del último dato del índice; se rellena hacia delante)",
+      "details": {
+        "lag": 1
       }
     },
     {
       "name": "anomaly",
       "status": "ok",
-      "message": "Último retorno -1.16% (-1.5 desv. robustas)",
+      "message": "Último retorno -1.31% (-1.7 desv. robustas)",
       "details": {}
     },
     {
@@ -41,20 +57,20 @@
     {
       "name": "drift",
       "status": "ok",
-      "message": "Deriva de distribución: PSI mediano 2.71 en las últimas 60 sesiones, percentil 15% de su historia (aviso si > 95 %)",
+      "message": "Deriva de distribución: PSI mediano 2.64 en las últimas 60 sesiones, percentil 13% de su historia (aviso si > 95 %)",
       "details": {
         "top_psi": {
-          "cpi_yoy": 8.311678344402374,
-          "y3m": 8.292614652422865,
-          "aaii_bull_bear_ma8": 8.283732329746941,
-          "liv_exp_6m": 8.206292773988347,
-          "liv_exp_12m": 8.200123072761556,
-          "skew_level": 7.228852131740148,
-          "y3m_chg_60": 7.188162837041491,
-          "baa10y": 7.016798271230186
+          "cpi_yoy": 8.309736833425811,
+          "y3m": 8.290685855173386,
+          "aaii_bull_bear_ma8": 8.281810228054214,
+          "liv_exp_6m": 8.204423203613294,
+          "liv_exp_12m": 8.198257597928158,
+          "y3m_chg_60": 7.188454607909341,
+          "skew_level": 7.1832468450546525,
+          "term_30y_5y": 7.0155540681109425
         },
-        "psi_median": 2.713786505077325,
-        "historical_percentile": 0.1509433962264151
+        "psi_median": 2.6383492018189263,
+        "historical_percentile": 0.1320754716981132
       }
     },
     {
@@ -68,17 +84,17 @@
     {
       "name": "degradation_h1",
       "status": "ok",
-      "message": "h=1: 10 predicciones evaluadas en vivo (< 30: insuficiente para medir degradación)",
+      "message": "h=1: 11 predicciones evaluadas en vivo (< 30: insuficiente para medir degradación)",
       "details": {
-        "n": 10
+        "n": 11
       }
     },
     {
       "name": "degradation_h5",
       "status": "ok",
-      "message": "h=5: 6 predicciones evaluadas en vivo (< 30: insuficiente para medir degradación)",
+      "message": "h=5: 7 predicciones evaluadas en vivo (< 30: insuficiente para medir degradación)",
       "details": {
-        "n": 6
+        "n": 7
       }
     },
     {
