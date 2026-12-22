@@ -111,6 +111,7 @@ Configuration is the source of truth: `configs/config.yaml` (paths, windows, thr
 - `scripts/run_daily.py` runs: calendar → incremental ingestion (re-runs if VIX/rates lag) → dataset → `monitoring.health` → `inference.predict.predict_and_register` → `registry.update_matured`.
 - `health` gates predictions: a critical check produces `invalid` rows.
 - Network drops after the laptop wakes are expected:
+  - `pipeline.retry_failed` re-requests the Yahoo/Cboe/FRED series that failed all their attempts once more at the end of the ingestion (at most 10). Without ^GSPC the panel does not advance and health blocks the day's predictions (this happened on 2026-12-22);
   - `publish_artifacts` retries the push 5 times (about 7.5 minutes in total) and also pushes commits left over from an earlier failed push;
   - if FRED is unreachable, `market_model` reuses the previous EUR/USD parameters and marks them `reused_from`, because the EUR simulator fails without them.
 - Predictions are **nowcasts**:

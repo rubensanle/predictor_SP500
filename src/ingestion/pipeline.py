@@ -13,6 +13,35 @@ log = get_logger(__name__)
 
 PROVIDERS = ("yahoo", "cboe", "fred", "epu", "fomc", "cftc", "finra", "aaii", "livingston", "shiller")
 
+# Segunda pasada: con más fallos que estos la red o el proveedor siguen caídos, y repetirlos todos podría agotar
+# el límite de 1 h de la tarea programada. Se reintentan los primeros (^GSPC es la primera serie de Yahoo).
+SECOND_PASS_MAX = 10
+
+
+def retry_failed(results: list[FetchResult], store: RawStore, mode: str) -> list[FetchResult]:
+    """Repite al final de la ingesta las series de Yahoo, Cboe y FRED que fallaron en todos sus intentos.
+
+    Los reintentos de cada serie cubren unos dos minutos, y la red puede tardar más en volver cuando el
+    portátil se acaba de encender. El 22/12/2026 ^GSPC, la primera serie, falló así, y ese día no hubo predicción
+    hasta repetir la tarea a mano.
+    """
+    fetchers = {
+        "yahoo": lambda ids: yahoo.fetch_all(store, mode=mode, only=ids),
+        "cboe": lambda ids: cboe.fetch_all(store, only=ids),
+        "fred": lambda ids: fred.fetch_all(store, only=ids),
+    }
+    failed = [r for r in results if r.status == "error" and r.provider in fetchers][:SECOND_PASS_MAX]
+    if not failed:
+        return results
+    log.info("Segunda pasada: se repiten %d series con error (%s)", len(failed),
+             ", ".join(f"{r.provider}/{r.series_id}" for r in failed))
+    again: dict[tuple[str, str], FetchResult] = {}
+    for provider, fetch in fetchers.items():
+        ids = [r.series_id for r in failed if r.provider == provider]
+        if ids:
+            again |= {(r.provider, r.series_id): r for r in fetch(ids)}
+    return [again.get((r.provider, r.series_id), r) for r in results]
+
 
 def run_ingestion(mode: str = "incremental", providers: tuple[str, ...] = PROVIDERS) -> dict:
     """Descarga todas las fuentes. Una fuente caída no detiene a las demás."""
@@ -39,6 +68,7 @@ def run_ingestion(mode: str = "incremental", providers: tuple[str, ...] = PROVID
         results.append(opinions.fetch_livingston(store))
     if "shiller" in providers:
         results.append(shiller.fetch(store))
+    results = retry_failed(results, store, mode)
     summary = {
         "started_at_utc": started,
         "finished_at_utc": utc_now_str(),

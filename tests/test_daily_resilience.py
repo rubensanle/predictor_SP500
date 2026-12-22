@@ -1,4 +1,4 @@
-"""El flujo diario aguanta un corte de red: el push se reintenta y el simulador en euros no pierde EUR/USD."""
+"""El flujo diario aguanta un corte de red: se repiten las series caídas y el push, y no se pierde EUR/USD."""
 from __future__ import annotations
 
 import subprocess
@@ -7,6 +7,8 @@ import pandas as pd
 import pytest
 
 from scripts import publish_artifacts as pa
+from src.ingestion import pipeline as pl
+from src.ingestion.base import FetchResult
 from src.simulation import market_model as mm
 
 
@@ -97,3 +99,49 @@ def test_fx_fresh_or_missing(monkeypatch):
     monkeypatch.setattr(mm, "fx_eurusd_model", lambda r: None)
     assert mm.fx_with_fallback(R, {}) is None
     assert mm.fx_with_fallback(R, None) is None
+
+
+@pytest.fixture
+def second_pass(monkeypatch):
+    """Sustituye los tres `fetch_all`: `recovers` son las series que responden en la segunda pasada."""
+    calls: list[tuple[str, list[str]]] = []
+
+    def install(*recovers: str):
+        def fake(provider):
+            def fetch_all(store, mode=None, only=None):
+                calls.append((provider, only))
+                return [FetchResult(provider, s, "ok" if s in recovers else "error", rows=1) for s in only]
+            return fetch_all
+        for name in ("yahoo", "cboe", "fred"):
+            monkeypatch.setattr(getattr(pl, name), "fetch_all", fake(name))
+        return calls
+    return install
+
+
+def test_second_pass_recovers_failed_series(second_pass):
+    calls = second_pass("GSPC", "NFCI")
+    first = [FetchResult("yahoo", "GSPC", "error"), FetchResult("yahoo", "SPY", "ok", rows=7),
+             FetchResult("cboe", "VIX", "ok"), FetchResult("fred", "NFCI", "error"),
+             FetchResult("fred", "ICSA", "error"), FetchResult("fred", "DGS10", "skipped"),
+             FetchResult("shiller", "SHILLER", "error")]
+    out = pl.retry_failed(first, None, "incremental")
+    assert calls == [("yahoo", ["GSPC"]), ("fred", ["NFCI", "ICSA"])]
+    # Mismo orden y mismas series; solo cambia lo que se ha vuelto a pedir.
+    assert [r.series_id for r in out] == [r.series_id for r in first]
+    assert [r.status for r in out] == ["ok", "ok", "ok", "ok", "error", "skipped", "error"]
+    assert out[1] is first[1]
+
+
+def test_second_pass_not_needed(second_pass):
+    calls = second_pass()
+    first = [FetchResult("yahoo", "GSPC", "ok"), FetchResult("fred", "DGS10", "skipped")]
+    assert pl.retry_failed(first, None, "incremental") is first
+    assert calls == []
+
+
+def test_second_pass_is_capped_and_keeps_gspc(second_pass):
+    calls = second_pass("GSPC")
+    first = [FetchResult("yahoo", s, "error") for s in ["GSPC", *(f"S{i}" for i in range(30))]]
+    out = pl.retry_failed(first, None, "incremental")
+    assert len(calls) == 1 and len(calls[0][1]) == pl.SECOND_PASS_MAX
+    assert out[0].status == "ok" and len(out) == len(first)
