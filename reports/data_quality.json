@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-21T11:41:52Z",
-  "last_completed_session": "2026-12-18",
+  "generated_at_utc": "2026-12-22T11:58:27Z",
+  "last_completed_session": "2026-12-21",
   "series": {
     "GSPC": {
       "provider": "yahoo",
@@ -54,9 +54,9 @@
     "SPY": {
       "provider": "yahoo",
       "series_id": "SPY",
-      "raw_rows_last_snapshot": 8531,
+      "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 8531,
+      "interim_rows": 8532,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -93,19 +93,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 8531,
+      "valid_rows": 8532,
       "removed": {},
       "transformations": [],
-      "rows": 8531,
+      "rows": 8532,
       "first_date": "1993-01-29",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "NDX": {
       "provider": "yahoo",
       "series_id": "NDX",
       "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 9310,
+      "interim_rows": 9311,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -142,19 +142,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 9310,
+      "valid_rows": 9311,
       "removed": {},
       "transformations": [],
-      "rows": 9310,
+      "rows": 9311,
       "first_date": "1990-01-02",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "RUT": {
       "provider": "yahoo",
       "series_id": "RUT",
       "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 9310,
+      "interim_rows": 9311,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -191,19 +191,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 9310,
+      "valid_rows": 9311,
       "removed": {},
       "transformations": [],
-      "rows": 9310,
+      "rows": 9311,
       "first_date": "1990-01-02",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "IRX": {
       "provider": "yahoo",
       "series_id": "IRX",
       "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 16727,
+      "interim_rows": 16728,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -239,19 +239,19 @@
       "extreme_moves_examples": [],
       "stale_runs_5plus": 41,
       "unit_breaks_years": [],
-      "valid_rows": 16727,
+      "valid_rows": 16728,
       "removed": {},
       "transformations": [],
-      "rows": 16727,
+      "rows": 16728,
       "first_date": "1960-01-04",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "FVX": {
       "provider": "yahoo",
       "series_id": "FVX",
       "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 16230,
+      "interim_rows": 16231,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -287,19 +287,19 @@
       "extreme_moves_examples": [],
       "stale_runs_5plus": 28,
       "unit_breaks_years": [],
-      "valid_rows": 16230,
+      "valid_rows": 16231,
       "removed": {},
       "transformations": [],
-      "rows": 16230,
+      "rows": 16231,
       "first_date": "1962-01-02",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "TNX": {
       "provider": "yahoo",
       "series_id": "TNX",
       "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 16230,
+      "interim_rows": 16231,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -335,19 +335,19 @@
       "extreme_moves_examples": [],
       "stale_runs_5plus": 35,
       "unit_breaks_years": [],
-      "valid_rows": 16230,
+      "valid_rows": 16231,
       "removed": {},
       "transformations": [],
-      "rows": 16230,
+      "rows": 16231,
       "first_date": "1962-01-02",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "TYX": {
       "provider": "yahoo",
       "series_id": "TYX",
       "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 12488,
+      "interim_rows": 12489,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -383,19 +383,19 @@
       "extreme_moves_examples": [],
       "stale_runs_5plus": 5,
       "unit_breaks_years": [],
-      "valid_rows": 12488,
+      "valid_rows": 12489,
       "removed": {},
       "transformations": [],
-      "rows": 12488,
+      "rows": 12489,
       "first_date": "1977-02-15",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "DXY": {
       "provider": "yahoo",
       "series_id": "DXY",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 12,
       "raw_duplicated_dates": 0,
-      "interim_rows": 14211,
+      "interim_rows": 14212,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -429,23 +429,23 @@
       ],
       "stale_runs_5plus": 1,
       "unit_breaks_years": [],
-      "valid_rows": 14210,
+      "valid_rows": 14211,
       "removed": {
         "incomplete_or_future_session": 1
       },
       "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-12-18): sesión en curso o fecha futura"
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-12-21): sesión en curso o fecha futura"
       ],
-      "rows": 14210,
+      "rows": 14211,
       "first_date": "1971-01-04",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "GOLD": {
       "provider": "yahoo",
       "series_id": "GOLD",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 12,
       "raw_duplicated_dates": 0,
-      "interim_rows": 6603,
+      "interim_rows": 6604,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -479,24 +479,24 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 6602,
+      "valid_rows": 6603,
       "removed": {
         "incomplete_or_future_session": 1
       },
       "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-12-18): sesión en curso o fecha futura",
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-12-21): sesión en curso o fecha futura",
         "441 filas con OHLC inconsistente: high/low puestos a NaN"
       ],
-      "rows": 6602,
+      "rows": 6603,
       "first_date": "2000-08-30",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "OIL": {
       "provider": "yahoo",
       "series_id": "OIL",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 12,
       "raw_duplicated_dates": 0,
-      "interim_rows": 6611,
+      "interim_rows": 6612,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -530,27 +530,27 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 6609,
+      "valid_rows": 6610,
       "removed": {
         "incomplete_or_future_session": 1,
         "missing_close": 1
       },
       "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-12-18): sesión en curso o fecha futura",
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-12-21): sesión en curso o fecha futura",
         "2 filas con precio <= 0 puestas a NaN (no se puede usar logaritmo)",
         "7 filas con OHLC inconsistente: high/low puestos a NaN",
         "Eliminadas 1 filas sin precio de cierre"
       ],
-      "rows": 6609,
+      "rows": 6610,
       "first_date": "2000-08-23",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "COPPER": {
       "provider": "yahoo",
       "series_id": "COPPER",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 12,
       "raw_duplicated_dates": 0,
-      "interim_rows": 6607,
+      "interim_rows": 6608,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -581,24 +581,24 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 6606,
+      "valid_rows": 6607,
       "removed": {
         "incomplete_or_future_session": 1
       },
       "transformations": [
-        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-12-18): sesión en curso o fecha futura",
+        "Eliminadas 1 filas posteriores a la última sesión cerrada (2026-12-21): sesión en curso o fecha futura",
         "300 filas con OHLC inconsistente: high/low puestos a NaN"
       ],
-      "rows": 6606,
+      "rows": 6607,
       "first_date": "2000-08-30",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "HYG": {
       "provider": "yahoo",
       "series_id": "HYG",
-      "raw_rows_last_snapshot": 4956,
+      "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 4956,
+      "interim_rows": 4957,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -635,19 +635,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 4956,
+      "valid_rows": 4957,
       "removed": {},
       "transformations": [],
-      "rows": 4956,
+      "rows": 4957,
       "first_date": "2007-04-11",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "LQD": {
       "provider": "yahoo",
       "series_id": "LQD",
-      "raw_rows_last_snapshot": 6138,
+      "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 6138,
+      "interim_rows": 6139,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -684,19 +684,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 6138,
+      "valid_rows": 6139,
       "removed": {},
       "transformations": [],
-      "rows": 6138,
+      "rows": 6139,
       "first_date": "2002-07-30",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "IEF": {
       "provider": "yahoo",
       "series_id": "IEF",
-      "raw_rows_last_snapshot": 6138,
+      "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 6138,
+      "interim_rows": 6139,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -727,19 +727,19 @@
       "extreme_moves_examples": [],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 6138,
+      "valid_rows": 6139,
       "removed": {},
       "transformations": [],
-      "rows": 6138,
+      "rows": 6139,
       "first_date": "2002-07-30",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "TIP": {
       "provider": "yahoo",
       "series_id": "TIP",
       "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 5796,
+      "interim_rows": 5797,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -775,19 +775,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 5796,
+      "valid_rows": 5797,
       "removed": {},
       "transformations": [],
-      "rows": 5796,
+      "rows": 5797,
       "first_date": "2003-12-05",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "RSP": {
       "provider": "yahoo",
       "series_id": "RSP",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 5949,
       "raw_duplicated_dates": 0,
-      "interim_rows": 5948,
+      "interim_rows": 5949,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -824,19 +824,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 5948,
+      "valid_rows": 5949,
       "removed": {},
       "transformations": [],
-      "rows": 5948,
+      "rows": 5949,
       "first_date": "2003-05-01",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "XLK": {
       "provider": "yahoo",
       "series_id": "XLK",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 7042,
       "raw_duplicated_dates": 0,
-      "interim_rows": 7041,
+      "interim_rows": 7042,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -873,19 +873,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7041,
+      "valid_rows": 7042,
       "removed": {},
       "transformations": [],
-      "rows": 7041,
+      "rows": 7042,
       "first_date": "1998-12-22",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "XLF": {
       "provider": "yahoo",
       "series_id": "XLF",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 7042,
       "raw_duplicated_dates": 0,
-      "interim_rows": 7041,
+      "interim_rows": 7042,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -922,19 +922,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7041,
+      "valid_rows": 7042,
       "removed": {},
       "transformations": [],
-      "rows": 7041,
+      "rows": 7042,
       "first_date": "1998-12-22",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "XLE": {
       "provider": "yahoo",
       "series_id": "XLE",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 7042,
       "raw_duplicated_dates": 0,
-      "interim_rows": 7041,
+      "interim_rows": 7042,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -971,19 +971,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7041,
+      "valid_rows": 7042,
       "removed": {},
       "transformations": [],
-      "rows": 7041,
+      "rows": 7042,
       "first_date": "1998-12-22",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "XLV": {
       "provider": "yahoo",
       "series_id": "XLV",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 7042,
       "raw_duplicated_dates": 0,
-      "interim_rows": 7041,
+      "interim_rows": 7042,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1020,19 +1020,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7041,
+      "valid_rows": 7042,
       "removed": {},
       "transformations": [],
-      "rows": 7041,
+      "rows": 7042,
       "first_date": "1998-12-22",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "XLY": {
       "provider": "yahoo",
       "series_id": "XLY",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 7042,
       "raw_duplicated_dates": 0,
-      "interim_rows": 7041,
+      "interim_rows": 7042,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1069,19 +1069,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7041,
+      "valid_rows": 7042,
       "removed": {},
       "transformations": [],
-      "rows": 7041,
+      "rows": 7042,
       "first_date": "1998-12-22",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "XLP": {
       "provider": "yahoo",
       "series_id": "XLP",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 7042,
       "raw_duplicated_dates": 0,
-      "interim_rows": 7041,
+      "interim_rows": 7042,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1118,19 +1118,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7041,
+      "valid_rows": 7042,
       "removed": {},
       "transformations": [],
-      "rows": 7041,
+      "rows": 7042,
       "first_date": "1998-12-22",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "XLI": {
       "provider": "yahoo",
       "series_id": "XLI",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 7042,
       "raw_duplicated_dates": 0,
-      "interim_rows": 7041,
+      "interim_rows": 7042,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1167,19 +1167,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7041,
+      "valid_rows": 7042,
       "removed": {},
       "transformations": [],
-      "rows": 7041,
+      "rows": 7042,
       "first_date": "1998-12-22",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "XLB": {
       "provider": "yahoo",
       "series_id": "XLB",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 7042,
       "raw_duplicated_dates": 0,
-      "interim_rows": 7041,
+      "interim_rows": 7042,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1216,19 +1216,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7041,
+      "valid_rows": 7042,
       "removed": {},
       "transformations": [],
-      "rows": 7041,
+      "rows": 7042,
       "first_date": "1998-12-22",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "XLU": {
       "provider": "yahoo",
       "series_id": "XLU",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 7042,
       "raw_duplicated_dates": 0,
-      "interim_rows": 7041,
+      "interim_rows": 7042,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1265,19 +1265,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 7041,
+      "valid_rows": 7042,
       "removed": {},
       "transformations": [],
-      "rows": 7041,
+      "rows": 7042,
       "first_date": "1998-12-22",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "DJI": {
       "provider": "yahoo",
       "series_id": "DJI",
       "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 8804,
+      "interim_rows": 8805,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1314,19 +1314,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 8804,
+      "valid_rows": 8805,
       "removed": {},
       "transformations": [],
-      "rows": 8804,
+      "rows": 8805,
       "first_date": "1992-01-02",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "DJT": {
       "provider": "yahoo",
       "series_id": "DJT",
       "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 8804,
+      "interim_rows": 8805,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1363,19 +1363,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 8804,
+      "valid_rows": 8805,
       "removed": {},
       "transformations": [],
-      "rows": 8804,
+      "rows": 8805,
       "first_date": "1992-01-02",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "NYA": {
       "provider": "yahoo",
       "series_id": "NYA",
       "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 15343,
+      "interim_rows": 15344,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1412,19 +1412,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 15343,
+      "valid_rows": 15344,
       "removed": {},
       "transformations": [],
-      "rows": 15343,
+      "rows": 15344,
       "first_date": "1965-12-31",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "TLT": {
       "provider": "yahoo",
       "series_id": "TLT",
-      "raw_rows_last_snapshot": 6138,
+      "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 6138,
+      "interim_rows": 6139,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1458,19 +1458,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 6138,
+      "valid_rows": 6139,
       "removed": {},
       "transformations": [],
-      "rows": 6138,
+      "rows": 6139,
       "first_date": "2002-07-30",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "EEM": {
       "provider": "yahoo",
       "series_id": "EEM",
       "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 5960,
+      "interim_rows": 5961,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1507,19 +1507,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 5960,
+      "valid_rows": 5961,
       "removed": {},
       "transformations": [],
-      "rows": 5960,
+      "rows": 5961,
       "first_date": "2003-04-14",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "IVE": {
       "provider": "yahoo",
       "series_id": "IVE",
       "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 6681,
+      "interim_rows": 6682,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1556,19 +1556,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 6681,
+      "valid_rows": 6682,
       "removed": {},
       "transformations": [],
-      "rows": 6681,
+      "rows": 6682,
       "first_date": "2000-05-26",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "IVW": {
       "provider": "yahoo",
       "series_id": "IVW",
       "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 6681,
+      "interim_rows": 6682,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1605,19 +1605,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 6681,
+      "valid_rows": 6682,
       "removed": {},
       "transformations": [],
-      "rows": 6681,
+      "rows": 6682,
       "first_date": "2000-05-26",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "VIX": {
       "provider": "cboe",
       "series_id": "VIX",
-      "raw_rows_last_snapshot": 9341,
+      "raw_rows_last_snapshot": 9342,
       "raw_duplicated_dates": 0,
-      "interim_rows": 9341,
+      "interim_rows": 9342,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1663,21 +1663,21 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 9341,
+      "valid_rows": 9342,
       "removed": {},
       "transformations": [
         "47 filas con OHLC inconsistente: high/low puestos a NaN"
       ],
-      "rows": 9341,
+      "rows": 9342,
       "first_date": "1990-01-02",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "SKEW": {
       "provider": "cboe",
       "series_id": "SKEW",
-      "raw_rows_last_snapshot": 9294,
+      "raw_rows_last_snapshot": 9295,
       "raw_duplicated_dates": 0,
-      "interim_rows": 9294,
+      "interim_rows": 9295,
       "missing_pct_interim": {
         "close": 0.0
       },
@@ -1711,19 +1711,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 9294,
+      "valid_rows": 9295,
       "removed": {},
       "transformations": [],
-      "rows": 9294,
+      "rows": 9295,
       "first_date": "1990-01-02",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "VIX9D": {
       "provider": "cboe",
       "series_id": "VIX9D",
-      "raw_rows_last_snapshot": 4014,
+      "raw_rows_last_snapshot": 4015,
       "raw_duplicated_dates": 0,
-      "interim_rows": 4014,
+      "interim_rows": 4015,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1756,19 +1756,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 4014,
+      "valid_rows": 4015,
       "removed": {},
       "transformations": [],
-      "rows": 4014,
+      "rows": 4015,
       "first_date": "2011-01-04",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "VIX3M": {
       "provider": "cboe",
       "series_id": "VIX3M",
-      "raw_rows_last_snapshot": 4340,
+      "raw_rows_last_snapshot": 4341,
       "raw_duplicated_dates": 0,
-      "interim_rows": 4340,
+      "interim_rows": 4341,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -1803,19 +1803,19 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 4340,
+      "valid_rows": 4341,
       "removed": {},
       "transformations": [],
-      "rows": 4340,
+      "rows": 4341,
       "first_date": "2009-09-18",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "VVIX": {
       "provider": "cboe",
       "series_id": "VVIX",
-      "raw_rows_last_snapshot": 5171,
+      "raw_rows_last_snapshot": 5172,
       "raw_duplicated_dates": 0,
-      "interim_rows": 5171,
+      "interim_rows": 5172,
       "missing_pct_interim": {
         "close": 0.0
       },
@@ -1849,297 +1849,297 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 5171,
+      "valid_rows": 5172,
       "removed": {},
       "transformations": [],
-      "rows": 5171,
+      "rows": 5172,
       "first_date": "2006-03-06",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     }
   },
   "alignment": {
     "SPY_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "SPY_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "SPY_volume": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "NDX_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "RUT_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "IRX_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 126,
       "missing_after_start": 0
     },
     "FVX_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 121,
       "missing_after_start": 0
     },
     "TNX_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 121,
       "missing_after_start": 0
     },
     "TYX_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 76,
       "missing_after_start": 0
     },
     "DXY_close": {
-      "dates_outside_spx_calendar": 163,
+      "dates_outside_spx_calendar": 164,
       "ffilled": 63,
       "missing_after_start": 0
     },
     "GOLD_close": {
-      "dates_outside_spx_calendar": 6,
+      "dates_outside_spx_calendar": 7,
       "ffilled": 19,
       "missing_after_start": 0
     },
     "OIL_close": {
-      "dates_outside_spx_calendar": 5,
+      "dates_outside_spx_calendar": 6,
       "ffilled": 16,
       "missing_after_start": 0
     },
     "COPPER_close": {
-      "dates_outside_spx_calendar": 9,
+      "dates_outside_spx_calendar": 10,
       "ffilled": 18,
       "missing_after_start": 0
     },
     "HYG_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "HYG_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "LQD_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "LQD_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "IEF_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "IEF_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "TIP_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "TIP_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "RSP_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "RSP_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLK_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLK_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLF_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLF_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLE_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLE_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLV_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLV_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLY_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLY_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLP_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLP_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLI_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLI_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLB_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLB_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLU_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLU_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "DJI_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "DJT_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "NYA_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 1,
       "missing_after_start": 0
     },
     "TLT_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "TLT_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "EEM_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "EEM_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "IVE_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "IVE_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "IVW_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "IVW_adj_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "VIX_close": {
-      "dates_outside_spx_calendar": 35,
+      "dates_outside_spx_calendar": 36,
       "ffilled": 4,
       "missing_after_start": 0
     },
     "SKEW_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 13,
       "missing_after_start": 3
     },
     "VIX9D_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "VIX3M_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "VVIX_close": {
-      "dates_outside_spx_calendar": 0,
+      "dates_outside_spx_calendar": 1,
       "ffilled": 37,
       "missing_after_start": 24
     }
@@ -2160,24 +2160,24 @@
     }
   },
   "yield_units_check": {
-    "TNX": {
-      "min": 0.499,
-      "max": 15.84,
-      "out_of_range_rows": 0
-    },
-    "FVX": {
-      "min": 0.195,
-      "max": 16.27,
-      "out_of_range_rows": 0
-    },
     "IRX": {
       "min": -0.105,
       "max": 17.14,
       "out_of_range_rows": 0
     },
+    "TNX": {
+      "min": 0.499,
+      "max": 15.84,
+      "out_of_range_rows": 0
+    },
     "TYX": {
       "min": 0.937,
       "max": 15.21,
+      "out_of_range_rows": 0
+    },
+    "FVX": {
+      "min": 0.195,
+      "max": 16.27,
       "out_of_range_rows": 0
     }
   },
@@ -2227,19 +2227,19 @@
     "BAA10Y": {
       "status": "ok",
       "mode": "latest",
-      "rows": 10240,
+      "rows": 10241,
       "lag_sessions": 1
     },
     "T10YIE": {
       "status": "ok",
       "mode": "latest",
-      "rows": 5995,
+      "rows": 5996,
       "lag_sessions": 1
     },
     "DFF": {
       "status": "ok",
       "mode": "latest",
-      "rows": 26468,
+      "rows": 26469,
       "lag_sessions": 1
     },
     "BAA": {
@@ -2278,9 +2278,9 @@
   },
   "epu": {
     "status": "ok",
-    "rows": 15329,
-    "last_date": "2026-12-20",
-    "last_valid_date": "2026-12-20",
+    "rows": 15330,
+    "last_date": "2026-12-21",
+    "last_valid_date": "2026-12-21",
     "frozen_values_set_to_nan": 0,
     "frozen_ranges": null,
     "lag_sessions": 1
@@ -2311,57 +2311,57 @@
   "intl": {
     "DAX": {
       "status": "ok",
-      "rows": 9857,
+      "rows": 9858,
       "first": "1987-12-30",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "FTSE": {
       "status": "ok",
-      "rows": 10855,
+      "rows": 10856,
       "first": "1984-01-03",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "N225": {
       "status": "ok",
-      "rows": 15231,
+      "rows": 15232,
       "first": "1965-01-05",
-      "last": "2026-12-21"
+      "last": "2026-12-22"
     },
     "CAC": {
       "status": "ok",
-      "rows": 9349,
+      "rows": 9350,
       "first": "1990-03-01",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "TSX": {
       "status": "ok",
-      "rows": 11921,
+      "rows": 11922,
       "first": "1979-06-29",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "ASX": {
       "status": "ok",
-      "rows": 8617,
+      "rows": 8618,
       "first": "1992-11-23",
-      "last": "2026-12-21"
+      "last": "2026-12-22"
     },
     "HSI": {
       "status": "ok",
-      "rows": 9865,
+      "rows": 9866,
       "first": "1986-12-31",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "SMI": {
       "status": "ok",
-      "rows": 9069,
+      "rows": 9070,
       "first": "1990-11-09",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "KS11": {
       "status": "ok",
-      "rows": 7391,
+      "rows": 7392,
       "first": "1996-12-11",
-      "last": "2026-12-21"
+      "last": "2026-12-22"
     }
   },
   "asia_overnight": {
@@ -2402,7 +2402,7 @@
       "last": "2026-12-01"
     }
   },
-  "data_version": "1f82c140c4bf",
+  "data_version": "a73afe3c283d",
   "panel": {
     "rows": 19364,
     "columns": 62,

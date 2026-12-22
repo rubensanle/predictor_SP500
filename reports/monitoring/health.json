@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-21T11:42:37Z",
-  "status": "ok",
-  "predictions_allowed": true,
+  "generated_at_utc": "2026-12-22T11:59:02Z",
+  "status": "critical",
+  "predictions_allowed": false,
   "checks": [
     {
       "name": "ingestion",
-      "status": "ok",
-      "message": "Última ingesta 2026-12-21T11:41:51Z: 68 series ok",
+      "status": "critical",
+      "message": "Fallo de descarga en series críticas: GSPC",
       "details": {}
     },
     {
       "name": "freshness",
-      "status": "ok",
-      "message": "Último dato 2026-12-18; última sesión cerrada 2026-12-18 (0 sesiones de retraso)",
+      "status": "warning",
+      "message": "Último dato 2026-12-18; última sesión cerrada 2026-12-21 (1 sesiones de retraso)",
       "details": {
-        "lag": 0,
-        "expected": "2026-12-18"
+        "lag": 1,
+        "expected": "2026-12-21"
       }
     },
     {
@@ -60,7 +60,7 @@
     {
       "name": "model",
       "status": "ok",
-      "message": "Modelo v20261203-2e2e8480 entrenado con datos hasta 2026-12-02 (19 días)",
+      "message": "Modelo v20261203-2e2e8480 entrenado con datos hasta 2026-12-02 (20 días)",
       "details": {
         "version": "v20261203-2e2e8480"
       }
