@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T11:58:27Z",
+  "generated_at_utc": "2026-12-22T12:05:14Z",
   "last_completed_session": "2026-12-21",
   "series": {
     "GSPC": {
@@ -7,7 +7,7 @@
       "series_id": "GSPC",
       "raw_rows_last_snapshot": 13,
       "raw_duplicated_dates": 0,
-      "interim_rows": 19364,
+      "interim_rows": 19365,
       "missing_pct_interim": {
         "open": 0.0,
         "high": 0.0,
@@ -44,17 +44,17 @@
       ],
       "stale_runs_5plus": 0,
       "unit_breaks_years": [],
-      "valid_rows": 19364,
+      "valid_rows": 19365,
       "removed": {},
       "transformations": [],
-      "rows": 19364,
+      "rows": 19365,
       "first_date": "1950-01-03",
-      "last_date": "2026-12-18"
+      "last_date": "2026-12-21"
     },
     "SPY": {
       "provider": "yahoo",
       "series_id": "SPY",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 8532,
       "missing_pct_interim": {
@@ -103,7 +103,7 @@
     "NDX": {
       "provider": "yahoo",
       "series_id": "NDX",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 9311,
       "missing_pct_interim": {
@@ -152,7 +152,7 @@
     "RUT": {
       "provider": "yahoo",
       "series_id": "RUT",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 9311,
       "missing_pct_interim": {
@@ -201,7 +201,7 @@
     "IRX": {
       "provider": "yahoo",
       "series_id": "IRX",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 16728,
       "missing_pct_interim": {
@@ -249,7 +249,7 @@
     "FVX": {
       "provider": "yahoo",
       "series_id": "FVX",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 16231,
       "missing_pct_interim": {
@@ -297,7 +297,7 @@
     "TNX": {
       "provider": "yahoo",
       "series_id": "TNX",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 16231,
       "missing_pct_interim": {
@@ -345,7 +345,7 @@
     "TYX": {
       "provider": "yahoo",
       "series_id": "TYX",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 12489,
       "missing_pct_interim": {
@@ -596,7 +596,7 @@
     "HYG": {
       "provider": "yahoo",
       "series_id": "HYG",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 4957,
       "missing_pct_interim": {
@@ -645,7 +645,7 @@
     "LQD": {
       "provider": "yahoo",
       "series_id": "LQD",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 6139,
       "missing_pct_interim": {
@@ -694,7 +694,7 @@
     "IEF": {
       "provider": "yahoo",
       "series_id": "IEF",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 6139,
       "missing_pct_interim": {
@@ -737,7 +737,7 @@
     "TIP": {
       "provider": "yahoo",
       "series_id": "TIP",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 5797,
       "missing_pct_interim": {
@@ -785,7 +785,7 @@
     "RSP": {
       "provider": "yahoo",
       "series_id": "RSP",
-      "raw_rows_last_snapshot": 5949,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 5949,
       "missing_pct_interim": {
@@ -834,7 +834,7 @@
     "XLK": {
       "provider": "yahoo",
       "series_id": "XLK",
-      "raw_rows_last_snapshot": 7042,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7042,
       "missing_pct_interim": {
@@ -883,7 +883,7 @@
     "XLF": {
       "provider": "yahoo",
       "series_id": "XLF",
-      "raw_rows_last_snapshot": 7042,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7042,
       "missing_pct_interim": {
@@ -932,7 +932,7 @@
     "XLE": {
       "provider": "yahoo",
       "series_id": "XLE",
-      "raw_rows_last_snapshot": 7042,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7042,
       "missing_pct_interim": {
@@ -981,7 +981,7 @@
     "XLV": {
       "provider": "yahoo",
       "series_id": "XLV",
-      "raw_rows_last_snapshot": 7042,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7042,
       "missing_pct_interim": {
@@ -1030,7 +1030,7 @@
     "XLY": {
       "provider": "yahoo",
       "series_id": "XLY",
-      "raw_rows_last_snapshot": 7042,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7042,
       "missing_pct_interim": {
@@ -1079,7 +1079,7 @@
     "XLP": {
       "provider": "yahoo",
       "series_id": "XLP",
-      "raw_rows_last_snapshot": 7042,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7042,
       "missing_pct_interim": {
@@ -1128,7 +1128,7 @@
     "XLI": {
       "provider": "yahoo",
       "series_id": "XLI",
-      "raw_rows_last_snapshot": 7042,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7042,
       "missing_pct_interim": {
@@ -1177,7 +1177,7 @@
     "XLB": {
       "provider": "yahoo",
       "series_id": "XLB",
-      "raw_rows_last_snapshot": 7042,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7042,
       "missing_pct_interim": {
@@ -1226,7 +1226,7 @@
     "XLU": {
       "provider": "yahoo",
       "series_id": "XLU",
-      "raw_rows_last_snapshot": 7042,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 7042,
       "missing_pct_interim": {
@@ -1275,7 +1275,7 @@
     "DJI": {
       "provider": "yahoo",
       "series_id": "DJI",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 8805,
       "missing_pct_interim": {
@@ -1324,7 +1324,7 @@
     "DJT": {
       "provider": "yahoo",
       "series_id": "DJT",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 8805,
       "missing_pct_interim": {
@@ -1373,7 +1373,7 @@
     "NYA": {
       "provider": "yahoo",
       "series_id": "NYA",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 15344,
       "missing_pct_interim": {
@@ -1422,7 +1422,7 @@
     "TLT": {
       "provider": "yahoo",
       "series_id": "TLT",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 6139,
       "missing_pct_interim": {
@@ -1468,7 +1468,7 @@
     "EEM": {
       "provider": "yahoo",
       "series_id": "EEM",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 5961,
       "missing_pct_interim": {
@@ -1517,7 +1517,7 @@
     "IVE": {
       "provider": "yahoo",
       "series_id": "IVE",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 6682,
       "missing_pct_interim": {
@@ -1566,7 +1566,7 @@
     "IVW": {
       "provider": "yahoo",
       "series_id": "IVW",
-      "raw_rows_last_snapshot": 13,
+      "raw_rows_last_snapshot": 11,
       "raw_duplicated_dates": 0,
       "interim_rows": 6682,
       "missing_pct_interim": {
@@ -1859,294 +1859,294 @@
   },
   "alignment": {
     "SPY_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "SPY_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "SPY_volume": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "NDX_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "RUT_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "IRX_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 126,
       "missing_after_start": 0
     },
     "FVX_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 121,
       "missing_after_start": 0
     },
     "TNX_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 121,
       "missing_after_start": 0
     },
     "TYX_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 76,
       "missing_after_start": 0
     },
     "DXY_close": {
-      "dates_outside_spx_calendar": 164,
+      "dates_outside_spx_calendar": 163,
       "ffilled": 63,
       "missing_after_start": 0
     },
     "GOLD_close": {
-      "dates_outside_spx_calendar": 7,
+      "dates_outside_spx_calendar": 6,
       "ffilled": 19,
       "missing_after_start": 0
     },
     "OIL_close": {
-      "dates_outside_spx_calendar": 6,
+      "dates_outside_spx_calendar": 5,
       "ffilled": 16,
       "missing_after_start": 0
     },
     "COPPER_close": {
-      "dates_outside_spx_calendar": 10,
+      "dates_outside_spx_calendar": 9,
       "ffilled": 18,
       "missing_after_start": 0
     },
     "HYG_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "HYG_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "LQD_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "LQD_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "IEF_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "IEF_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "TIP_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "TIP_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "RSP_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "RSP_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLK_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLK_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLF_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLF_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLE_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLE_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLV_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLV_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLY_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLY_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLP_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLP_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLI_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLI_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLB_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLB_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLU_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "XLU_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "DJI_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "DJT_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "NYA_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 1,
       "missing_after_start": 0
     },
     "TLT_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "TLT_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "EEM_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "EEM_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "IVE_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "IVE_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "IVW_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "IVW_adj_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "VIX_close": {
-      "dates_outside_spx_calendar": 36,
+      "dates_outside_spx_calendar": 35,
       "ffilled": 4,
       "missing_after_start": 0
     },
     "SKEW_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 13,
       "missing_after_start": 3
     },
     "VIX9D_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "VIX3M_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 0,
       "missing_after_start": 0
     },
     "VVIX_close": {
-      "dates_outside_spx_calendar": 1,
+      "dates_outside_spx_calendar": 0,
       "ffilled": 37,
       "missing_after_start": 24
     }
   },
   "cross_checks": {
     "SPY_adj_vs_GSPC": {
-      "compared_days": 8530,
+      "compared_days": 8531,
       "days_above_tol": 36,
       "tolerance": 0.01,
       "corr": 0.98505,
@@ -2160,9 +2160,9 @@
     }
   },
   "yield_units_check": {
-    "IRX": {
-      "min": -0.105,
-      "max": 17.14,
+    "FVX": {
+      "min": 0.195,
+      "max": 16.27,
       "out_of_range_rows": 0
     },
     "TNX": {
@@ -2170,14 +2170,14 @@
       "max": 15.84,
       "out_of_range_rows": 0
     },
+    "IRX": {
+      "min": -0.105,
+      "max": 17.14,
+      "out_of_range_rows": 0
+    },
     "TYX": {
       "min": 0.937,
       "max": 15.21,
-      "out_of_range_rows": 0
-    },
-    "FVX": {
-      "min": 0.195,
-      "max": 16.27,
       "out_of_range_rows": 0
     }
   },
@@ -2402,11 +2402,11 @@
       "last": "2026-12-01"
     }
   },
-  "data_version": "a73afe3c283d",
+  "data_version": "75a6981b601b",
   "panel": {
-    "rows": 19364,
+    "rows": 19365,
     "columns": 62,
     "first_date": "1950-01-03",
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-21"
   }
 }
