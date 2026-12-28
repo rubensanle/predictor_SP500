@@ -2,7 +2,7 @@
 
 > Informe generado automáticamente por `python -m scripts.build_dataset` a partir de `reports/data_quality.json`. No editar a mano: se sobrescribe en cada ejecución.
 
-- Generado (UTC): **2026-12-25T11:23:58Z**
+- Generado (UTC): **2026-12-28T11:25:55Z**
 - Última sesión cerrada según calendario NYSE: **2026-12-24**
 - Versión de datos (hash del panel procesado): **`54020d5c7008`**
 - Panel procesado: 19368 sesiones × 62 columnas (1950-01-03 → 2026-12-24)
@@ -208,10 +208,10 @@ Cada serie auxiliar se reindexa a las sesiones del ^GSPC con relleno hacia delan
 
 ### Comprobación de unidades de los rendimientos del Tesoro (se esperan % entre -1 y 20)
 
-- FVX: mín 0.195, máx 16.27, filas fuera de rango 0
-- TYX: mín 0.937, máx 15.21, filas fuera de rango 0
-- IRX: mín -0.105, máx 17.14, filas fuera de rango 0
 - TNX: mín 0.499, máx 15.84, filas fuera de rango 0
+- TYX: mín 0.937, máx 15.21, filas fuera de rango 0
+- FVX: mín 0.195, máx 16.27, filas fuera de rango 0
+- IRX: mín -0.105, máx 17.14, filas fuera de rango 0
 
 ## 6. Macro (FRED/ALFRED), EPU, FOMC, posicionamiento e índices internacionales
 

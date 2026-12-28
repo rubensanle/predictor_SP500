@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25T11:25:00Z",
+  "generated_at_utc": "2026-12-28T11:27:12Z",
   "status": "ok",
   "predictions_allowed": true,
   "checks": [
@@ -62,7 +62,7 @@
     {
       "name": "model",
       "status": "ok",
-      "message": "Modelo v20261203-2e2e8480 entrenado con datos hasta 2026-12-02 (23 días)",
+      "message": "Modelo v20261203-2e2e8480 entrenado con datos hasta 2026-12-02 (26 días)",
       "details": {
         "version": "v20261203-2e2e8480"
       }

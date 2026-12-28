@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25T11:23:58Z",
+  "generated_at_utc": "2026-12-28T11:25:55Z",
   "last_completed_session": "2026-12-24",
   "series": {
     "GSPC": {
@@ -2148,9 +2148,9 @@
     }
   },
   "yield_units_check": {
-    "FVX": {
-      "min": 0.195,
-      "max": 16.27,
+    "TNX": {
+      "min": 0.499,
+      "max": 15.84,
       "out_of_range_rows": 0
     },
     "TYX": {
@@ -2158,14 +2158,14 @@
       "max": 15.21,
       "out_of_range_rows": 0
     },
+    "FVX": {
+      "min": 0.195,
+      "max": 16.27,
+      "out_of_range_rows": 0
+    },
     "IRX": {
       "min": -0.105,
       "max": 17.14,
-      "out_of_range_rows": 0
-    },
-    "TNX": {
-      "min": 0.499,
-      "max": 15.84,
       "out_of_range_rows": 0
     }
   },
