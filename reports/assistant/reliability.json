@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T11:27:13Z",
+  "generated_at_utc": "2026-12-29T11:15:39Z",
   "criteria": {
     "high": {
       "auc_ci_low": 0.6,
@@ -199,16 +199,16 @@
         "Muestra: 4253 predicciones diarias desde 2010."
       ],
       "live": {
-        "n": 17,
+        "n": 18,
         "first": "2026-11-30",
-        "last": "2026-12-22",
-        "hits": 12,
-        "observed_up_rate": 0.5882,
-        "mean_prob": 0.554,
-        "brier": 0.23355,
-        "mean_abs_return_error": 0.01019,
-        "range_coverage": 0.7647,
-        "range_n": 17
+        "last": "2026-12-24",
+        "hits": 13,
+        "observed_up_rate": 0.5556,
+        "mean_prob": 0.5498,
+        "brier": 0.23327,
+        "mean_abs_return_error": 0.00971,
+        "range_coverage": 0.7778,
+        "range_n": 18
       },
       "risk": {
         "vol": {
@@ -394,16 +394,16 @@
         "Muestra: 4249 predicciones diarias desde 2010, equivalentes a unas 850 independientes porque los plazos se solapan."
       ],
       "live": {
-        "n": 14,
+        "n": 15,
         "first": "2026-11-30",
-        "last": "2026-12-17",
-        "hits": 6,
-        "observed_up_rate": 0.4286,
-        "mean_prob": 0.5776,
-        "brier": 0.26953,
-        "mean_abs_return_error": 0.03687,
-        "range_coverage": 0.4286,
-        "range_n": 14
+        "last": "2026-12-18",
+        "hits": 7,
+        "observed_up_rate": 0.4667,
+        "mean_prob": 0.5785,
+        "brier": 0.26271,
+        "mean_abs_return_error": 0.03537,
+        "range_coverage": 0.4667,
+        "range_n": 15
       },
       "risk": {
         "vol": {
