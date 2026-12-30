@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-29T11:15:39Z",
+  "generated_at_utc": "2026-12-30T15:29:02Z",
   "criteria": {
     "high": {
       "auc_ci_low": 0.6,
@@ -199,16 +199,16 @@
         "Muestra: 4253 predicciones diarias desde 2010."
       ],
       "live": {
-        "n": 18,
+        "n": 19,
         "first": "2026-11-30",
-        "last": "2026-12-24",
+        "last": "2026-12-28",
         "hits": 13,
-        "observed_up_rate": 0.5556,
-        "mean_prob": 0.5498,
-        "brier": 0.23327,
-        "mean_abs_return_error": 0.00971,
-        "range_coverage": 0.7778,
-        "range_n": 18
+        "observed_up_rate": 0.5263,
+        "mean_prob": 0.5536,
+        "brier": 0.24138,
+        "mean_abs_return_error": 0.00951,
+        "range_coverage": 0.7895,
+        "range_n": 19
       },
       "risk": {
         "vol": {
@@ -394,16 +394,16 @@
         "Muestra: 4249 predicciones diarias desde 2010, equivalentes a unas 850 independientes porque los plazos se solapan."
       ],
       "live": {
-        "n": 15,
+        "n": 16,
         "first": "2026-11-30",
-        "last": "2026-12-18",
-        "hits": 7,
-        "observed_up_rate": 0.4667,
-        "mean_prob": 0.5785,
-        "brier": 0.26271,
-        "mean_abs_return_error": 0.03537,
-        "range_coverage": 0.4667,
-        "range_n": 15
+        "last": "2026-12-21",
+        "hits": 8,
+        "observed_up_rate": 0.5,
+        "mean_prob": 0.5775,
+        "brier": 0.25829,
+        "mean_abs_return_error": 0.03343,
+        "range_coverage": 0.5,
+        "range_n": 16
       },
       "risk": {
         "vol": {
@@ -596,7 +596,16 @@
         "Muestra: 4234 predicciones diarias desde 2010, equivalentes a unas 212 independientes porque los plazos se solapan."
       ],
       "live": {
-        "n": 0
+        "n": 1,
+        "first": "2026-11-30",
+        "last": "2026-11-30",
+        "hits": 1,
+        "observed_up_rate": 1.0,
+        "mean_prob": 0.6383,
+        "brier": 0.13086,
+        "mean_abs_return_error": 0.0013,
+        "range_coverage": 1.0,
+        "range_n": 1
       },
       "risk": {
         "vol": {
