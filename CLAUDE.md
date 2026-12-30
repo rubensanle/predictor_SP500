@@ -143,6 +143,9 @@ user removed the chat, accounts, library, journal and lab tabs (no paid Claude p
   live record) and the current regime from `reports/current_regime.json` (close vs 200-session mean × rv_20 tercile
   over 10 years). That regime is not the split behind `by_trend_clf`/`by_vol_clf` (60-session return and VIX), so do
   not pair the two.
+- After a late run the newest h=1 row is `invalid`, so its `latest_valid` belongs to an older close. Use `CURRENT`
+  (`current_predictions` in `streamlit_app.py`) wherever horizons are shown together or a reference price is labelled
+  as the last close; use `D["latest"]` only through `selected_prediction`, which explains the gap.
 - Dark theme in `.streamlit/config.toml`; CSS, palette and chart helpers in `app/components.py`. Draw charts with
   `ui.style(fig)` and `ui.plot(fig)` (`theme=None`, so Streamlit does not restyle them).
 - The app must work without `dataset.parquet` or the backtest parquet (public deployment) and falls back to aggregated metrics.

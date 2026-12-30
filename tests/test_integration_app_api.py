@@ -106,6 +106,49 @@ def test_streamlit_app_renders_without_errors(isolated_src_modules):
         assert not [e.value for e in at.error], (page, [e.value for e in at.error])
 
 
+def test_app_does_not_mix_expired_one_day_prediction(isolated_src_modules, monkeypatch):
+    """Ejecución tardía: la de 1 día no es válida y su última válida (cierre anterior) no se enseña como actual."""
+    import copy
+    import sys
+
+    import streamlit as st
+    from streamlit.testing.v1 import AppTest
+
+    from src.inference import service
+
+    latest = copy.deepcopy(service.latest_valid_by_horizon())
+    if set(latest) != {1, 5, 20, 60} or not all(v["latest_valid"] for v in latest.values()):
+        pytest.skip("Registro sin predicciones válidas en los cuatro plazos")
+    for h, item in latest.items():
+        new = {**item["latest_valid"], "as_of_date": "2026-12-29", "reference_price": 7393.40, "status": "pending"}
+        item["latest"] = item["latest_valid"] = new
+    latest[1]["latest"] = {**latest[1]["latest"], "status": "invalid", "prob_up": None,
+                           "invalid_reason": "Emitida después de la apertura de la sesión objetivo"}
+    latest[1]["latest_valid"] = {**latest[1]["latest_valid"], "as_of_date": "2026-12-28", "target_date": "2026-12-29",
+                                 "reference_price": 7418.97}
+    # Con esta marca, la app no descarga los módulos de src/ y conserva la función sustituida.
+    monkeypatch.setattr(sys, "_sp500_src_mtimes", {}, raising=False)
+    monkeypatch.setattr(service, "latest_valid_by_horizon", lambda: latest)
+    st.cache_data.clear()
+    try:
+        at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=180)
+        at.run()
+        assert not at.exception, at.exception
+        texts = " ".join(m.value for m in at.markdown)
+        assert "S&amp;P 500: 7.393,40 puntos" in texts and "7.418,97" not in texts
+        bars = texts.split('aria-label="Probabilidad de subida por plazo"')[1].split("</div></div></div>")[0]
+        assert bars.index("—") < bars.index("%")  # el primer plazo (1 día) queda vacío
+        # Al elegir 1 día se explica por qué se ve la anterior, sin decir que los datos no son fiables.
+        at.segmented_control(key="h_sel").set_value(1).run()
+        assert not at.exception and not at.error
+        assert any("Nueva York ya abierta" in w.value and "ya venció el 29/12/2026" in w.value for w in at.warning)
+        at.radio(key="nav").set_value("predicciones").run()
+        assert not at.exception, at.exception
+        assert any("Sin predicción válida con el último cierre: 1 día" in c.value for c in at.caption)
+    finally:
+        st.cache_data.clear()
+
+
 def test_simulator_page_runs_and_reruns(isolated_src_modules):
     """El simulador Monte Carlo se calcula al entrar y al pulsar «Lanzar simulación» con otros parámetros."""
     from streamlit.testing.v1 import AppTest

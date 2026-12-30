@@ -124,6 +124,20 @@ BADGE = {"ok": ("Datos al día", ui.UP), "warning": ("Datos con avisos", "#d28e0
 LAST_DATA = (D["quality"].get("panel") or {}).get("last_date")
 
 
+def current_predictions(latest: dict) -> dict:
+    """Solo los plazos cuya última predicción válida parte del cierre más reciente con predicciones.
+
+    La de 1 día no es válida si se calcula con Nueva York ya abierta. Su última válida es entonces la del cierre
+    anterior, ya vencida, y no se puede mezclar con las de los demás plazos ni dar su precio como último cierre.
+    """
+    valid = {h: v for h, v in latest.items() if (v or {}).get("latest_valid")}
+    newest = max((v["latest_valid"]["as_of_date"] for v in valid.values()), default=None)
+    return {h: v for h, v in valid.items() if v["latest_valid"]["as_of_date"] == newest}
+
+
+CURRENT = current_predictions(D["latest"])
+
+
 def market_series() -> tuple[pd.Series, bool]:
     """Cierres del índice: serie completa en local; en la versión pública, los que constan en el registro."""
     prices = D["prices"]
@@ -140,22 +154,33 @@ def selected_prediction(h: int) -> dict | None:
         return None
     latest, valid = item["latest"], item["latest_valid"]
     if latest["status"] == "invalid":
-        st.error(f"La predicción más reciente ({latest['as_of_date']}) no se muestra porque los datos no son "
-                 f"fiables: {latest.get('invalid_reason') or ''}")
+        reason = latest.get("invalid_reason") or ""
+        previous = ""
         if valid:
-            st.warning(f"Se muestra la última predicción válida, del cierre del {valid['as_of_date']} "
-                       "(puede estar desactualizada).")
+            expired = valid["target_date"] <= latest["as_of_date"]
+            previous = (f"Se muestra la última válida, del cierre del {fmt_date(valid['as_of_date'])}"
+                        + (f", que ya venció el {fmt_date(valid['target_date'])}." if expired
+                           else " (puede estar desactualizada)."))
+        if reason.startswith("Emitida después de la apertura"):
+            st.warning(f"No hay predicción a {LABELS[h]} con el cierre del {fmt_date(latest['as_of_date'])}: se calculó "
+                       f"con Nueva York ya abierta y no sería una previsión de verdad. {previous}")
+        else:
+            st.error(f"La predicción más reciente ({fmt_date(latest['as_of_date'])}) no se muestra porque los datos no "
+                     f"son fiables: {reason}")
+            if previous:
+                st.warning(previous)
     return valid
 
 
 def status_pills() -> str:
-    ref = next((v["latest_valid"] for v in D["latest"].values() if v.get("latest_valid")), None)
+    ref = next((v["latest_valid"] for v in CURRENT.values()), None)
     out = (f'<span class="sp-pill sp-pill-live"><span class="sp-dot sp-pulse" style="color:{BADGE[1]}"></span>'
            f'{BADGE[0]}</span>')
     if LAST_DATA:
         out += f'<span class="sp-pill">Último cierre {fmt_date(LAST_DATA)}</span>'
     if ref:
-        out += f'<span class="sp-pill">S&amp;P 500: {ui.num(ref["reference_price"])} puntos</span>'
+        day = "" if not LAST_DATA or ref["as_of_date"] == LAST_DATA else f" (cierre del {fmt_date(ref['as_of_date'])})"
+        out += f'<span class="sp-pill">S&amp;P 500: {ui.num(ref["reference_price"])} puntos{day}</span>'
     ms = market_status()
     if ms:
         out += f'<span class="sp-pill">{ms}</span>'
@@ -295,7 +320,7 @@ def page_home() -> None:
                     unsafe_allow_html=True)
         bars = []
         for x in horizons():
-            pv = (D["latest"].get(x) or {}).get("latest_valid")
+            pv = (CURRENT.get(x) or {}).get("latest_valid")
             bars.append((LABELS[x], float(pv["prob_up"]) if pv else None))
         k2.markdown(ui.card("Subida por plazo <small>· P(subida)</small>", "", "", ui.horizon_bars(bars),
                             cls="sp-kpi"), unsafe_allow_html=True)
@@ -330,7 +355,7 @@ def page_home() -> None:
             ui.section("Evolución del S&P 500 y previsión",
                        "Azul: cierres reales. Verde: retorno esperado de cada plazo y su rango del 80 %. Pasa el "
                        "ratón por los puntos para ver el detalle.")
-            ui.plot(ui.forecast_chart(real, D["latest"], LABELS, long_history=long_hist), key="home_forecast")
+            ui.plot(ui.forecast_chart(real, CURRENT, LABELS, long_history=long_hist), key="home_forecast")
     with c2:
         with st.container(key="card_home_quick"):
             simulator_ui.quick_simulator()
@@ -419,7 +444,7 @@ def page_predictions() -> None:
         ui.section("Todas las previsiones de hoy")
         rows = []
         for x in horizons():
-            p = (D["latest"].get(x) or {}).get("latest_valid")
+            p = (CURRENT.get(x) or {}).get("latest_valid")
             if not p:
                 continue
             rows.append({"Plazo": LABELS[x], "Vence": fmt_date(p["target_date"]), "P(subida)": p["prob_up"],
@@ -431,6 +456,9 @@ def page_predictions() -> None:
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", column_config={
             c: st.column_config.NumberColumn(format="percent") for c in pct_cols} | {
             "P(subida)": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1)})
+        missing = [LABELS[x] for x in D["latest"] if x not in CURRENT]
+        if missing:
+            st.caption(f"Sin predicción válida con el último cierre: {', '.join(missing)}.")
     c4, c5 = st.columns([1.4, 1], gap="medium")
     with c4:
         with st.container(key="card_pred_factors"):
