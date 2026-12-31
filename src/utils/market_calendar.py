@@ -18,6 +18,7 @@ except ImportError:  # pragma: no cover - dependencia declarada en requirements
     xcals = None
 
 MARKET_TZ = "America/New_York"
+ASIA_CALENDARS = ("XTKS", "XASX", "XKRX")   # Tokio (Nikkei), Sídney (ASX) y Seúl (Kospi)
 
 
 @lru_cache(maxsize=1)
@@ -26,6 +27,12 @@ def get_calendar():
         raise ImportError("exchange_calendars no está instalado")
     end = pd.Timestamp.today().normalize() + pd.DateOffset(years=2)
     return xcals.get_calendar("XNYS", start="1950-01-01", end=end.strftime("%Y-%m-%d"))
+
+
+@lru_cache(maxsize=len(ASIA_CALENDARS))
+def _asia_calendar(code: str):
+    end = pd.Timestamp.today().normalize() + pd.DateOffset(years=1)
+    return xcals.get_calendar(code, start="2000-01-01", end=end.strftime("%Y-%m-%d"))
 
 
 def _naive(ts) -> pd.Timestamp:
@@ -80,6 +87,20 @@ def sessions_between(start, end) -> int:
         return 0
     s = sessions(start, end)
     return int((s > start).sum())
+
+
+def asia_session_expected(date) -> bool:
+    """¿Abre alguna bolsa asiática entre el cierre de Nueva York de `date` y el siguiente día laborable?
+
+    Es la misma ventana que usa `clean._asia_overnight`. Si es False, ese cierre nunca tendrá sesión asiática (en la
+    práctica, el último del año: el 1 de enero está todo cerrado) y no hay nada que esperar. Ante la duda, True.
+    """
+    start = _naive(date).normalize()
+    days = pd.date_range(start + pd.Timedelta(days=1), start + pd.offsets.BDay(1))
+    try:
+        return any(_asia_calendar(c).is_session(d) for c in ASIA_CALENDARS for d in days)
+    except Exception:  # noqa: BLE001 - fuera del rango del calendario: se espera al dato, como siempre
+        return True
 
 
 def is_session_complete(date, now_utc=None) -> bool:

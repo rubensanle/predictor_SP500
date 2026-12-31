@@ -116,6 +116,7 @@ Configuration is the source of truth: `configs/config.yaml` (paths, windows, thr
   - if FRED is unreachable, `market_model` reuses the previous EUR/USD parameters and marks them `reused_from`, because the EUR simulator fails without them.
 - Predictions are **nowcasts**:
   - models that use `asia_*` features are `deferred` (not stored) until the Asian session is available;
+  - on the last NY close of most years no Asian market opens in the feature's window (1 January), so waiting would lose the day: `market_calendar.asia_session_expected` detects it and the prediction is issued without Asia, as the backtest already does;
   - an h=1 prediction issued after the NY open of the target session is stored as `invalid`.
 - The registry is SQLite at `data/predictions/predictions.db` with `UNIQUE(as_of_date, horizon, model_version)` and append-only status updates. Schema changes go in `registry.MIGRATIONS`.
 

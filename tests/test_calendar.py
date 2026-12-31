@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import pandas as pd
+import pytest
 
 from src.utils import market_calendar as mc
 
@@ -26,3 +27,13 @@ def test_last_completed_session_respects_close():
 def test_sessions_between():
     assert mc.sessions_between(pd.Timestamp("2024-12-20"), pd.Timestamp("2024-12-27")) == 4
     assert mc.sessions_between(pd.Timestamp("2024-12-27"), pd.Timestamp("2024-12-27")) == 0
+
+
+@pytest.mark.parametrize("close, expected", [
+    ("2023-12-29", False), ("2025-12-31", False), ("2026-12-31", False),   # 1 de enero: todo cerrado
+    ("2021-12-31", True), ("2022-12-30", True),   # Seúl abrió el lunes 3/1/2022 y el lunes 2/1/2023
+    ("2026-12-24", True),   # Tokio abre el 25 de diciembre
+    ("2026-12-30", True), ("2026-12-18", True)])
+def test_asia_session_expected(close, expected):
+    from src.utils.market_calendar import asia_session_expected
+    assert asia_session_expected(close) is expected

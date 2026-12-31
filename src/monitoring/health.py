@@ -11,7 +11,7 @@ import pandas as pd
 from src.inference.registry import PredictionRegistry
 from src.utils.config import get_config, path
 from src.utils.io import append_jsonl, read_json, read_parquet, utc_now_str, write_json
-from src.utils.market_calendar import last_completed_session, sessions_between
+from src.utils.market_calendar import asia_session_expected, last_completed_session, sessions_between
 
 CRITICAL_INPUTS = ["GSPC_close", "VIX_close"]
 IMPORTANT_INPUTS = ["TNX_close", "IRX_close", "SPY_volume", "DXY_close"]
@@ -174,6 +174,9 @@ def check_asia(data: pd.DataFrame) -> list[dict]:
         return []
     if "asia_mean_ret" in data and pd.notna(data["asia_mean_ret"].iloc[-1]):
         return [_check("asia_session", "ok", "Sesión asiática posterior al último cierre disponible")]
+    if not asia_session_expected(data.index[-1]):
+        return [_check("asia_session", "ok", "Sin sesión asiática posterior al último cierre por festivo: las "
+                                             "estimaciones se calculan sin ella")]
     return [_check("asia_session", "warning",
                    "La sesión asiática posterior al último cierre aún no está disponible: las estimaciones de "
                    f"h={','.join(nowcast_h)} se calculan sin ella (ejecute el flujo después de las 08:00 de Madrid)")]

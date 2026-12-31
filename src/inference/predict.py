@@ -49,17 +49,19 @@ def make_predictions(health: dict | None = None, now_utc: str | None = None,
 
     Si un horizonte usa la sesión asiática posterior al cierre (nowcast) y esta aún no está disponible, la
     predicción se marca 'deferred' y NO se registra: la ejecución programada (11:30) la registrará con la
-    información completa (el registro no admite duplicados por fecha, horizonte y versión).
+    información completa (el registro no admite duplicados por fecha, horizonte y versión). Si no va a haber
+    sesión asiática porque todas esas bolsas cierran por festivo, se predice sin ella, igual que en el backtest.
     """
     data = load_dataset()
     meta, arts = load_production()
     t = data.index.max()
     asia_ok = "asia_mean_ret" in data.columns and pd.notna(data.loc[t, "asia_mean_ret"])
     # ¿Se emite antes de la apertura de la primera sesión objetivo? Si no, no es una predicción ex ante.
-    from src.utils.market_calendar import add_sessions, get_calendar
+    from src.utils.market_calendar import add_sessions, asia_session_expected, get_calendar
     now = pd.Timestamp(now_utc) if now_utc else pd.Timestamp.now(tz="UTC")
     now = now.tz_localize("UTC") if now.tzinfo is None else now
     first_target = add_sessions(t, 1)
+    asia_holiday = not asia_ok and not asia_session_expected(t)
     after_open = now >= pd.Timestamp(get_calendar().session_open(first_target))
     x = data.loc[[t]]
     ref_price = float(data.loc[t, "close"])
@@ -87,7 +89,11 @@ def make_predictions(health: dict | None = None, now_utc: str | None = None,
                 rec.update({"status": "invalid", "invalid_reason": "Emitida después de la apertura de la sesión objetivo"})
                 out.append(rec)
                 continue
-        if hm.get("nowcast") and not asia_ok and not allow_missing_asia:
+        if hm.get("nowcast") and asia_holiday:
+            note = ("Sin sesión asiática posterior al cierre: festivo en Tokio, Sídney y Seúl. La estimación se calcula "
+                    "sin ese dato")
+            rec["warnings"] = [*rec["warnings"], note]
+        elif hm.get("nowcast") and not asia_ok and not allow_missing_asia:
             rec.update({"status": "deferred", "invalid_reason": "Sesión asiática posterior al cierre aún no disponible"})
             out.append(rec)
             continue

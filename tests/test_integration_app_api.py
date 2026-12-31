@@ -177,6 +177,30 @@ def test_prediction_contract():
         assert p["reference_price"] > 0 and p["model_version"] and p["as_of_date"] < p["target_date"]
 
 
+def test_predicts_without_asia_only_on_holidays(monkeypatch):
+    """Último cierre del año: no habrá sesión asiática y se predice sin ella. Otro día sin el dato, se espera."""
+    import numpy as np
+    import pandas as pd
+
+    from src.inference import predict
+
+    full = predict.load_dataset()
+    asia = [c for c in full.columns if c.startswith("asia_")]
+
+    def run(close: str, now: str) -> list[dict]:
+        data = full[full.index <= pd.Timestamp(close)].copy()
+        data.loc[data.index[-1], asia] = np.nan
+        monkeypatch.setattr(predict, "load_dataset", lambda: data)
+        return predict.make_predictions(now_utc=now)
+
+    recs = run("2025-12-31", "2026-01-01T10:30:00Z")
+    assert [r["status"] for r in recs] == ["pending"] * 4
+    for r in recs:
+        assert 0 < r["prob_up"] < 1 and np.isfinite([r["expected_return"], r["return_low"], r["return_high"]]).all()
+        assert any("festivo en Tokio" in w for w in r["warnings"])
+    assert {r["status"] for r in run("2025-12-30", "2025-12-31T05:00:00Z")} == {"deferred"}
+
+
 def test_live_charts_build_from_registry():
     """Los gráficos de predicho vs. real se construyen con las predicciones oficiales registradas."""
     import sys
