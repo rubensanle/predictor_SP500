@@ -1,8 +1,8 @@
 {
-  "as_of_date": "2026-12-30",
+  "as_of_date": "2026-12-31",
   "vol_tercile": 2,
   "vol_label": "volatilidad alta",
   "trend_up": false,
   "trend_label": "tendencia bajista",
-  "generated_at_utc": "2026-12-31T12:01:14Z"
+  "generated_at_utc": "2027-01-01T15:58:29Z"
 }
