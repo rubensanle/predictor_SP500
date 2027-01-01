@@ -172,6 +172,11 @@ def selected_prediction(h: int) -> dict | None:
     return valid
 
 
+def without_asia(pred: dict) -> bool:
+    """¿Se calculó sin la sesión asiática por festivo en Tokio, Sídney y Seúl? (aviso guardado por `predict.py`)."""
+    return any(str(w).startswith("Sin sesión asiática") for w in pred.get("warnings") or [])
+
+
 def status_pills() -> str:
     ref = next((v["latest_valid"] for v in CURRENT.values()), None)
     out = (f'<span class="sp-pill sp-pill-live"><span class="sp-dot sp-pulse" style="color:{BADGE[1]}"></span>'
@@ -372,7 +377,10 @@ def page_home() -> None:
                     st.markdown(fh, unsafe_allow_html=True)
                 else:
                     st.markdown(factors_text(show))
-                if (meta.get("horizons", {}).get(str(h)) or {}).get("nowcast"):
+                if without_asia(show):
+                    st.markdown('<div class="sp-note" style="margin-top:.6rem">Calculada sin la sesión asiática: tras '
+                                'este cierre fue festivo en Tokio, Sídney y Seúl.</div>', unsafe_allow_html=True)
+                elif (meta.get("horizons", {}).get(str(h)) or {}).get("nowcast"):
                     st.markdown('<div class="sp-note" style="margin-top:.6rem">Incorpora la sesión asiática posterior '
                                 'al cierre de Nueva York (Nikkei, ASX, Kospi): solo es válida si se consulta antes de '
                                 'la apertura de EE. UU.</div>', unsafe_allow_html=True)
@@ -436,7 +444,10 @@ def page_predictions() -> None:
                                 f'{ui.pct(show["crash_prob"], 1)}</span></div></div>'
                                 '<div class="sp-sub">El riesgo indica cuánto puede moverse el mercado, no hacia '
                                 'dónde.</div>', cls="sp-kpi"), unsafe_allow_html=True)
-    if (meta.get("horizons", {}).get(str(h)) or {}).get("nowcast"):
+    if without_asia(show):
+        st.info("Esta estimación se ha calculado **sin la sesión asiática**: tras este cierre fue festivo en Tokio, "
+                "Sídney y Seúl. Solo es válida si se consulta antes de la próxima apertura de EE. UU.")
+    elif (meta.get("horizons", {}).get(str(h)) or {}).get("nowcast"):
         st.info("Esta estimación incorpora la **sesión asiática posterior al cierre de Nueva York** (Nikkei, ASX, "
                 "Kospi), que se conoce antes de la apertura de EE. UU. Solo es válida si se consulta antes de esa "
                 "apertura; parte de esa información ya se refleja en los futuros del S&P 500.")

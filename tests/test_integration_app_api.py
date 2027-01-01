@@ -177,6 +177,42 @@ def test_prediction_contract():
         assert p["reference_price"] > 0 and p["model_version"] and p["as_of_date"] < p["target_date"]
 
 
+@pytest.mark.parametrize("holiday", [True, False])
+def test_app_says_when_asia_is_missing(isolated_src_modules, monkeypatch, holiday):
+    """Con festivo en Asia, la app no puede decir que la estimación incorpora esa sesión (y al revés)."""
+    import copy
+    import sys
+
+    import streamlit as st
+    from streamlit.testing.v1 import AppTest
+
+    from src.inference import service
+
+    latest = copy.deepcopy(service.latest_valid_by_horizon())
+    if not latest or not all(v["latest_valid"] for v in latest.values()):
+        pytest.skip("Registro sin predicciones válidas")
+    for item in latest.values():
+        item["latest"] = item["latest_valid"] = {
+            **item["latest_valid"], "warnings": ["Sin sesión asiática posterior al cierre: festivo"] if holiday else []}
+    monkeypatch.setattr(sys, "_sp500_src_mtimes", {}, raising=False)
+    monkeypatch.setattr(service, "latest_valid_by_horizon", lambda: latest)
+    st.cache_data.clear()
+    try:
+        at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=180)
+        at.run()
+        assert not at.exception, at.exception
+        home = " ".join(m.value for m in at.markdown)
+        at.radio(key="nav").set_value("predicciones").run()
+        assert not at.exception, at.exception
+        info = " ".join(i.value for i in at.info)
+        assert ("Calculada sin la sesión asiática" in home) is holiday
+        assert ("Incorpora la sesión asiática" in home) is not holiday
+        assert ("sin la sesión asiática" in info) is holiday
+        assert ("incorpora la **sesión asiática" in info) is not holiday
+    finally:
+        st.cache_data.clear()
+
+
 def test_predicts_without_asia_only_on_holidays(monkeypatch):
     """Último cierre del año: no habrá sesión asiática y se predice sin ella. Otro día sin el dato, se espera."""
     import numpy as np
